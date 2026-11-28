@@ -63,7 +63,7 @@ test("phase-1 titles and descriptions stay in range and unique", () => {
   const titles = Object.values(PHASE1_TITLES);
   const descriptions = Object.entries(PHASE1_DESCRIPTIONS);
   assert.equal(titles.length, 32);
-  assert.equal(descriptions.length, 61 + C13_PATHS.size);
+  assert.equal(descriptions.length, 62 + C13_PATHS.size);
   assert.equal(new Set(titles).size, titles.length);
   assert.equal(new Set(descriptions.map(([, description]) => description)).size, descriptions.length);
   for (const title of titles) {
