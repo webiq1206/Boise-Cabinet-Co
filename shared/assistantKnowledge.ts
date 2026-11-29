@@ -4,14 +4,7 @@ import { CATALOG_CONTENT } from "./catalog";
 import { HOMEPAGE_FAQS } from "./homepageFaqs";
 import { SERVICE_AREA_LIST } from "./serviceArea";
 import { HOW_WE_BUILD_STEPS } from "./siteContent";
-import {
-  APPLIANCE_DISCLAIMER,
-  ESTIMATE_RANGE_DISCLAIMER,
-  INCLUDED_SCOPE_NOTE,
-  PROJECT_LABELS,
-  PROJECT_SIZE_CONFIG,
-  type ProjectType,
-} from "./estimateEngine";
+import { ROOM_CATEGORIES } from "./catalog/roomCategories";
 
 /**
  * Controlled business knowledge for the estimating assistant.
@@ -42,13 +35,7 @@ function faqBlock(match: (q: string) => boolean): string {
     .join("\n\n");
 }
 
-const SERVICE_LIST = (Object.keys(PROJECT_LABELS) as ProjectType[])
-  .map((p) => {
-    const cfg = PROJECT_SIZE_CONFIG[p];
-    const label = PROJECT_LABELS[p];
-    return `- ${label.label}: ${label.sub} (typical size range ${cfg.min}-${cfg.max} ${cfg.unitNoun}${cfg.uppers ? `, plus up to ${cfg.uppers.max} lf of wall cabinets` : ""})`;
-  })
-  .join("\n");
+const SERVICE_LIST = ROOM_CATEGORIES.map((room) => `- ${room.name}`).join("\n");
 
 export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
   {
@@ -128,10 +115,8 @@ export const KNOWLEDGE_TOPICS: KnowledgeTopic[] = [
     content: [
       faqBlock((q) => q.includes("how does pricing work")),
       "",
-      `Estimator disclaimer shown with every range: ${ESTIMATE_RANGE_DISCLAIMER}`,
-      `Scope note: ${INCLUDED_SCOPE_NOTE}`,
-      `Kitchens: ${APPLIANCE_DISCLAIMER}`,
-      `Planning ranges cover cabinetry and professional installation. Countertops, appliances, plumbing/electrical work, and full-remodel construction are outside the cabinet estimate and are scoped separately at the consultation.`,
+      `For a price, use the instant estimate at ${SITE_CONFIG.siteUrl}/instant-estimate: a free preliminary price range shown on screen. It is a preliminary range, not a final price; exact pricing follows the free in-home visit. The assistant itself states no dollar figure.`,
+      `Countertops, appliances, plumbing/electrical work, and full-remodel construction are outside cabinet pricing and are scoped separately at the consultation.`,
       CATALOG_CONTENT.estimateDisclaimer,
     ].join("\n"),
   },

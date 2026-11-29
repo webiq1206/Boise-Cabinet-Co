@@ -233,9 +233,8 @@ test("home title and H1 preserve current custom-cabinet identity and quote entry
   assert.equal(gate.includes("window.location.assign(loginHref)"), true);
   const estimate = readFileSync("app/estimate/page.tsx", "utf8");
   assert.equal(estimate.includes("<h1"), true);
-  assert.match(estimate, /<EstimateCalculatorWizard fitViewport\s*\/>/);
-  const wizard = readFileSync("components/estimate/EstimateCalculatorWizard.tsx", "utf8");
-  assert.match(wizard, /<GuidedFlowShell/);
+  // The planning wizard was retired (owner, 29 November 2026) and is not mounted.
+  assert.doesNotMatch(estimate, /EstimateCalculatorWizard/);
   const guided = readFileSync("components/guided-flow/GuidedFlowShell.tsx", "utf8");
   assert.equal((guided.match(/<h2\b/g) || []).length, 2, "Both guided layouts retain subordinate headings");
   assert.doesNotMatch(guided, /<h1\b/);

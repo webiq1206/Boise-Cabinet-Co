@@ -1,5 +1,49 @@
 # Claude Code Project Instructions
 
+## Local estimators retired (owner, 29 November 2026)
+
+Owner: "Absolutely nothing can use the old original estimators." The only
+prices this site can produce come from the framed instant estimator
+(`/instant-estimate`, priced on p5homeco.com) and the shared document
+estimator in `lib/p5` (the released cost book). This section overrides any
+older note below that describes a planning range, the `/estimate` wizard or a
+structured `estimate` sent with a request.
+
+* The site's own planning engine stays in the repository, unreachable:
+  `shared/estimateEngine.ts`, `estimateValidation.ts`, `estimateRecord.ts`,
+  `estimateInputSchema.ts`, `lib/design/designToEstimate.ts`, and the screens
+  that ran it (`components/estimate/EstimateCalculatorWizard.tsx`, its lazy
+  wrapper, `EstimateResultPanel.tsx`, `components/approved/KitchenPlanningRange.tsx`).
+  Do not import a value from them or mount them again. A type-only import is
+  allowed. The engine's own tests (`tests/pricing`) are not part of prebuild
+  or CI and were already failing their sweep before this change.
+* `/estimate` is the request form and nothing else. The block under the form
+  (`estimate-d2-details`, which held the wizard) now links the instant
+  estimate. It keeps its test id, its `data-quote-dock-yield` and its
+  `data-estimate-wizard` marker on purpose: the form's docked send bar yields
+  to it, and the shared `scripts/lib/shortBrandEntry.mjs` opens it.
+* Room pages show no computed "typical range": a room the estimator prices
+  leads with the instant estimate, every room keeps "Request a quote".
+* `/api/consultation` drops any posted `estimate` or `estimateRecord` before
+  anything is stored, emailed or forwarded (only the address it carried is
+  kept). The p5 bridge receives no `estimate` and no planning range line in
+  `team_notes`, so nothing from this form reaches QuickBooks. The request, the
+  customer and team emails, the bridge and uploads are unchanged.
+  `ConsultationForm` clears a range an older page saved in the browser.
+* The chat assistant has no pricing tool (`get_business_info`, `save_lead`,
+  `request_human_handoff` only), states no dollar figure and points to
+  `/instant-estimate`. A lead from chat carries no estimate.
+* The client portal no longer shows a saved planning range
+  (`mapEstimate()` in `server/services/portalService.ts`). Saved data is left
+  as it is; the admin lead view still lists what an old request was shown.
+* Left alone because they compute no price: the design studio (it shows
+  selections only), the design pricing request, the progress beacon
+  (`/api/estimator-session`), the `$` to `$$$$$` finish tier markers, and the
+  lead marketplace bulk discount. `/api/estimate/calculate` already answered 410.
+* Guard: `tests/p5-local-estimators-retired.test.ts`
+  (`npm run verify:local-estimators-retired`, first in prebuild, and part of
+  the `tests/p5-*.test.ts` run in CI).
+
 ## Instant estimate (`/instant-estimate`): framed, never copied
 
 Owner decision, 13 November 2026: the P5 family's central estimator is the

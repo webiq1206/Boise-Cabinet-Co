@@ -42,13 +42,6 @@ import { SERVICE_AREA_CITIES,locationPath } from "@/shared/contentData";
 import { SERVICE_AREA_LIST } from "@/shared/serviceArea";
 import { CTA_ESTIMATE,CTA_INSTANT_ESTIMATE,CTA_QUOTE_HREF } from "@/shared/ctaCopy";
 import { estimatorProjectForRoom,instantEstimateHref } from "@/shared/instantEstimate";
-import {
-PROJECT_PRICING,
-calculateEstimate,
-formatPlanningCurrency,
-getDefaultSelectionsForProject,
-type ProjectType,
-} from "@/shared/estimateEngine";
 import { PROJECTS } from "@/shared/galleryData";
 import { SITE_CONFIG } from "@/shared/siteConfig";
 import { ENRICHMENT_IMAGES } from "@/shared/siteImages";
@@ -74,21 +67,6 @@ const SEO_NAME: Record<string, string> = {
   "built-ins": "Built-In",
 };
 const seoName = (room: { slug: string; name: string }) => SEO_NAME[room.slug] ?? room.name;
-
-/**
- * A room's typical planning range, computed with the estimator's own
- * canonical defaults (typical size, modern-shaker door, matte/standard
- * finish, Better construction) - the same defaults `DEFAULT_SELECTIONS` uses
- * elsewhere. Only rooms with a real pricing model return a range; the other
- * five room types (closet, garage, outdoor, wet-bar, bedroom) have no
- * modeled rate, so callers must handle `null` rather than see a guessed number.
- */
-function getTypicalRoomRange(roomSlug: string): { priceLow: number; priceHigh: number } | null {
-  if (!(roomSlug in PROJECT_PRICING)) return null;
-  const project = roomSlug as ProjectType;
-  const result = calculateEstimate(getDefaultSelectionsForProject(project));
-  return result ? { priceLow: result.priceLow, priceHigh: result.priceHigh } : null;
-}
 
 /** Room slugs mapped to the project-gallery `serviceType` values that genuinely depict that room. */
 const PROJECT_SERVICE_MATCH: Record<string, string[]> = {
@@ -154,7 +132,6 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
     roomCopy?.trustLine,
     room.slug === "built-ins" ? "Tell Boise Cabinet Co which room you are working on and what you need to store." : undefined,
   ].filter((paragraph): paragraph is string => Boolean(paragraph));
-  const typicalRange = getTypicalRoomRange(room.slug);
   // Rooms the family estimator can price lead with the instant estimate, opened on
   // that project; "Request a quote" stays beside it as the path to a person. Every
   // other room keeps "Request a quote" as its primary (shared/instantEstimate.ts).
@@ -277,17 +254,6 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
                   <p className="text-base text-foreground/90 leading-relaxed mb-3">{roomCopy.pricingNote}</p>
                   <p className="text-sm text-muted-foreground mb-4">{LEAD_TIME_LINE}</p>
                 </>
-              ) : typicalRange ? (
-                <p className="text-base text-foreground/90 leading-relaxed mb-3">
-                  Most {seo.label} projects plan from{" "}
-                  <strong className="text-foreground">
-                    {formatPlanningCurrency(typicalRange.priceLow)} to{" "}
-                    {formatPlanningCurrency(typicalRange.priceHigh)}
-                  </strong>{" "}
-                  installed in 2026, based on a typical size and Better-tier construction. Cabinetry
-                  only: countertops, demolition, haul-away and other trades are separate. Your exact
-                  range depends on linear footage, door style, and finish.
-                </p>
               ) : (
                 <p className="text-base text-foreground/90 leading-relaxed mb-3">
                   {sentenceStart(seo.phrase)} are sized and priced individually based on your layout and

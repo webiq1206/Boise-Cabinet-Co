@@ -7,21 +7,17 @@ import Link from "next/link";
 import { ImagePlus, Loader2, MessageCircle, Send, X } from "lucide-react";
 import {loadBrowserDraft,persistBrowserDraft,loadCachedFiles,cacheFiles} from '@/lib/p5/browserDraft';
 import {SCOPE_TEXT_LIMIT,SCOPE_BATCH_LIMIT,SCOPE_FILE_LIMIT} from '@/lib/p5/scope';
-import type { CombinedEstimateResult, EstimateSelections } from "@/shared/estimateEngine";
-import { formatPlanningCurrency } from "@/shared/planningCurrency";
-import { loadWizardState, saveWizardState } from "@/lib/estimate/wizardPersistence";
 import { track } from "@/lib/analytics/track";
 import { cn } from "@/lib/utils";
 
 /**
- * Conversational estimating assistant widget.
+ * Site assistant widget.
  *
- * Shares its structured project state with the guided estimator via
- * wizardPersistence, so rooms planned in chat prefill the wizard and vice
- * versa - the homeowner never repeats themselves, and both surfaces price
- * through the same engine. Renders nothing when the assistant API reports
- * itself unavailable (no key configured), leaving the site exactly as it
- * was without chat.
+ * It shows no price and keeps no pricing state: the site's own planning
+ * engine was retired (owner, 29 November 2026), and a visitor who wants a
+ * price is pointed to the instant estimate. Renders nothing when the
+ * assistant API reports itself unavailable (no key configured), leaving the
+ * site exactly as it was without chat.
  */
 
 interface ChatMessage {
@@ -37,7 +33,7 @@ const MAX_PHOTOS = 3;
 const GREETING: ChatMessage = {
   role: "assistant",
   content:
-    "Hi! I can answer questions about cabinets and connect you with our team. If you want an estimate, tell me what you have in mind and use Continue project to carry it into the estimator.",
+    "Hi! I can answer questions about cabinets and connect you with our team. For a price, the instant estimate shows a free preliminary price range on screen.",
 };
 
 /** Routes where the launcher stays out of the way. */
@@ -93,37 +89,6 @@ async function fileToDataUrl(file: File): Promise<string | null> {
   return canvas.toDataURL("image/jpeg", 0.8);
 }
 
-function EstimateCard({ estimate }: { estimate: CombinedEstimateResult }) {
-  return (
-    <div className="mx-4 mb-2 rounded-md border border-border bg-secondary/40 px-3 py-2.5 text-sm">
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
-          Planning range
-        </span>
-        <span className="font-sans font-medium text-foreground">
-          {formatPlanningCurrency(estimate.priceLow)} to {formatPlanningCurrency(estimate.priceHigh)}
-        </span>
-      </div>
-      {estimate.rooms.length > 1 && (
-        <ul className="mt-1.5 space-y-0.5">
-          {estimate.rooms.map((room, i) => (
-            <li key={i} className="flex justify-between gap-2 text-xs text-muted-foreground">
-              <span>{room.projectLabel}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      <Link
-        href="/estimate"
-        className="mt-1.5 inline-block text-xs font-medium text-accent underline underline-offset-2"
-        onClick={() => track("assistant_estimate_reviewed", { placement: "widget_card" })}
-      >
-        Review and refine in the estimator
-      </Link>
-    </div>
-  );
-}
-
 export function AssistantWidget() {
   const pathname = usePathname();
   const formInView = useFormInView(pathname, true);
@@ -134,7 +99,6 @@ export function AssistantWidget() {
   const [photos, setPhotos] = useState<string[]>([]);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [estimate, setEstimate] = useState<CombinedEstimateResult | null>(null);
   const [wizardBarActive, setWizardBarActive] = useState(false);
   const [contactClear, setContactClear] = useState(true);
   const [footerInView, setFooterInView] = useState(false);
@@ -231,17 +195,6 @@ export function AssistantWidget() {
       if (prev.length) return prev;
       const restored = loadChat();
       if (restored) return restored;
-      // Acknowledge estimator progress instead of re-asking for it.
-      const rooms = loadWizardState()?.rooms ?? [];
-      const started = rooms.filter((r) => r.project).length;
-      if (started > 0) {
-        return [
-          {
-            role: "assistant",
-            content: `Welcome back! I can see the project you've started in the estimator${started > 1 ? ` (${started} rooms)` : ""} - I'll build on it rather than starting over. What would you like to do next: refine it, add a room, or get your current range?`,
-          },
-        ];
-      }
       return [GREETING];
     });
   }, [pathname]);
@@ -288,7 +241,6 @@ export function AssistantWidget() {
     setPending(true);
     track("assistant_message_sent", { has_photo: photos.length > 0 });
     try {
-      const rooms = loadWizardState()?.rooms ?? [];
       const res = await fetch("/api/assistant/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -300,14 +252,11 @@ export function AssistantWidget() {
             content: m.content,
             ...(i === nextMessages.length - 1 && m.images ? { images: m.images } : {}),
           })),
-          rooms,
           page: pathname ?? "",
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         reply?: string;
-        rooms?: EstimateSelections[];
-        estimate?: CombinedEstimateResult | null;
         error?: string;
       };
       if (!res.ok || !data.reply) {
@@ -316,16 +265,6 @@ export function AssistantWidget() {
       const withReply = [...nextMessages, { role: "assistant" as const, content: data.reply }];
       setMessages(withReply);
       saveChat(withReply);
-      setEstimate(data.estimate ?? null);
-      // Sync the shared project state back to the wizard store so the guided
-      // estimator (and the consultation forms) pick up chat-built rooms.
-      if (Array.isArray(data.rooms)) {
-        const existing = loadWizardState();
-        if (JSON.stringify(existing?.rooms ?? []) !== JSON.stringify(data.rooms)) {
-          saveWizardState({ rooms: data.rooms, currentIndex: existing?.currentIndex ?? 0 });
-          window.dispatchEvent(new CustomEvent("brc_estimate_updated"));
-        }
-      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "The assistant hit a snag. Please try again.");
       track("assistant_error", {});

@@ -632,7 +632,9 @@ test("Step 1: the visitor's response and the customer's confirmation do not wait
   assert.deepEqual(team.map((message) => message.to), [OTHER]);
   assert.equal(team[0].subject, "New consultation request: Ada Example");
   const firstRoom = currentRecord.rooms[0];
-  assert.ok(team[0].html.includes(money(firstRoom.priceLow) + " to " + money(firstRoom.priceHigh)), "the fallback email uses the current per-room range");
+  // Local estimators retired (owner, 29 November 2026): a posted planning range is dropped.
+  assert.equal(team[0].html.includes(money(firstRoom.priceLow)), false, "the fallback email carries no local planning range");
+  assert.doesNotMatch(team[0].html, /Planning range/i);
   assert.match(team[0].html, /Parcel: R1234567890/);
   assert.match(team[0].html, /leadId=lead-77/);
   assert.equal(customerMail(h.mail).length, 1, "still one confirmation");
@@ -653,20 +655,19 @@ test("Step 1: the bridge body asks p5 to confirm and carries well-formed team_no
     assert.match(note, /^[A-Z][A-Za-z0-9 .]*: \S/);
   }
   assert.deepEqual(notes, [
-    `Planning range: ${money(currentRecord.rangeLow)} to ${money(currentRecord.rangeHigh)}`,
-    "Planning confidence: Planning range, 2 rooms",
     "Budget: $25k to $40k",
     "Timeline: 1 to 3 months",
-    ...rebuiltEstimate.rooms.map((room,i) => `Room ${i+1}: ${room.project}; ${money(room.priceLow)} to ${money(room.priceHigh)}; ${room.sizeLabel}${room.finish ? "; " + room.finish : ""}`),
     "Parcel: R1234567890",
     "Home size: about 2,140 sq ft",
     "Lot: 7,405 sq ft",
     "Permits: City of Boise",
     `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}/?leadId=lead-77`,
   ]);
-  // The planning range stays out of the fields p5 stores on the lead: it
-  // travels only in team_notes (the email) and estimate (QuickBooks).
-  const { team_notes: _notes, estimate: _estimate, ...stored } = post;
+  // Local estimators retired (owner, 29 November 2026): the posted planning
+  // range reaches p5 nowhere, not in team_notes and not as an estimate.
+  assert.equal("estimate" in post, false);
+  assert.doesNotMatch(JSON.stringify(post), new RegExp(`Planning range|${money(currentRecord.rangeLow).replace("$", "\\$")}`));
+  const { team_notes: _notes, ...stored } = post;
   assert.doesNotMatch(JSON.stringify(stored), /Planning range|\$16,800|R1234567890/);
   // p5's email reaches HubSpot: no cost, margin or other internal figure in a note.
   for (const note of notes) assert.doesNotMatch(note, INTERNAL_WORDS, note);
@@ -675,27 +676,22 @@ test("Step 1: the bridge body asks p5 to confirm and carries well-formed team_no
   assert.equal(teamMail(h.mail).length, 0, "p5 confirmed and the only recipient is the shared inbox: one team email, p5's");
 });
 
-// The planning range also travels as a structured `estimate`, so p5 can create
-// the QuickBooks customer and an unsent estimate. Customer amounts only, never
-// marked verified (the range comes from the browser), and nothing at all when
-// the numbers do not hold up. Builder tests: tests/p5-site-estimate.test.ts.
-test("Step 1: a request with a planning range carries the structured estimate", async () => {
+// Local estimators retired (owner, 29 November 2026): this site prices
+// nothing, so a planning range posted by an old page is dropped. No structured
+// `estimate` reaches p5 (so nothing from this form reaches QuickBooks) and the
+// request itself goes through as any other.
+test("Step 1: a request that posts a planning range sends no estimate and no range", async () => {
   const { h, response } = await step1({ p5: { kind: "json", body: { ok: true, alert: "sent" } } });
   assert.equal(response.body.accepted, true);
   const [post] = h.posts;
-  assert.deepEqual(post.estimate, teamEmail.consultationSiteEstimate({estimate:rebuiltEstimate}));
-  const estimate = post.estimate as { low:number; high:number;lines: Array<{ amount: number }> };
-  assert.equal(estimate.low, currentRecord.rangeLow);
-  assert.equal(estimate.high, currentRecord.rangeHigh);
-  assert.notEqual(estimate.low, WIZARD_ESTIMATE.priceLow, "browser supplied totals cannot override the server calculation");
-  assert.equal("verified" in estimate, false);
-  assert.equal(estimate.lines.reduce((sum, line) => sum + line.amount, 0), (estimate.low + estimate.high) / 2);
-  assert.doesNotMatch(JSON.stringify(post.estimate), INTERNAL_WORDS);
-  // Everything else in the body is as it was.
+  assert.equal("estimate" in post, false);
   assert.equal(post.team_alert, "confirm");
-  assert.equal((post.team_notes as string[])[0], `Planning range: ${money(currentRecord.rangeLow)} to ${money(currentRecord.rangeHigh)}`);
+  assert.equal((post.team_notes as string[]).some((note) => /Planning range|Room \d/.test(note)), false);
+  assert.doesNotMatch(JSON.stringify(post), INTERNAL_WORDS);
+  assert.equal(rebuiltEstimate.rooms.length > 0, true, "the body did post a range");
   h.release();
   await quiet(() => h.runDeferred());
+  assert.equal(customerMail(h.mail).length, 1, "the customer is still confirmed");
 });
 
 test("Step 1: numbers that do not hold up send no estimate, and the request goes through unchanged", async () => {

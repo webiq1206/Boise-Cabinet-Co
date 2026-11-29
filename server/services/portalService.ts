@@ -107,33 +107,13 @@ const DEMO_MESSAGES: PortalMessage[] = [
   },
 ];
 
-function mapEstimate(p: Project): PortalEstimate | null {
-  const raw = (
-    p.serviceData as
-      | {
-          estimate?: {
-            project?: string;
-            finish?: string;
-            priceLow?: number;
-            priceHigh?: number;
-            sizeLabel?: string;
-          };
-        }
-      | null
-      | undefined
-  )?.estimate;
-  if (!raw) return null;
-  const rangeLabel =
-    typeof raw.priceLow === "number" && typeof raw.priceHigh === "number"
-      ? `$${raw.priceLow.toLocaleString()} \u2013 $${raw.priceHigh.toLocaleString()}`
-      : "";
-  if (!raw.finish && !rangeLabel) return null;
-  return {
-    projectLabel: raw.project ?? "",
-    sizeLabel: raw.sizeLabel ?? "",
-    scope: raw.finish ?? "",
-    rangeLabel,
-  };
+/**
+ * A project's saved planning range came from the site's own planning engine,
+ * retired on 29 November 2026 (owner: nothing uses the old estimators), so
+ * the portal no longer shows it. The saved data is left as it is.
+ */
+function mapEstimate(_project: Project): PortalEstimate | null {
+  return null;
 }
 
 function mapProject(p: Project): PortalProjectSummary {

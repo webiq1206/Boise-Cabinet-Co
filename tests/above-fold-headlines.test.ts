@@ -27,8 +27,9 @@ test("each first-screen page has one swappable headline and the existing wording
   assert.match(read("app/cabinets/[room]/page.tsx"), /roomCopy.h1Accent/);
   assert.match(read("app/estimate/page.tsx"), /Request a cabinet quote<\/h1>/);
   assert.match(read("app/estimate/page.tsx"), /KitchenCabinetsQuoteForm/);
-  assert.match(read("app/estimate/page.tsx"), /Prefer a step-by-step planning range/);
-  assert.match(read("app/estimate/page.tsx"), /EstimateCalculatorWizard/);
+  // The planning wizard was retired (owner, 29 November 2026): the instant estimate link takes its place.
+  assert.doesNotMatch(read("app/estimate/page.tsx"), /EstimateCalculatorWizard/);
+  assert.match(read("app/estimate/page.tsx"), /INSTANT_ESTIMATE_HREF/);
 });
 
 test("call and text links are the site E.164 phone, rendered on each first-screen page", () => {
