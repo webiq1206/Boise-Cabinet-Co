@@ -9,9 +9,6 @@ import {
   executeAssistantTool,
   type AssistantToolContext,
 } from "@/lib/assistant/tools";
-import { calculateCombinedEstimate } from "@/shared/estimateEngine";
-import { validateCombinedEstimate } from "@/shared/estimateValidation";
-import { MAX_ROOMS, roomSelectionsSchema } from "@/shared/estimateInputSchema";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -19,11 +16,10 @@ export const maxDuration = 120;
 /**
  * Conversational estimating assistant.
  *
- * Stateless per request: the client sends the conversation history and the
- * shared structured project state each turn. All pricing goes through the
- * calculate_estimate tool (same engine module as the guided estimator); all
- * business facts go through get_business_info. The model itself never
- * originates a number or a business claim - see lib/assistant/tools.ts.
+ * Stateless per request: the client sends the conversation history each turn.
+ * The assistant states no price (the site's own planning engine was retired,
+ * owner, 29 November 2026) and points to the instant estimate; all business
+ * facts go through get_business_info. See lib/assistant/tools.ts.
  */
 
 // Abuse / cost protection for this paid AI endpoint (remove-cabinets pattern).
@@ -45,13 +41,12 @@ const chatMessageSchema = z.object({
 
 const bodySchema = z.object({
   messages: z.array(chatMessageSchema).min(1).max(40),
-  rooms: z.array(roomSelectionsSchema).max(MAX_ROOMS).optional().default([]),
   /** Pathname the widget is open on, for page-aware context. */
   page: z.string().max(200).optional().default(""),
 });
 
 const FRIENDLY_UNAVAILABLE =
-  "The assistant isn't available right now. You can call or text (208) 477-1169, or use the estimate form - everything works without chat.";
+  "The assistant isn't available right now. You can call or text (208) 477-1169, or use the request form - everything works without chat.";
 
 type ImageBlock = {
   type: "image";
@@ -110,7 +105,6 @@ export async function POST(request: NextRequest) {
       .join("\n");
 
     const ctx: AssistantToolContext = {
-      rooms: body.rooms,
       transcript,
       clientIp: ip,
       leadSaved: false,
@@ -119,7 +113,7 @@ export async function POST(request: NextRequest) {
 
     // Build Anthropic messages. Photos are attached only from the latest user
     // turn (context-only; bounded cost); the per-turn context block carries the
-    // page and the shared project state so wizard progress is never re-asked.
+    // page the visitor is on.
     const messages: Anthropic.MessageParam[] = body.messages.map((m, i) => {
       const isLast = i === body.messages.length - 1;
       if (m.role === "assistant") {
@@ -135,7 +129,7 @@ export async function POST(request: NextRequest) {
         blocks.push({ type: "text", text: "[The homeowner shared a photo of their space here.]" });
       }
       const contextBlock = isLast
-        ? `[context]\npage: ${body.page || "unknown"}\nproject state (shared with the guided estimator): ${JSON.stringify(ctx.rooms)}\n[/context]\n\n`
+        ? `[context]\npage: ${body.page || "unknown"}\n[/context]\n\n`
         : "";
       blocks.push({ type: "text", text: `${contextBlock}${m.content || "(photo only)"}` });
       return { role: "user", content: blocks };
@@ -210,12 +204,8 @@ export async function POST(request: NextRequest) {
       reply = "Sorry - I lost my train of thought. Could you say that again?";
     }
 
-    const estimate = null;
-
     return NextResponse.json({
       reply,
-      rooms: ctx.rooms,
-      estimate,
       leadSaved: ctx.leadSaved,
       handoffRequested: ctx.handoffRequested,
     });

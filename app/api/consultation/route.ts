@@ -30,9 +30,8 @@ import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { sendCapiLead } from "@/lib/analytics/metaCapi";
 import { forwardLeadToDashboard } from "@/lib/leadDashboard";
 import { forwardConsultationToP5Intake, type P5BridgeResult } from "@/server/services/p5IntakeBridge";
-import { consultationSiteEstimate, consultationTeamNotes, sendTeamEmailAfterBridge } from "@/server/services/teamEmail";
-import { buildEstimateRecord, type EstimateRecord } from "@/shared/estimateRecord";
-import { getDefaultSelectionsForProject, PROJECT_LABELS, type ProjectType } from "@/shared/estimateEngine";
+import type { EstimateRecord } from "@/shared/estimateRecord";
+import { consultationTeamNotes, sendTeamEmailAfterBridge } from "@/server/services/teamEmail";
 import { issueDetailsToken } from "@/server/services/consultationDetails";
 import { quoteSecret } from "@/server/services/consultationFiles";
 import {
@@ -80,25 +79,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const data = parsed.data;
-    // Always price new requests from their selections. Earlier stored customer records stay as issued.
-    const attached = data.estimateRecord;
-    if (attached) {
-      const rooms = attached.rooms.flatMap(room=>{
-        if (!Object.hasOwn(PROJECT_LABELS,room.project) || !Number.isFinite(room.sizeBaseLf) || room.sizeBaseLf<=0) return [];
-        const defaults=getDefaultSelectionsForProject(room.project as ProjectType);
-        return [{...defaults,project:room.project,size:room.sizeBaseLf,sizeUpper:room.sizeUpperLf,
-          layout:room.layout,doorStyle:room.doorStyle,finishSlug:room.finishSlug,finishCategory:room.finishCategory,
-          finishTier:room.finishTier,construction:room.construction}];
-      });
-      const priced = rooms.length===attached.rooms.length ? buildEstimateRecord({rooms,capturedAt:attached.capturedAt,budget:attached.budget,notes:attached.notes,propertyAddress:attached.propertyAddress}):null;
-      data.estimateRecord=priced?{...attached,...priced,rooms:priced.rooms.map(room=>({...room}))}:undefined;
-      if (priced && data.estimate) {
-        data.estimate={...data.estimate,priceLow:priced.rangeLow,priceHigh:priced.rangeHigh,rooms:priced.rooms.map(room=>({project:room.projectLabel,finish:room.finishLabel,sizeLabel:room.sizeLabel,priceLow:room.priceLow,priceHigh:room.priceHigh}))};
-      } else if (!priced) data.estimate=undefined;
-    } else {
-      data.estimate=undefined;
-    }
+    // Local estimators retired (owner, 29 November 2026): this site no longer
+    // prices anything. A planning range or estimate record posted by an old
+    // page is dropped before anything is stored, emailed or forwarded; only
+    // the address it carried is kept. Prices come from the instant estimator.
+    const posted = parsed.data;
+    const data = {
+      ...posted,
+      address: posted.address || posted.estimateRecord?.propertyAddress || posted.address,
+      estimate: undefined as typeof posted.estimate,
+      estimateRecord: undefined as typeof posted.estimateRecord,
+    };
 
     // What every destination stores: the visitor's project type or a sortable
     // default, and their own words led by the callback marker or reply channel.
@@ -297,21 +288,16 @@ export async function POST(request: NextRequest) {
           bestTime: data.requestKind === "callback" ? data.bestTime : null,
           submissionKind: "initial",
           // What this site's own team email carries and the fields above do
-          // not: the planning range with its per-room amounts, the property
-          // lookup, and the lead dashboard link. p5 prints it in its email.
+          // not: the property lookup and the lead dashboard link. No planning
+          // range: this site prices nothing (local estimators retired). p5 prints it in its email.
           teamNotes: consultationTeamNotes({
-            estimate: data.estimate,
+            estimate: undefined,
             propertyProfile: data.propertyProfile,
             budget: data.budget,
             timeline: data.timeline,
             source: data.source,
             leadId: capturedLeadId,
           }),
-          // The planning range, structured, so p5 can create the QuickBooks
-          // customer and an unsent estimate. Customer amounts only. Nothing
-          // when the numbers from the browser do not hold up; the request
-          // itself still goes.
-          estimate: consultationSiteEstimate({ estimate: data.estimate, requestKind: data.requestKind }),
         });
         const pending = bridge;
         after(() => pending);
@@ -322,10 +308,7 @@ export async function POST(request: NextRequest) {
 
     // Mirror the lead to the external Boise Remodeling lead dashboard.
     // Only after a durable local request exists. This does not prove CRM receipt.
-    // The zod schema for the record is deliberately permissive (rooms are
-    // validated as loose objects so a new field never 400s a real lead), so the
-    // parsed type is wider than EstimateRecord. The client builds this with
-    // buildEstimateRecord, so the shape is known at runtime.
+    // Always null since the local estimators were retired: no record is kept.
     const rec = (data.estimateRecord ?? null) as EstimateRecord | null;
     forwardLeadToDashboard({
       fullName: data.name,

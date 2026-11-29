@@ -19,16 +19,7 @@ import {
 import { LAYOUT_BY_SLUG } from "@/shared/catalog/layouts";
 import { glossSheenClass } from "@/shared/catalog/glossSurface";
 import { ROOM_BY_SLUG } from "@/shared/catalog/roomCategories";
-import {
-  CONSTRUCTION_OPTIONS,
-  getProjectSizeConfig,
-  type ConstructionTier,
-  type ProjectType,
-} from "@/shared/estimateEngine";
-import {
-  getDesignEstimate,
-  designToEstimateSelections,
-} from "@/lib/design/designToEstimate";
+import type { ConstructionTier } from "@/shared/estimateEngine";
 import {
   getDesignProgress,
   type DesignStepId,

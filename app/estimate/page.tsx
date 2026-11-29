@@ -5,7 +5,8 @@ import { KitchenCabinetsQuoteForm } from "@/components/marketing/KitchenCabinets
 import {withBrandPageMetadata} from '@/lib/brand-page-metadata';
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { LazyEstimateCalculatorWizard as EstimateCalculatorWizard } from "@/components/estimate/LazyEstimateCalculatorWizard";
+import Link from "next/link";
+import { CTA_INSTANT_ESTIMATE, INSTANT_ESTIMATE_HREF } from "@/shared/ctaCopy";
 import { catalogMetadata, catalogDescription } from "@/lib/catalog-metadata";
 import { buildCanonical } from "@/lib/page-metadata";
 import { generateBreadcrumbSchema, generateWebPageSchema } from "@/lib/schema";
@@ -68,11 +69,16 @@ export default function EstimatePage() {
           <KitchenCabinetsQuoteForm context="cabinet-project" heading={null} dock showPhone={false} />
         </div>
       </section>
-      {/* Hidden once the request is sent (app/globals.css, "estimate-planner"): the
-          success screen must not be followed by another set of questions. */}
+      {/* The step-by-step planning range was retired (owner, 29 November 2026:
+          nothing uses the old estimators). A visitor who wants a price range
+          is sent to the instant estimator; this page stays the path to a
+          person. Hidden once the request is sent (app/globals.css,
+          "estimate-planner"). The block keeps its place, its test id and the
+          data-estimate-wizard marker: the form's docked send bar yields to it
+          while it is open, and the shared entry check opens it. */}
       <details className="estimate-planner mx-auto w-full max-w-3xl px-6 pb-24" data-testid="estimate-d2-details" data-quote-dock-yield="">
         <summary className="min-h-11 cursor-pointer py-3 underline">
-          Prefer a step-by-step planning range?
+          Want a preliminary price range first?
         </summary>
         <Button asChild variant="brandOutline" className="min-h-14 whitespace-normal">
         <a
@@ -83,7 +89,13 @@ export default function EstimatePage() {
         </a>
         </Button>
         <div className="pt-4" data-estimate-wizard="">
-          <EstimateCalculatorWizard fitViewport />
+          <p className="text-base leading-relaxed text-muted-foreground">
+            Our instant estimate shows a free preliminary price range for your project on screen, any time, with no
+            appointment. Exact pricing follows a free in-home design visit.
+          </p>
+          <Button asChild variant="brand" className="mt-4 min-h-14 whitespace-normal">
+            <Link href={INSTANT_ESTIMATE_HREF} data-testid="estimate-instant-link">{CTA_INSTANT_ESTIMATE}</Link>
+          </Button>
         </div>
       </details>
     </>

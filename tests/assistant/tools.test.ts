@@ -3,10 +3,10 @@
  *
  * Run with: npm run test:assistant   (npx tsx tests/assistant/tools.test.ts)
  *
- * Covers: update_project normalization and missing-info reporting,
- * calculate_estimate parity with the engine, knowledge grounding (every topic
- * resolves; no dollar figures can leak in via knowledge), and save_lead body
- * parity with the consultation form the wizard submits.
+ * Covers: the retirement of the local pricing tools (owner, 29 November
+ * 2026: nothing uses the old estimators), knowledge grounding (every topic
+ * resolves; no dollar figures can leak in via knowledge), and the save_lead
+ * body, which never carries an estimate.
  */
 
 import {
@@ -19,15 +19,6 @@ import {
   KNOWLEDGE_TOPICS,
   KNOWLEDGE_TOPIC_KEYS,
 } from "../../shared/assistantKnowledge";
-import {
-  EMPTY_SELECTIONS,
-  buildCombinedConsultationPayload,
-  buildCombinedStoredEstimate,
-  calculateCombinedEstimate,
-  getDefaultSelectionsForProject,
-} from "../../shared/estimateEngine";
-import { buildEstimateRecord } from "../../shared/estimateRecord";
-
 let passed = 0;
 let failed = 0;
 
@@ -40,9 +31,8 @@ function check(condition: boolean, message: string) {
   }
 }
 
-function ctx(rooms = [] as AssistantToolContext["rooms"]): AssistantToolContext {
+function ctx(): AssistantToolContext {
   return {
-    rooms,
     transcript: "Homeowner: hi\nAssistant: hello",
     clientIp: "test",
     leadSaved: false,
@@ -52,7 +42,11 @@ function ctx(rooms = [] as AssistantToolContext["rooms"]): AssistantToolContext 
 
 async function main() {
   // ── Tool definitions are well-formed ──────────────────────────────────────
-  check(ASSISTANT_TOOLS.length === 5, "five tools defined");
+  check(ASSISTANT_TOOLS.length === 3, "three tools defined");
+  check(
+    !ASSISTANT_TOOLS.some((tool) => tool.name === "calculate_estimate" || tool.name === "update_project"),
+    "the assistant has no pricing tool",
+  );
   for (const tool of ASSISTANT_TOOLS) {
     check(
       tool.input_schema.additionalProperties === false &&
@@ -61,57 +55,11 @@ async function main() {
     );
   }
 
-  // ── update_project ────────────────────────────────────────────────────────
-  {
-    const c = ctx();
-    const result = (await executeAssistantTool(
-      "update_project",
-      { rooms: [{ ...EMPTY_SELECTIONS, project: "kitchen", size: 24 }] },
-      c,
-    )) as { ok?: boolean; rooms?: Array<Record<string, unknown>> };
-    check(result.ok === true, "update_project accepts a partial kitchen");
-    check(c.rooms.length === 1 && c.rooms[0].project === "kitchen", "context rooms updated");
-    const status = result.rooms?.[0] as {
-      priceable: boolean;
-      missingForPricing: string[];
-      optionalRefinements: string[];
-    };
-    check(status.priceable === false, "kitchen without uppers is not yet priceable");
-    check(
-      status.missingForPricing.some((m) => m.includes("upper")),
-      "missing info names the upper run",
-    );
-    check(
-      status.optionalRefinements.some((r) => r.includes("door style")),
-      "refinements include door style",
-    );
-
-    const bad = (await executeAssistantTool(
-      "update_project",
-      { rooms: [{ project: "castle" }] },
-      c,
-    )) as { error?: string };
-    check(Boolean(bad.error), "update_project rejects unknown project types");
-    check(c.rooms[0].project === "kitchen", "rejected update leaves state untouched");
-
-    // Oversized values normalize exactly as the engine clamps them.
-    const clamped = (await executeAssistantTool(
-      "update_project",
-      { rooms: [{ ...EMPTY_SELECTIONS, project: "kitchen", size: 999, sizeUpper: 999 }] },
-      c,
-    )) as { rooms?: Array<{ normalizedValues: { size: number; sizeUpper: number } }> };
-    check(
-      clamped.rooms?.[0].normalizedValues.size === 60 &&
-        clamped.rooms?.[0].normalizedValues.sizeUpper === 50,
-      "oversized runs normalize to the engine's project maxima",
-    );
-  }
-
-  // All pricing paths now converge on the reviewed-scope estimator.
-  for(const rooms of [[],[getDefaultSelectionsForProject('kitchen')],[{...EMPTY_SELECTIONS,project:'kitchen' as const,size:24}]]){
-    const result=await executeAssistantTool('calculate_estimate',{},ctx(rooms));
-    check(result.priceable===false&&result.nextStep==='/estimate','chat routes pricing to the shared estimator');
-    check(!('priceLow' in result)&&!('priceHigh' in result),'chat never publishes a competing legacy price');
+  // ── the retired pricing tools answer as unknown tools ─────────────────────
+  for (const retired of ["calculate_estimate", "update_project"]) {
+    const result = (await executeAssistantTool(retired, { rooms: [] }, ctx())) as Record<string, unknown>;
+    check(Boolean(result.error), `${retired} is no longer a tool`);
+    check(!("priceLow" in result) && !("priceHigh" in result), `${retired} returns no price`);
   }
 
   // ── get_business_info ─────────────────────────────────────────────────────
@@ -147,7 +95,7 @@ async function main() {
     }
 
     // No dollar figures may ever enter through knowledge - prices come only
-    // from calculate_estimate.
+    // from the instant estimate.
     for (const topic of KNOWLEDGE_TOPICS) {
       check(
         !/\$\s?\d/.test(topic.content),
@@ -156,12 +104,8 @@ async function main() {
     }
   }
 
-  // ── save_lead body parity with the consultation form ──────────────────────
+  // ── save_lead body: the request, never an estimate ───────────────────────
   {
-    const rooms = [
-      getDefaultSelectionsForProject("kitchen"),
-      getDefaultSelectionsForProject("bathroom"),
-    ];
     const input = {
       name: "Test Homeowner",
       phone: "(208) 555-0100",
@@ -171,33 +115,18 @@ async function main() {
       budget: "$30k - $50k",
       timeline: "1 - 3 months",
     };
-    const body = buildAssistantLeadBody(input, { rooms, transcript: "Homeowner: hi" });
-
-    // The estimate payload must be byte-identical to what ConsultationFields
-    // builds for the same rooms.
-    check(body.estimate===null&&body.estimateRecord===null,'human handoff preserves the request without attaching unreviewed legacy prices');
-    check(body.projectType === "other", "multi-room lead resolves to whole-home type");
+    const body = buildAssistantLeadBody(input, { transcript: "Homeowner: hi" });
+    check(body.estimate === null && body.estimateRecord === null, "a lead from chat attaches no estimate");
+    check(body.projectType === "other", "the team sorts the project from the conversation");
     check(body.source === "assistant" && body.sourceDetail === "assistant_chat", "source fields set");
     check(typeof body.conversationTranscript === "string", "transcript attached");
     check(body.companyWebsite === "", "honeypot left empty");
-
-    const single = buildAssistantLeadBody(input, {
-      rooms: [getDefaultSelectionsForProject("bathroom")],
-      transcript: "",
-    });
-    check(single.projectType === "bathroom", "single bathroom maps to its consult type");
-
-    const noRooms = buildAssistantLeadBody(input, { rooms: [], transcript: "" });
-    check(
-      noRooms.estimate === null && noRooms.estimateRecord === null,
-      "lead without priceable rooms attaches no estimate (never fabricated)",
-    );
 
     // Invalid contact details are rejected before any submission.
     const invalid = (await executeAssistantTool(
       "save_lead",
       { ...input, email: "not-an-email" },
-      ctx(rooms),
+      ctx(),
     )) as { saved: boolean; error?: string };
     check(invalid.saved === false && Boolean(invalid.error), "invalid email rejected pre-submit");
   }

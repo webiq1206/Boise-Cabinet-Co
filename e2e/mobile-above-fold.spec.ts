@@ -45,7 +45,7 @@ async function assertAboveFold(page: Page, width: number, height: number, headli
 
   if (path === "/estimate") {
     await expect(page.locator("#estimate-request")).toBeVisible();
-    await expect(page.getByText("Prefer a step-by-step planning range?")).toBeVisible();
+    await expect(page.getByText("Want a preliminary price range first?")).toBeVisible();
 
   }
 }

@@ -1,5 +1,4 @@
 import type { EstimateRecord } from "@/shared/estimateRecord";
-import { formatEstimateRecordText } from "@/shared/estimateRecord";
 
 const LEAD_DASHBOARD_URL =
   process.env.LEAD_DASHBOARD_API_URL || "https://leads.boiseremodeling.co/api/external/leads";
@@ -68,7 +67,8 @@ function clampScope(text: string): string {
 export function buildLeadDashboardBody(input: ForwardLeadInput): Record<string, unknown> {
   const { notes, estimate, ...rest } = input;
 
-  const summary = estimate ? formatEstimateRecordText(estimate) : "";
+  // No planning range is forwarded: the local estimators were retired (29 November 2026).
+  const summary = "";
   // Notes first so a human reading the field sees the homeowner's own words
   // before the generated block.
   const scope = [notes?.trim(), summary].filter(Boolean).join("\n\n");

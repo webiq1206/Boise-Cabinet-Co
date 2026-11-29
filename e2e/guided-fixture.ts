@@ -8,10 +8,10 @@ export async function isolateFixtureRequests(page: Page) {
   });
 }
 
-/** The optional public planner is distinct from /estimate/scope's retained engine. */
+/** The block under the request form. It held the planning wizard until 29 November 2026 and now links the instant estimate. */
 export async function openGuidedRequest(page: Page) {
   await expect(page.locator('#estimate-request form')).toBeVisible();
-  const summary = page.locator('summary', {hasText: 'Prefer a step-by-step planning range?'});
+  const summary = page.locator('summary', {hasText: 'Want a preliminary price range first?'});
   await expect(summary).toBeVisible();
   await summary.focus();
   await summary.press('Enter');

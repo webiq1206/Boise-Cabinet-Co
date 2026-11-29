@@ -39,13 +39,7 @@ import type {
   CombinedStoredEstimate,
   EstimateSelections,
 } from "@/shared/estimateEngine";
-import { buildEstimateRecord } from "@/shared/estimateRecord";
-import {
-  buildConsultationEstimatePayload,
-  buildCombinedConsultationPayload,
-  formatPlanningCurrency,
-  mapEstimateProjectToConsultType,
-} from "@/shared/estimateEngine";
+import { mapEstimateProjectToConsultType } from "@/shared/consultProjectType";
 import { clearWizardState } from "@/lib/estimate/wizardPersistence";
 import { trackEstimatorEvent } from "@/lib/design/designAnalytics";
 import { trackMetaLead } from "@/lib/analytics/metaPixel";
@@ -156,135 +150,6 @@ function FieldError() {
       <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
       <span>{message}</span>
     </p>
-  );
-}
-
-function EstimateSummaryCard({ estimate, compact = false }: { estimate: StoredEstimate; compact?: boolean }) {
-  if (compact) {
-    // One-line range + project so the submit step fits a single screen.
-    return (
-      <div
-        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm bg-accent/5 border border-accent/20"
-        data-testid="text-estimate-summary"
-      >
-        <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" />
-        <div className="min-w-0 flex-1">
-          <span className="font-medium text-foreground" data-testid="text-estimate-range">
-            <DisplayNum>
-              {formatPlanningCurrency(estimate.priceLow)} to {formatPlanningCurrency(estimate.priceHigh)}
-            </DisplayNum>
-          </span>
-          <span className="ml-2 text-xs text-muted-foreground">{estimate.projectLabel}</span>
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div
-      className="flex gap-3 rounded-lg p-4 text-sm bg-accent/5 border border-accent/20"
-      data-testid="text-estimate-summary"
-    >
-      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
-        <CheckCircle2 className="h-4 w-4" />
-      </span>
-      <div className="min-w-0">
-        <p className="text-xs font-medium uppercase tracking-wide text-accent">Your planning range</p>
-        <p className="mt-1 text-foreground" data-testid="text-estimate-range">
-          <DisplayNum className="text-base font-medium">
-            {formatPlanningCurrency(estimate.priceLow)} to {formatPlanningCurrency(estimate.priceHigh)}
-          </DisplayNum>
-        </p>
-        <p className="mt-0.5 text-muted-foreground">
-          {estimate.projectLabel}
-          {estimate.sizeLabel ? ` · ${estimate.sizeLabel}` : ""}
-        </p>
-        {estimate.scopeSummary && (
-          <p className="text-sm text-muted-foreground mt-1">{estimate.scopeSummary}</p>
-        )}
-        {estimate.confidenceLabel && (
-          <p className="text-sm mt-1 text-muted-foreground">{estimate.confidenceLabel}</p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function CombinedEstimateSummaryCard({
-  estimate,
-  compact = false,
-}: {
-  estimate: CombinedStoredEstimate;
-  compact?: boolean;
-}) {
-  const roomList = estimate.rooms.map((r) => r.projectLabel).join(", ");
-  if (compact) {
-    return (
-      <div
-        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm bg-accent/5 border border-accent/20"
-        data-testid="text-estimate-summary"
-      >
-        <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" />
-        <div className="min-w-0 flex-1">
-          <span className="font-medium text-foreground" data-testid="text-estimate-range">
-            <DisplayNum>
-              {formatPlanningCurrency(estimate.priceLow)} to {formatPlanningCurrency(estimate.priceHigh)}
-            </DisplayNum>
-          </span>
-          <span className="ml-2 text-xs text-muted-foreground">
-            {estimate.rooms.length} rooms · {roomList}
-          </span>
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div
-      className="flex gap-3 rounded-lg p-4 text-sm bg-accent/5 border border-accent/20"
-      data-testid="text-estimate-summary"
-    >
-      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
-        <CheckCircle2 className="h-4 w-4" />
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium uppercase tracking-wide text-accent">
-          Your total planning range
-        </p>
-        <p className="mt-1 text-foreground" data-testid="text-estimate-range">
-          <DisplayNum className="text-base font-medium">
-            {formatPlanningCurrency(estimate.priceLow)} to {formatPlanningCurrency(estimate.priceHigh)}
-          </DisplayNum>
-        </p>
-        <ul className="mt-2 space-y-1 border-t border-accent/15 pt-2">
-          {estimate.rooms.map((r, i) => (
-            <li key={i} className="flex items-baseline justify-between gap-3 text-xs">
-              <span className="text-foreground">{r.projectLabel}</span>
-            </li>
-          ))}
-        </ul>
-        {estimate.confidenceLabel && (
-          <p className="text-sm mt-2 text-muted-foreground">{estimate.confidenceLabel}</p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/** The attached planning range, as one muted line above the fields (not a card). */
-function MaskedEstimateSummaryCard() {
-  return (
-    <div
-      className="flex items-center gap-2.5 text-sm"
-      data-testid="text-estimate-summary-masked"
-    >
-      <div className="min-w-0 flex-1">
-        <span className="font-medium text-foreground select-none blur-sm" aria-hidden="true">
-          $●●,●●● to $●●,●●●
-        </span>
-        <span className="ml-2 text-xs text-muted-foreground">
-          Submit to see your planning range
-        </span>
-      </div>
-    </div>
   );
 }
 
@@ -458,29 +323,14 @@ export function ConsultationFields({
   const mutation = useMutation({
     mutationFn: async (data: FormData) => {
       const attempt = attemptRef.current!;
-      // The full record of everything the homeowner selected and was shown.
-      // Built here rather than in the wizard because the address, budget, and
-      // notes below only exist once they submit.
-      const estimateRecord = estimateRooms?.length
-        ? buildEstimateRecord({
-            rooms: estimateRooms,
-            capturedAt: new Date().toISOString(),
-            budget: data.budget,
-            notes: data.message,
-            propertyAddress: data.address,
-          })
-        : null;
-
+      // No planning range travels with a request: the local estimators were
+      // retired (owner, 29 November 2026). Prices come from the instant estimator.
       const submission = attempt.begin(
-        { data, propertyProfile, estimate, combinedEstimate, estimateRooms },
+        { data, propertyProfile },
         (metaEventId) => ({
         ...data,
         propertyProfile,
         metaEventId,
-        estimate: combinedEstimate
-          ? buildCombinedConsultationPayload(combinedEstimate)
-          : buildConsultationEstimatePayload(estimate),
-        estimateRecord,
       }));
       metaEventIdRef.current = submission.id;
       try {
@@ -689,14 +539,6 @@ export function ConsultationFields({
           <CheckCircle2 className="mt-1.5 h-5 w-5 flex-none" aria-hidden="true" />
           <span>Your request has been received.</span>
         </h3>
-        {/* The reveal: the real planning range, shown only now that contact
-            details are in. Every surface before this point carried a mask. */}
-        {showEstimateSummary &&
-          (combinedEstimate ? (
-            <CombinedEstimateSummaryCard estimate={combinedEstimate} />
-          ) : (
-            estimate && <EstimateSummaryCard estimate={estimate} />
-          ))}
         <p className="text-base leading-relaxed text-muted-foreground">
           Your request is saved for our team to review. Email delivery and follow-up are not confirmed on this page. Nothing else is needed.
         </p>
@@ -744,9 +586,6 @@ export function ConsultationFields({
         }}
         className={compact ? "space-y-2.5" : "space-y-5"}
       >
-        {showEstimateSummary && (combinedEstimate || estimate) && (!compact || compactStepIndex === 0) && (
-          <MaskedEstimateSummaryCard />
-        )}
 
         {mutation.isError && (
           <div
