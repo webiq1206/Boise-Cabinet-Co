@@ -1,8 +1,8 @@
 # Claude Code Project Instructions
 
-## Local estimators retired (owner, 29 November 2026)
+## Local estimators retired
 
-Owner: "Absolutely nothing can use the old original estimators." The only
+The site does not use the old original estimators. The only
 prices this site can produce come from the framed instant estimator
 (`/instant-estimate`, priced on p5homeco.com) and the shared document
 estimator in `lib/p5` (the released cost book). This section overrides any

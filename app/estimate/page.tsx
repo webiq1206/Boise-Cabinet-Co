@@ -69,10 +69,9 @@ export default function EstimatePage() {
           <KitchenCabinetsQuoteForm context="cabinet-project" heading={null} dock showPhone={false} />
         </div>
       </section>
-      {/* The step-by-step planning range was retired (owner, 29 November 2026:
-          nothing uses the old estimators). A visitor who wants a price range
-          is sent to the instant estimator; this page stays the path to a
-          person. Hidden once the request is sent (app/globals.css,
+      {/* The step-by-step planning range is retired. A visitor who wants a
+          price range is sent to the instant estimator; this page stays the path
+          to a person. Hidden once the request is sent (app/globals.css,
           "estimate-planner"). The block keeps its place, its test id and the
           data-estimate-wizard marker: the form's docked send bar yields to it
           while it is open, and the shared entry check opens it. */}

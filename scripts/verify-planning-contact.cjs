@@ -46,7 +46,7 @@ for(const [phase,source] of [['before',before],['after',after]]){
  }else{
   // Production page owns this anchor outside the wizard, therefore its state cannot condition the link.
   for(const wizard of ['initial','empty','result','contact'])record(phase,wizard,load(source,{wizard})());
-  // The planning wizard was retired (owner, 29 November 2026): the block that held it links the instant estimate.
+  // The planning wizard is retired. The block that held it links the instant estimate.
   if(phase==='before')assert.ok(source.includes('<EstimateCalculatorWizard fitViewport />'));
   if(phase==='after'){assert.ok(!source.includes('EstimateCalculatorWizard'),'the retired wizard is not mounted');assert.ok(source.includes('data-testid="estimate-instant-link"'));assert.ok(source.indexOf('data-testid="planning-contact-cta"')<source.indexOf('data-estimate-wizard=""'));}
  }

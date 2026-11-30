@@ -17,8 +17,8 @@ export const maxDuration = 120;
  * Conversational estimating assistant.
  *
  * Stateless per request: the client sends the conversation history each turn.
- * The assistant states no price (the site's own planning engine was retired,
- * owner, 29 November 2026) and points to the instant estimate; all business
+ * The assistant states no price (the site's own planning engine is retired)
+ * and points to the instant estimate; all business
  * facts go through get_business_info. See lib/assistant/tools.ts.
  */
 

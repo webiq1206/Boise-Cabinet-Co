@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  * Site assistant widget.
  *
  * It shows no price and keeps no pricing state: the site's own planning
- * engine was retired (owner, 29 November 2026), and a visitor who wants a
+ * engine is retired, and a visitor who wants a
  * price is pointed to the instant estimate. Renders nothing when the
  * assistant API reports itself unavailable (no key configured), leaving the
  * site exactly as it was without chat.

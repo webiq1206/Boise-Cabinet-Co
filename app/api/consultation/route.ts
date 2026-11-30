@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Local estimators retired (owner, 29 November 2026): this site no longer
+    // The local estimators are retired. This site no longer
     // prices anything. A planning range or estimate record posted by an old
     // page is dropped before anything is stored, emailed or forwarded; only
     // the address it carried is kept. Prices come from the instant estimator.

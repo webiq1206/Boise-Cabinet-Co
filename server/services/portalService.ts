@@ -109,8 +109,8 @@ const DEMO_MESSAGES: PortalMessage[] = [
 
 /**
  * A project's saved planning range came from the site's own planning engine,
- * retired on 29 November 2026 (owner: nothing uses the old estimators), so
- * the portal no longer shows it. The saved data is left as it is.
+ * which is retired, so the portal no longer shows it. The saved data is left
+ * as it is.
  */
 function mapEstimate(_project: Project): PortalEstimate | null {
   return null;

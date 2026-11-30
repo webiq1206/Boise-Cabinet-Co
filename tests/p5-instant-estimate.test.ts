@@ -96,7 +96,7 @@ test('the central call to action leads to the instant estimate', () => {
   assert.equal(isEstimatorPath('/estimate'), true);
   assert.equal(CTA_QUOTE_HREF, '/estimate');
   assert.match(read('app/estimate/page.tsx'), /KitchenCabinetsQuoteForm/);
-  // The planning wizard was retired (owner, 29 November 2026): the page links the instant estimate instead.
+  // The planning wizard is retired. The page links the instant estimate instead.
   assert.doesNotMatch(read('app/estimate/page.tsx'), /EstimateCalculatorWizard/);
   assert.match(read('app/estimate/page.tsx'), /INSTANT_ESTIMATE_HREF/);
   // The homepage hero and its band lead there too.

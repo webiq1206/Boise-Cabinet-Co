@@ -13,10 +13,9 @@ import { markEstimatorCompleted } from "@/lib/estimatorSession";
  * installation page and the contact page: the family short form
  * ({@link QuoteRequestForm}).
  *
- * It attaches no price. The site's own planning engine was retired (owner,
- * 29 November 2026: nothing uses the old estimators), so a planning range a
- * visitor built on an older page is cleared from the browser here and never
- * sent. Prices come from the instant estimator at /instant-estimate.
+ * It attaches no price. The site's own planning engine is retired, so a
+ * planning range a visitor built on an older page is cleared from the browser
+ * here and never sent. Prices come from the instant estimator at /instant-estimate.
  *
  * Style preferences from the finder (`brc_finder`) still pre-fill the message.
  * The form fires the same events it always has (form_started, form_completed,

@@ -1,6 +1,6 @@
 /**
- * Local estimators retired (owner, 29 November 2026): "Absolutely nothing can
- * use the old original estimators."
+ * Local estimators are retired. Nothing on this site uses the old original
+ * estimators.
  *
  * The only prices this site can produce come from the framed instant estimator
  * (/instant-estimate, priced on p5homeco.com) and the shared document

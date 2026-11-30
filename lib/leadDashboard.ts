@@ -67,7 +67,7 @@ function clampScope(text: string): string {
 export function buildLeadDashboardBody(input: ForwardLeadInput): Record<string, unknown> {
   const { notes, estimate, ...rest } = input;
 
-  // No planning range is forwarded: the local estimators were retired (29 November 2026).
+  // No planning range is forwarded. The local estimators are retired.
   const summary = "";
   // Notes first so a human reading the field sees the homeowner's own words
   // before the generated block.

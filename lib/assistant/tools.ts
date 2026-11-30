@@ -10,11 +10,10 @@ import { CABINET_WORKMANSHIP_SCOPE, CABINET_WORKMANSHIP_WARRANTY, FINAL_COMPLETI
 /**
  * Deterministic tool layer for the site assistant.
  *
- * The assistant states no dollar figure. The site's own planning engine was
- * retired (owner, 29 November 2026: nothing uses the old estimators), so
- * there is no pricing tool here: a visitor who wants a price is pointed to
- * the instant estimate at /instant-estimate. Every business fact originates
- * in get_business_info, which reads the controlled knowledge module.
+ * The assistant states no dollar figure. The site's own planning engine is
+ * retired, so there is no pricing tool here: a visitor who wants a price is
+ * pointed to the instant estimate at /instant-estimate. Every business fact
+ * originates in get_business_info, which reads the controlled knowledge module.
  *
  * Executors are pure functions of (input, context) so they are unit-testable
  * without an LLM in the loop.

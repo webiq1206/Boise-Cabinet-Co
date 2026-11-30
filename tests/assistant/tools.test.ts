@@ -3,8 +3,8 @@
  *
  * Run with: npm run test:assistant   (npx tsx tests/assistant/tools.test.ts)
  *
- * Covers: the retirement of the local pricing tools (owner, 29 November
- * 2026: nothing uses the old estimators), knowledge grounding (every topic
+ * Covers: the retirement of the local pricing tools (nothing uses the old
+ * estimators), knowledge grounding (every topic
  * resolves; no dollar figures can leak in via knowledge), and the save_lead
  * body, which never carries an estimate.
  */

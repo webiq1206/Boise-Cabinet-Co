@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/shared/siteConfig";
  * System prompt for the site assistant.
  *
  * Grounding rules are absolute: the assistant states no price at all (the
- * site's own planning engine was retired, owner, 29 November 2026) and points
+ * site's own planning engine is retired) and points
  * to the instant estimate; business facts come only from get_business_info.
  * The prompt is stable across requests so it prompt-caches; anything
  * conversation-specific arrives in user turns.

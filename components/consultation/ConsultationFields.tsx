@@ -323,8 +323,8 @@ export function ConsultationFields({
   const mutation = useMutation({
     mutationFn: async (data: FormData) => {
       const attempt = attemptRef.current!;
-      // No planning range travels with a request: the local estimators were
-      // retired (owner, 29 November 2026). Prices come from the instant estimator.
+      // No planning range travels with a request. The local estimators are
+      // retired. Prices come from the instant estimator.
       const submission = attempt.begin(
         { data, propertyProfile },
         (metaEventId) => ({

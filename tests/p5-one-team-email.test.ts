@@ -632,7 +632,7 @@ test("Step 1: the visitor's response and the customer's confirmation do not wait
   assert.deepEqual(team.map((message) => message.to), [OTHER]);
   assert.equal(team[0].subject, "New consultation request: Ada Example");
   const firstRoom = currentRecord.rooms[0];
-  // Local estimators retired (owner, 29 November 2026): a posted planning range is dropped.
+  // A posted planning range is dropped. The local estimators are retired.
   assert.equal(team[0].html.includes(money(firstRoom.priceLow)), false, "the fallback email carries no local planning range");
   assert.doesNotMatch(team[0].html, /Planning range/i);
   assert.match(team[0].html, /Parcel: R1234567890/);
@@ -663,8 +663,7 @@ test("Step 1: the bridge body asks p5 to confirm and carries well-formed team_no
     "Permits: City of Boise",
     `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}/?leadId=lead-77`,
   ]);
-  // Local estimators retired (owner, 29 November 2026): the posted planning
-  // range reaches p5 nowhere, not in team_notes and not as an estimate.
+  // The posted planning range reaches p5 nowhere, not in team_notes and not as an estimate.
   assert.equal("estimate" in post, false);
   assert.doesNotMatch(JSON.stringify(post), new RegExp(`Planning range|${money(currentRecord.rangeLow).replace("$", "\\$")}`));
   const { team_notes: _notes, ...stored } = post;
@@ -676,10 +675,10 @@ test("Step 1: the bridge body asks p5 to confirm and carries well-formed team_no
   assert.equal(teamMail(h.mail).length, 0, "p5 confirmed and the only recipient is the shared inbox: one team email, p5's");
 });
 
-// Local estimators retired (owner, 29 November 2026): this site prices
-// nothing, so a planning range posted by an old page is dropped. No structured
-// `estimate` reaches p5 (so nothing from this form reaches QuickBooks) and the
-// request itself goes through as any other.
+// This site prices nothing from the local estimators, so a planning range posted
+// by an old page is dropped. No structured `estimate` reaches p5 (so nothing
+// from this form reaches QuickBooks) and the request itself goes through as any
+// other.
 test("Step 1: a request that posts a planning range sends no estimate and no range", async () => {
   const { h, response } = await step1({ p5: { kind: "json", body: { ok: true, alert: "sent" } } });
   assert.equal(response.body.accepted, true);
