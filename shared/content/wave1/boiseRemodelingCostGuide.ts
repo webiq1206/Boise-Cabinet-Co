@@ -60,7 +60,7 @@ const sections: ContentSection[] = [
        the table and has no after-table slot, so all three sit here. */
     paragraphs: [
       'This index summarizes midpoint planning bands from Treasure Valley consultations. Figures are updated quarterly for budgeting and comparison, not contract pricing. Firm numbers require approved shop drawings and finish selections.',
-      'Eagle and foothills projects often exceed these midpoints on finish tier and scale; Nampa and Caldwell projects at value finish levels often land below. Use the <a href="/estimate">project estimator</a> for a room-specific planning range.',
+      'Eagle and foothills projects often exceed these midpoints on finish tier and scale; Nampa and Caldwell projects at value finish levels often land below. Use the <a href="/instant-estimate">instant estimate</a> for a preliminary price range for your room.',
       'Source: Boise Cabinet Co planning ranges across Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, and Star. Last updated June 2026. Midpoints are installed cabinetry only.',
     ],
     table: {
