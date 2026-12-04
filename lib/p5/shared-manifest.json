@@ -17,7 +17,7 @@
     }
   },
   "files": {
-    "app/admin/p5-estimators/page.tsx": "34f5b27e4966fbd15aa4019f85efeb746e6e9d6957ad94364bc3357fde628bad",
+    "app/admin/p5-estimators/page.tsx": "190e15984653b51aeb3195e4ecefe783a79b324dc205771d4740454bcf49adce",
     "app/api/admin/p5-intake/file/route.ts": "e8b49e0f2e19508d1f21903445fdcd36b2e3f6aa95edbc6ecdac110a625b11dc",
     "app/api/admin/p5-intake/route.ts": "37e3a9c9c2c112499afe91c911810c99ba86b3c9987361097d9ed97da5430a72",
     "app/api/p5-estimator/benchmark/route.ts": "a6e9e90bbd86323f790742e6fa40bef0ca80c934911bffef47d10d3ee8bb379c",
@@ -38,6 +38,7 @@
     "app/api/p5-estimator/upload/route.ts": "30513ebab4a4f175e0f31d03efceaf020ac3f6cc0d104a6d1779fe5580a14907",
     "components/P5AddressInput.module.css": "5b1405323494f7768282a8302b15f8ca51b6d332819ec9f7b0246e2f1dad697f",
     "components/P5AddressInput.tsx": "6cff5902e7c8b3baa05be120cfc7eb3778f4ac3b0654c7b6ee8466a42560b091",
+    "components/P5CostEditor.tsx": "79caad5618e1c2f86eda7d66a7856beeb71ec420ee3e332fa4771a61a66d1498",
     "components/P5EstimateDetails.tsx": "af318c5fbf525d79a128b337058ddd65fb8be3fdaee0027d0b6bb0881ddbe4e7",
     "components/P5Estimator.module.css": "e2e0523658049944e5e65aee990523691a6d98e7a19f6fa9d3b92bae3a0b8c6b",
     "components/P5Estimator.tsx": "9988801d9e507cd6440825ecf8a176152d3ecb45a74669776f4c104ffa1a708f",
@@ -49,14 +50,14 @@
     "components/P5LazyEstimator.tsx": "44952d803cb508548eaf796b715c692483da029c8a7336d542e9f8c85b3514e0",
     "components/P5LinePricing.tsx": "fa872117d1c3ed4f75a5cb0fe901499f2bb38cecb0380f4acf5e575b32ea71f8",
     "components/P5MobileActions.tsx": "4c0f24ab1673cf6d5c1ac7258571da46e3663797f614bf46a7c18130a02c4ca4",
-    "components/P5OverheadReview.tsx": "99983fe10951513f1728632c4b10beb93f567e29b175d810710e641eb46f1bb7",
+    "components/P5OverheadReview.tsx": "11d87912647c3783b4e9e7fc1874d4dfc060b64879fd2421f2d6884440a30f69",
     "components/P5PriceReferences.tsx": "5dfa49099e6a7b0b7c43601063b1bcf7aa29b7ff8b64a8b1545d9b3f57ac7c4a",
     "components/P5ProcessingStatus.tsx": "32b054a6e4228ea834b9d10be847587bb814fe837d0a6019ea610271da09a271",
     "components/P5ProjectReview.module.css": "6074a02c6ca1a38ed903d7bf730dfa13458e7b9bb0cb9e688ee45479e8ec1af7",
     "components/P5ProjectReview.tsx": "07e824342f00b96669e9d6996fcdd3c9cb8499cfe6420af1c88fdf0d47e500f8",
     "components/P5ReferenceCostBudget.tsx": "5093bd8a0cbf6201a04d2c0ad8c1b85c9f614db59cee322d9129d42b72d8fc08",
     "components/P5ReviewRequest.tsx": "0406decc13bd8eb97d7e35bd39a05d067571dc00a05405ca7f525fdc440ce399",
-    "components/ProjectServiceDefaultsEditor.tsx": "e31b11bbdec1dbb04a4bca900f82f1736305e7ca5fdaeefa4ccea7643f120082",
+    "components/ProjectServiceDefaultsEditor.tsx": "36bee905900143c5827da25eb7f7a9a3b86dc1107466255a533302cbd03710fa",
     "components/ProjectServiceEditor.tsx": "60bddaa7b4733a0b59649edbb655b795b8b58851dfb41a2d985c5f4ab2d5be6c",
     "lib/p5/adaptive.ts": "d874b26921c2c77a028d6609d2530a084e193699b0e9786d06e44a03f52430f4",
     "lib/p5/adminEndpoint.ts": "a43a2a2b841567a87f16dd63d7d1bd6e5555a9de1f0ce21c7fd4864332469754",
@@ -304,7 +305,7 @@
     "scripts/lib/syntheticPlanSet.ts": "9c60f5f1e8a4744566ca78903acde02e1baa81d6070fee5f088e4fd8073ea7c0",
     "scripts/lib/syntheticRe10Pdf.ts": "87722f95a96a789332d3489b0cca9964340ff94f16eb821d5fe436aab5ee7208",
     "scripts/offline-network-guard.cjs": "9b59369f57de777d46c3a53c8a6606026e534faa4667c5e25dcc22e0a85b4c05",
-    "scripts/p5-admin-pricing-browser.mjs": "1a55ce1c7da4472f31c19a1eee3acdd9d48383bf84f35cfa2c2b1d7337ab2e36",
+    "scripts/p5-admin-pricing-browser.mjs": "4a01a677a737a1c95d88578ab9da5df6fcfbfe33d49ed9acc1cc777dfe9b7c21",
     "scripts/p5-align-price-cache.mjs": "cd2517f3814b2c66b71d135d482fd8dfeb89cabba3cf2b4a0b49ddeb46b11ef0",
     "scripts/p5-build-price-book.mjs": "714a76f8a9f29077d052304456aca38769fc9485022774856eae816b2e847450",
     "scripts/p5-cli-acceptance.mts": "ed5b8fc80231c03b3c2b54de486fb6db7f259947e855ecf4985a9caf6f4ea6b8",
@@ -405,6 +406,7 @@
     "tests/p5-cli-acceptance.test.ts": "d26a13bf97353b4961fabb9de0eabd98a0b194a6278a7ebcb5482b18537b45e4",
     "tests/p5-compact-catalog.test.ts": "6bacb2b0b21001cc1fbf32e16695776eacbc6e79c0835c89fd521507ef8b09da",
     "tests/p5-consumable-coverage.test.ts": "45b3b379b1d0dcbcb0dc3519bd132bc5d8ec37034fa5543fba3d7be1f5a095e0",
+    "tests/p5-cost-editor.test.ts": "1a3fe03bb97c98eab9530acd9972859e562813e1a79031319952bfb38cb00861",
     "tests/p5-crm-brand-payload.test.ts": "93e3b5d95db8f7d067e3b0d62cbba7819ee235232b4456e276bd394cca5c8975",
     "tests/p5-crm-delivery.test.ts": "3b67c38c061efa47d777eb6c19cb6a1e6f7c56ae71368db8f915d686cabc2162",
     "tests/p5-crm-payload.test.ts": "21c31060786e5499f046efa882c3e955d930d782fdd14fbbedf6a81a52e8eb2a",
@@ -1059,5 +1061,18 @@
       ],
       "note": "Owner, 29 November 2026: an hourly superintendent (01-31-02) sells at the fixed $125 an hour. Two files copied on their own."
     }
+  },
+  "adminAppScreens": {
+    "source": "p5-home-co",
+    "commit": "0c48f0eec7b6a52a5b929b461e9dcf0bba46beac",
+    "note": "Estimator setup as an app screen and the line-by-line cost editor (owner, 4 December 2026). Six files copied on their own, not a full sync. The app blocks they use are in the brand-owned app/admin/p5-estimators/app-screens.css, written by p5-home-co scripts/p5-admin-app-css.mjs.",
+    "files": [
+      "app/admin/p5-estimators/page.tsx",
+      "components/P5OverheadReview.tsx",
+      "components/ProjectServiceDefaultsEditor.tsx",
+      "components/P5CostEditor.tsx",
+      "tests/p5-cost-editor.test.ts",
+      "scripts/p5-admin-pricing-browser.mjs"
+    ]
   }
 }
