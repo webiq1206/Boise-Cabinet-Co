@@ -121,7 +121,8 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
 
   const roomCopy = bot05Room(room.slug);
   const seo = roomSeo(room);
-  const phaseAnswer = roomCopy ? undefined : phase1RoomAnswer(room.slug);
+  const rawPhase = roomCopy ? undefined : phase1RoomAnswer(room.slug);
+  const phaseAnswer = rawPhase ? await applyPublishedPrices(rawPhase) : undefined;
   const roomFaqs = await applyPublishedPrices(roomCopy?.faqs ?? getRoomFaqs(room));
   const faqs = [...roomFaqs, ...(phaseAnswer?.faqs ?? [])];
   const pillarGuide = ROOM_PILLAR_GUIDES[room.slug];

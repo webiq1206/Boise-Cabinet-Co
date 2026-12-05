@@ -119,6 +119,16 @@ test("the request route drops a posted planning range and sends no estimate to p
   assert.equal(/^\s*estimate:(?!\s*undefined)/m.test(bridgeCall.slice(0, bridgeCall.indexOf("after(() => pending)"))), false);
 });
 
+test("the chat probe is availability only and carries no price", async () => {
+  const { GET } = await import("../app/api/assistant/chat/route.ts");
+  const response = await GET();
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.deepEqual(Object.keys(body), ["available"]);
+  assert.equal(typeof body.available, "boolean");
+  assert.equal(JSON.stringify(body).includes("$"), false);
+});
+
 test("the assistant has no pricing tool and points to the instant estimate", async () => {
   const { ASSISTANT_TOOLS, buildAssistantLeadBody } = await import("../lib/assistant/tools.ts");
   assert.deepEqual(ASSISTANT_TOOLS.map((tool) => tool.name), ["get_business_info", "save_lead", "request_human_handoff"]);
