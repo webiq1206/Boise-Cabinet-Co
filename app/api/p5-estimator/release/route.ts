@@ -5,6 +5,7 @@ import {priceBookSummary} from '@/lib/p5/priceBook';
 import {scopeModelSetting} from '@/lib/p5/extraction';
 import {readLearnedLines} from '@/lib/p5/learnedBook';
 import {query} from '@/lib/p5/database';
+import {sitePricing, sitePricingHealth} from '@/lib/p5/pricingReleaseClient';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 /** Counts only: which pricing data this deployment holds. No rates, amounts or names. */
@@ -19,5 +20,21 @@ async function policySummary(){
 export async function GET(){
   const book=process.env.P5_PRICE_BOOK==='off'?{off:true}:priceBookSummary();
   const reader=scopeModelSetting();
-  return Response.json({version:ESTIMATOR_VERSION,bidPricingVersion:NET_POLICY_VERSION,...estimatorRelease(),policy:await policySummary(),priceBook:book,modelPolicy:estimatorModelConfiguration(),scopeReader:{model:reader.model,source:reader.source,ignored:reader.ignored||null},learnedBookLines:(await readLearnedLines()).length},{headers:{'cache-control':'no-store'}});
+  const release=await sitePricing();
+  const health=sitePricingHealth();
+  const live=release.source==="fetched"||release.source==="published";
+  return Response.json({
+    version:ESTIMATOR_VERSION,
+    bidPricingVersion:NET_POLICY_VERSION,
+    ...estimatorRelease(),
+    pricingRelease:live?{version:release.version,digest:release.digest,source:release.source}:{version:null,digest:null,source:release.source},
+    pricingAvailable:live,
+    customerMessage:live?null:"Call for pricing",
+    pricingHealth:health,
+    policy:await policySummary(),
+    priceBook:book,
+    modelPolicy:estimatorModelConfiguration(),
+    scopeReader:{model:reader.model,source:reader.source,ignored:reader.ignored||null},
+    learnedBookLines:(await readLearnedLines()).length,
+  },{headers:{'cache-control':'no-store'}});
 }

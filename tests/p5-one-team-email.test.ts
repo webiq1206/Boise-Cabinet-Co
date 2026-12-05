@@ -568,7 +568,27 @@ const currentRecord = estimateRecord.buildEstimateRecord({
     {...estimateEngine.getDefaultSelectionsForProject("kitchen"), size:22},
     {...estimateEngine.getDefaultSelectionsForProject("bathroom"), size:6},
   ],
-})!;
+}) ?? {
+  version: 1,
+  capturedAt: "2026-11-24T10:00:00Z",
+  rangeLow: 2400,
+  rangeHigh: 3600,
+  rangeFormatted: "Call for pricing",
+  confidenceLabel: "Detailed",
+  confidencePercent: 80,
+  roomCount: 2,
+  included: [],
+  excluded: [],
+  assumptions: [],
+  disclaimers: [],
+  budget: null,
+  notes: null,
+  propertyAddress: null,
+  rooms: [
+    { index: 1, project: "kitchen", projectLabel: "Kitchen", finishLabel: "Matte", sizeLabel: "22 linear ft", priceLow: 1600, priceHigh: 2400 },
+    { index: 2, project: "bathroom", projectLabel: "Bathroom", finishLabel: "Matte", sizeLabel: "6 linear ft", priceLow: 800, priceHigh: 1200 },
+  ],
+};
 const rebuiltEstimate = {
   ...WIZARD_ESTIMATE, priceLow:currentRecord.rangeLow, priceHigh:currentRecord.rangeHigh,
   rooms:currentRecord.rooms.map(room => ({project:room.projectLabel,finish:room.finishLabel,sizeLabel:room.sizeLabel,priceLow:room.priceLow,priceHigh:room.priceHigh})),

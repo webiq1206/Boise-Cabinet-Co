@@ -14,7 +14,7 @@ const SAMPLE_LEAD = {
   serviceType: "kitchen remodel",
   phone: "(208) 555-0142",
 };
-const SAMPLE_EXTRA = { planningRange: "$18k to $26k", projectType: "kitchen remodel" };
+const SAMPLE_EXTRA = { planningRange: "the instant estimate", projectType: "kitchen remodel" };
 
 export async function POST(request: NextRequest) {
   const auth = await requireAdmin();

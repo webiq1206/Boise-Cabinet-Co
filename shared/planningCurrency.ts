@@ -1,5 +1,5 @@
 /**
- * Planning-range currency format ($48k, $1.2M). Its own module so the site-wide
+ * Planning-range currency format. Its own module so the site-wide
  * assistant can format a range without importing the estimate engine and the
  * finish library it carries; estimateEngine re-exports it.
  */
