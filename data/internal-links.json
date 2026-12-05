@@ -119,18 +119,18 @@
           "score": 0.653
         },
         {
-          "url": "/blog/bathroom-vanity-cost-boise",
-          "anchor": "Bathroom vanity cost in Boise: guest vs primary",
-          "title": "Bathroom vanity cost in Boise: guest vs primary",
-          "type": "blog",
-          "score": 0.552
-        },
-        {
           "url": "/locations/boise",
           "anchor": "Boise cabinets",
           "title": "Custom Cabinets in Boise, Idaho",
           "type": "guide",
           "score": 0.32
+        },
+        {
+          "url": "/cabinets/bedroom",
+          "anchor": "Bedroom cabinets",
+          "title": "Bedroom Cabinets",
+          "type": "catalog",
+          "score": 0.128
         }
       ]
     },
@@ -169,32 +169,32 @@
           "score": 999
         },
         {
-          "url": "/blog/custom-kitchen-cabinet-cost",
-          "anchor": "How much do custom kitchen cabinets cost? (2026 guide)",
-          "title": "How much do custom kitchen cabinets cost? (2026 guide)",
-          "type": "blog",
-          "score": 1.062
-        },
-        {
           "url": "/blog/cabinet-cost-per-linear-foot",
           "anchor": "Cabinet cost per linear foot in Boise: what it really means",
           "title": "Cabinet cost per linear foot in Boise: what it really means",
           "type": "blog",
-          "score": 1.021
+          "score": 0.983
         },
         {
           "url": "/guides/boise-bathroom-vanity-guide",
           "anchor": "Boise bathroom vanity guide",
           "title": "Boise bathroom vanity guide",
           "type": "guide",
-          "score": 0.498
+          "score": 0.499
         },
         {
           "url": "/cabinets/closet",
           "anchor": "Closet cabinets",
           "title": "Closet Cabinets",
           "type": "catalog",
-          "score": 0.205
+          "score": 0.188
+        },
+        {
+          "url": "/cabinets/bedroom",
+          "anchor": "Bedroom cabinets",
+          "title": "Bedroom Cabinets",
+          "type": "catalog",
+          "score": 0.116
         }
       ]
     },
@@ -614,35 +614,35 @@
           "anchor": "How much do custom kitchen cabinets cost? (2026 guide)",
           "title": "How much do custom kitchen cabinets cost? (2026 guide)",
           "type": "blog",
-          "score": 1.291
+          "score": 1.37
         },
         {
           "url": "/blog/bathroom-vanity-cost-boise",
           "anchor": "Bathroom vanity cost in Boise: guest vs primary",
           "title": "Bathroom vanity cost in Boise: guest vs primary",
           "type": "blog",
-          "score": 1.021
+          "score": 0.983
         },
         {
           "url": "/locations/boise",
           "anchor": "Boise cabinets",
           "title": "Custom Cabinets in Boise, Idaho",
           "type": "guide",
-          "score": 0.34
-        },
-        {
-          "url": "/catalog",
-          "anchor": "Full catalog",
-          "title": "Cabinet Catalog",
-          "type": "catalog",
-          "score": 0.097
+          "score": 0.293
         },
         {
           "url": "/cabinets/outdoor",
           "anchor": "Outdoor Kitchen cabinets",
           "title": "Outdoor Kitchen Cabinets",
           "type": "catalog",
-          "score": 0.084
+          "score": 0.086
+        },
+        {
+          "url": "/cabinets/built-ins",
+          "anchor": "Built-Ins cabinets",
+          "title": "Built-Ins Cabinets",
+          "type": "catalog",
+          "score": 0.06
         }
       ]
     },
@@ -823,18 +823,18 @@
           "score": 0.804
         },
         {
+          "url": "/blog/how-to-clean-kitchen-cabinets",
+          "anchor": "How to clean kitchen cabinets (without ruining the finish)",
+          "title": "How to clean kitchen cabinets (without ruining the finish)",
+          "type": "blog",
+          "score": 0.527
+        },
+        {
           "url": "/locations/meridian",
           "anchor": "Meridian cabinets",
           "title": "Custom Cabinets in Meridian, Idaho",
           "type": "guide",
           "score": 0.17
-        },
-        {
-          "url": "/cabinets/laundry",
-          "anchor": "Laundry cabinets",
-          "title": "Laundry Cabinets",
-          "type": "catalog",
-          "score": 0.085
         }
       ]
     },
@@ -1140,26 +1140,26 @@
           "anchor": "Bathroom vanity cost in Boise: guest vs primary",
           "title": "Bathroom vanity cost in Boise: guest vs primary",
           "type": "blog",
-          "score": 1.022
+          "score": 0.943
         },
         {
           "url": "/locations/boise",
           "anchor": "Boise cabinets",
           "title": "Custom Cabinets in Boise, Idaho",
           "type": "guide",
-          "score": 0.265
+          "score": 0.271
         },
         {
           "url": "/catalog",
           "anchor": "Full catalog",
           "title": "Cabinet Catalog",
           "type": "catalog",
-          "score": 0.038
+          "score": 0.08
         },
         {
-          "url": "/cabinets/closet",
-          "anchor": "Closet cabinets",
-          "title": "Closet Cabinets",
+          "url": "/cabinets/entertainment",
+          "anchor": "Entertainment cabinets",
+          "title": "Entertainment Cabinets",
           "type": "catalog",
           "score": 0.02
         }
@@ -1285,11 +1285,11 @@
           "score": 0.157
         },
         {
-          "url": "/cabinets/entertainment",
-          "anchor": "Entertainment cabinets",
-          "title": "Entertainment Cabinets",
+          "url": "/cabinets/mudroom",
+          "anchor": "Mudroom cabinets",
+          "title": "Mudroom Cabinets",
           "type": "catalog",
-          "score": 0.093
+          "score": 0.065
         }
       ]
     },
@@ -1406,18 +1406,18 @@
           "score": 999
         },
         {
+          "url": "/blog/best-wood-for-kitchen-cabinets",
+          "anchor": "Best wood for kitchen cabinets (maple, oak, cherry, hickory & more)",
+          "title": "Best wood for kitchen cabinets (maple, oak, cherry, hickory & more)",
+          "type": "blog",
+          "score": 0.42
+        },
+        {
           "url": "/locations/caldwell",
           "anchor": "Caldwell cabinets",
           "title": "Custom Cabinets in Caldwell, Idaho",
           "type": "guide",
           "score": 0.116
-        },
-        {
-          "url": "/cabinets/wet-bar",
-          "anchor": "Wet Bar cabinets",
-          "title": "Wet Bar Cabinets",
-          "type": "catalog",
-          "score": 0.02
         }
       ]
     },
@@ -1470,18 +1470,18 @@
           "score": 0.213
         },
         {
-          "url": "/cabinets/garage",
-          "anchor": "Garage cabinets",
-          "title": "Garage Cabinets",
-          "type": "catalog",
-          "score": 0.103
-        },
-        {
           "url": "/cabinets/mudroom",
           "anchor": "Mudroom cabinets",
           "title": "Mudroom Cabinets",
           "type": "catalog",
           "score": 0.102
+        },
+        {
+          "url": "/cabinets/laundry",
+          "anchor": "Laundry cabinets",
+          "title": "Laundry Cabinets",
+          "type": "catalog",
+          "score": 0.101
         }
       ]
     },
@@ -1598,11 +1598,11 @@
           "score": 1.104
         },
         {
-          "url": "/blog/how-to-clean-kitchen-cabinets",
-          "anchor": "How to clean kitchen cabinets (without ruining the finish)",
-          "title": "How to clean kitchen cabinets (without ruining the finish)",
+          "url": "/blog/how-deep-are-kitchen-cabinets",
+          "anchor": "How deep are kitchen cabinets? (Upper, base & pantry depths)",
+          "title": "How deep are kitchen cabinets? (Upper, base & pantry depths)",
           "type": "blog",
-          "score": 0.517
+          "score": 0.501
         },
         {
           "url": "/locations/middleton",
@@ -1669,11 +1669,11 @@
           "score": 0.653
         },
         {
-          "url": "/blog/how-deep-are-kitchen-cabinets",
-          "anchor": "How deep are kitchen cabinets? (Upper, base & pantry depths)",
-          "title": "How deep are kitchen cabinets? (Upper, base & pantry depths)",
-          "type": "blog",
-          "score": 0.631
+          "url": "/locations/nampa",
+          "anchor": "Nampa cabinets",
+          "title": "Custom Cabinets in Nampa, Idaho",
+          "type": "guide",
+          "score": 0.12
         }
       ]
     },
@@ -2501,11 +2501,11 @@
           "score": 0.14
         },
         {
-          "url": "/cabinets/laundry",
-          "anchor": "Laundry cabinets",
-          "title": "Laundry Cabinets",
+          "url": "/cabinets/entertainment",
+          "anchor": "Entertainment cabinets",
+          "title": "Entertainment Cabinets",
           "type": "catalog",
-          "score": 0.049
+          "score": 0.026
         }
       ]
     },
@@ -2558,9 +2558,9 @@
           "score": 0.712
         },
         {
-          "url": "/blog/pantry-cabinet-ideas",
-          "anchor": "Pantry cabinet ideas & storage solutions",
-          "title": "Pantry cabinet ideas & storage solutions",
+          "url": "/blog/how-to-paint-kitchen-cabinets",
+          "anchor": "How to paint kitchen cabinets (pro-level guide)",
+          "title": "How to paint kitchen cabinets (pro-level guide)",
           "type": "blog",
           "score": 0.506
         },
@@ -3778,7 +3778,7 @@
           "anchor": "Bathroom vanity cost in Boise: guest vs primary",
           "title": "Bathroom vanity cost in Boise: guest vs primary",
           "type": "blog",
-          "score": 0.378
+          "score": 0.379
         },
         {
           "url": "/locations/eagle",
@@ -3828,21 +3828,21 @@
           "anchor": "Cabinet cost per linear foot in Boise: what it really means",
           "title": "Cabinet cost per linear foot in Boise: what it really means",
           "type": "blog",
-          "score": 0.758
+          "score": 0.685
         },
         {
           "url": "/blog/custom-kitchen-cabinet-cost",
           "anchor": "How much do custom kitchen cabinets cost? (2026 guide)",
           "title": "How much do custom kitchen cabinets cost? (2026 guide)",
           "type": "blog",
-          "score": 0.61
+          "score": 0.658
         },
         {
           "url": "/blog/bathroom-vanity-cost-boise",
           "anchor": "Bathroom vanity cost in Boise: guest vs primary",
           "title": "Bathroom vanity cost in Boise: guest vs primary",
           "type": "blog",
-          "score": 0.563
+          "score": 0.504
         },
         {
           "url": "/locations/meridian",
@@ -3930,11 +3930,11 @@
           "score": 0.568
         },
         {
-          "url": "/blog/how-to-paint-kitchen-cabinets",
-          "anchor": "How to paint kitchen cabinets (pro-level guide)",
-          "title": "How to paint kitchen cabinets (pro-level guide)",
+          "url": "/blog/pantry-cabinet-ideas",
+          "anchor": "Pantry cabinet ideas & storage solutions",
+          "title": "Pantry cabinet ideas & storage solutions",
           "type": "blog",
-          "score": 0.479
+          "score": 0.511
         },
         {
           "url": "/blog/best-kitchen-cabinet-colors",
@@ -3944,11 +3944,11 @@
           "score": 0.475
         },
         {
-          "url": "/blog/best-wood-for-kitchen-cabinets",
-          "anchor": "Best wood for kitchen cabinets (maple, oak, cherry, hickory & more)",
-          "title": "Best wood for kitchen cabinets (maple, oak, cherry, hickory & more)",
+          "url": "/blog/cabinet-cost-per-linear-foot",
+          "anchor": "Cabinet cost per linear foot in Boise: what it really means",
+          "title": "Cabinet cost per linear foot in Boise: what it really means",
           "type": "blog",
-          "score": 0.381
+          "score": 0.236
         },
         {
           "url": "/locations/boise",
@@ -4473,7 +4473,7 @@
           "anchor": "Cabinet cost per linear foot in Boise: what it really means",
           "title": "Cabinet cost per linear foot in Boise: what it really means",
           "type": "blog",
-          "score": 0.12
+          "score": 0.153
         },
         {
           "url": "/blog/kitchen-cabinet-timeline-boise",
@@ -4490,18 +4490,18 @@
           "score": 0.103
         },
         {
-          "url": "/cabinets/home-office",
-          "anchor": "Home Office cabinets",
-          "title": "Home Office Cabinets",
-          "type": "catalog",
-          "score": -0.28
+          "url": "/blog/bathroom-vanity-cost-boise",
+          "anchor": "Bathroom vanity cost in Boise: guest vs primary",
+          "title": "Bathroom vanity cost in Boise: guest vs primary",
+          "type": "blog",
+          "score": 0.1
         },
         {
-          "url": "/cabinets/mudroom",
-          "anchor": "Mudroom cabinets",
-          "title": "Mudroom Cabinets",
-          "type": "catalog",
-          "score": -0.28
+          "url": "/blog/cabinet-refacing-vs-refinishing-vs-replacing",
+          "anchor": "Cabinet refacing vs refinishing vs replacing: which is right?",
+          "title": "Cabinet refacing vs refinishing vs replacing: which is right?",
+          "type": "blog",
+          "score": 0.068
         }
       ]
     },
@@ -4703,13 +4703,6 @@
           "score": 1.01
         },
         {
-          "url": "/blog/cabinet-cost-per-linear-foot",
-          "anchor": "Cabinet cost per linear foot in Boise: what it really means",
-          "title": "Cabinet cost per linear foot in Boise: what it really means",
-          "type": "blog",
-          "score": -0.02
-        },
-        {
           "url": "/blog/how-deep-are-kitchen-cabinets",
           "anchor": "How deep are kitchen cabinets? (Upper, base & pantry depths)",
           "title": "How deep are kitchen cabinets? (Upper, base & pantry depths)",
@@ -4717,11 +4710,18 @@
           "score": -0.03
         },
         {
-          "url": "/blog/cabinet-refacing-vs-refinishing-vs-replacing",
-          "anchor": "Cabinet refacing vs refinishing vs replacing: which is right?",
-          "title": "Cabinet refacing vs refinishing vs replacing: which is right?",
+          "url": "/blog/what-are-rta-cabinets",
+          "anchor": "What are RTA cabinets? (Pros, cons & alternatives)",
+          "title": "What are RTA cabinets? (Pros, cons & alternatives)",
           "type": "blog",
-          "score": -0.032
+          "score": -0.033
+        },
+        {
+          "url": "/blog/best-kitchen-cabinet-colors",
+          "anchor": "Best kitchen cabinet colors (2026 trends + how to choose)",
+          "title": "Best kitchen cabinet colors (2026 trends + how to choose)",
+          "type": "blog",
+          "score": -0.037
         },
         {
           "url": "/cabinets/bedroom",
@@ -4795,11 +4795,11 @@
           "score": -0.035
         },
         {
-          "url": "/blog/what-are-rta-cabinets",
-          "anchor": "What are RTA cabinets? (Pros, cons & alternatives)",
-          "title": "What are RTA cabinets? (Pros, cons & alternatives)",
+          "url": "/blog/how-to-make-oak-cabinets-look-modern",
+          "anchor": "How to make oak cabinets look modern (without replacing them)",
+          "title": "How to make oak cabinets look modern (without replacing them)",
           "type": "blog",
-          "score": -0.037
+          "score": -0.04
         },
         {
           "url": "/cabinets/home-office",
@@ -4859,25 +4859,25 @@
           "score": 0.82
         },
         {
-          "url": "/blog/best-kitchen-cabinet-colors",
-          "anchor": "Best kitchen cabinet colors (2026 trends + how to choose)",
-          "title": "Best kitchen cabinet colors (2026 trends + how to choose)",
-          "type": "blog",
-          "score": -0.038
-        },
-        {
-          "url": "/blog/how-to-make-oak-cabinets-look-modern",
-          "anchor": "How to make oak cabinets look modern (without replacing them)",
-          "title": "How to make oak cabinets look modern (without replacing them)",
-          "type": "blog",
-          "score": -0.04
-        },
-        {
           "url": "/blog/how-to-plan-a-kitchen-cabinet-project",
           "anchor": "How to plan a kitchen cabinet project (step-by-step)",
           "title": "How to plan a kitchen cabinet project (step-by-step)",
           "type": "blog",
           "score": -0.04
+        },
+        {
+          "url": "/blog/kitchen-cabinet-timeline-boise",
+          "anchor": "Kitchen cabinet timeline in Boise",
+          "title": "Kitchen cabinet timeline in Boise",
+          "type": "blog",
+          "score": -0.041
+        },
+        {
+          "url": "/blog/kitchen-island-design-guide",
+          "anchor": "Kitchen island cabinet design guide",
+          "title": "Kitchen island cabinet design guide",
+          "type": "blog",
+          "score": -0.041
         },
         {
           "url": "/cabinets/wet-bar",
@@ -4937,25 +4937,25 @@
           "score": 0.78
         },
         {
-          "url": "/blog/kitchen-cabinet-timeline-boise",
-          "anchor": "Kitchen cabinet timeline in Boise",
-          "title": "Kitchen cabinet timeline in Boise",
-          "type": "blog",
-          "score": -0.041
-        },
-        {
-          "url": "/blog/kitchen-island-design-guide",
-          "anchor": "Kitchen island cabinet design guide",
-          "title": "Kitchen island cabinet design guide",
-          "type": "blog",
-          "score": -0.041
-        },
-        {
           "url": "/blog/how-to-paint-kitchen-cabinets",
           "anchor": "How to paint kitchen cabinets (pro-level guide)",
           "title": "How to paint kitchen cabinets (pro-level guide)",
           "type": "blog",
           "score": -0.042
+        },
+        {
+          "url": "/blog/sage-green-kitchen-cabinets",
+          "anchor": "Sage green kitchen cabinets: a designer's guide",
+          "title": "Sage green kitchen cabinets: a designer's guide",
+          "type": "blog",
+          "score": -0.042
+        },
+        {
+          "url": "/blog/how-to-clean-kitchen-cabinets",
+          "anchor": "How to clean kitchen cabinets (without ruining the finish)",
+          "title": "How to clean kitchen cabinets (without ruining the finish)",
+          "type": "blog",
+          "score": -0.044
         },
         {
           "url": "/cabinets/garage",
@@ -5015,25 +5015,25 @@
           "score": 0.78
         },
         {
-          "url": "/blog/sage-green-kitchen-cabinets",
-          "anchor": "Sage green kitchen cabinets: a designer's guide",
-          "title": "Sage green kitchen cabinets: a designer's guide",
-          "type": "blog",
-          "score": -0.042
-        },
-        {
-          "url": "/blog/how-to-clean-kitchen-cabinets",
-          "anchor": "How to clean kitchen cabinets (without ruining the finish)",
-          "title": "How to clean kitchen cabinets (without ruining the finish)",
-          "type": "blog",
-          "score": -0.044
-        },
-        {
           "url": "/blog/kitchen-cabinet-roi-boise",
           "anchor": "Kitchen cabinet ROI in Boise",
           "title": "Kitchen cabinet ROI in Boise",
           "type": "blog",
           "score": -0.045
+        },
+        {
+          "url": "/blog/outdoor-kitchen-cabinets-boise",
+          "anchor": "Outdoor kitchen cabinets in Boise",
+          "title": "Outdoor kitchen cabinets in Boise",
+          "type": "blog",
+          "score": -0.055
+        },
+        {
+          "url": "/blog/what-are-shaker-cabinets",
+          "anchor": "What are Shaker cabinets? (And why they're timeless)",
+          "title": "What are Shaker cabinets? (And why they're timeless)",
+          "type": "blog",
+          "score": -0.058
         },
         {
           "url": "/cabinets/mudroom",
@@ -5062,12 +5062,12 @@
     "/blog/cabinet-construction-quality-guide": 12,
     "/blog/cabinet-cost-per-linear-foot": 5,
     "/blog/what-are-rta-cabinets": 5,
-    "/blog/custom-kitchen-cabinet-cost": 7,
+    "/blog/custom-kitchen-cabinet-cost": 6,
     "/blog/standard-kitchen-cabinet-sizes": 5,
     "/blog/bathroom-vanity-buying-guide": 5,
     "/blog/cabinet-refacing-vs-refinishing-vs-replacing": 5,
     "/blog/kitchen-cabinet-organization-ideas": 7,
-    "/blog/what-are-shaker-cabinets": 5,
+    "/blog/what-are-shaker-cabinets": 6,
     "/blog/how-to-paint-kitchen-cabinets": 5,
     "/blog/pantry-cabinet-ideas": 5,
     "/blog/how-to-make-oak-cabinets-look-modern": 5,
@@ -5088,7 +5088,7 @@
     "/blog/small-bathroom-vanity-ideas": 5,
     "/blog/accessible-bathroom-vanity-guide": 5,
     "/blog/bathroom-vanity-layout-guide": 5,
-    "/blog/outdoor-kitchen-cabinets-boise": 5,
+    "/blog/outdoor-kitchen-cabinets-boise": 6,
     "/blog/cabinet-buying-mistakes": 5,
     "/blog/living-through-cabinet-installation": 5,
     "/blog/cabinet-planning-checklist": 5,
@@ -5106,24 +5106,24 @@
     "/guides/choose-cabinet-company-boise": 7,
     "/guides/cabinet-project-process-guide": 7,
     "/guides/cabinet-roi-guide-boise": 7,
-    "/catalog": 11,
+    "/catalog": 10,
     "/cabinets/kitchen": 26,
     "/cabinets/bathroom": 12,
-    "/cabinets/laundry": 13,
+    "/cabinets/laundry": 12,
     "/cabinets/mudroom": 13,
-    "/cabinets/home-office": 13,
-    "/cabinets/entertainment": 11,
-    "/cabinets/built-ins": 12,
+    "/cabinets/home-office": 12,
+    "/cabinets/entertainment": 12,
+    "/cabinets/built-ins": 13,
     "/cabinets/pantry": 11,
-    "/cabinets/closet": 12,
-    "/cabinets/garage": 13,
+    "/cabinets/closet": 11,
+    "/cabinets/garage": 12,
     "/cabinets/outdoor": 12,
-    "/cabinets/wet-bar": 10,
-    "/cabinets/bedroom": 10,
+    "/cabinets/wet-bar": 9,
+    "/cabinets/bedroom": 12,
     "/locations/boise": 15,
     "/locations/meridian": 11,
     "/locations/eagle": 12,
-    "/locations/nampa": 11,
+    "/locations/nampa": 12,
     "/locations/kuna": 14,
     "/locations/star": 11,
     "/locations/middleton": 11,
