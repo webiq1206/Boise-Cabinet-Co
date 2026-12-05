@@ -2,7 +2,8 @@ import { priceEstimate, priceWithheld } from "@/lib/estimator/price";
 import type { Answers, Tier } from "@/lib/estimator/types";
 import { priceText } from "@/lib/p5/presentation";
 import type { ActivePricing } from "@/lib/p5/pricingContext";
-import { withSitePricing } from "@/lib/p5/pricingReleaseClient";
+import { PricingUnavailableError } from "@/lib/p5/pricingContext";
+import { unavailablePricing, withSitePricing } from "@/lib/p5/pricingReleaseClient";
 import { runWithPricing } from "@/lib/p5/pricingReleaseScope";
 import scenariosFile from "@/shared/publishedScenarios.json";
 
@@ -69,9 +70,18 @@ export function customerLabel(release: ActivePricing, scenario: FlowScenario): {
   });
 }
 
+async function withCustomerPricing<T>(fn: (release: ActivePricing) => T): Promise<T> {
+  try {
+    return await withSitePricing(fn);
+  } catch (error) {
+    if (!(error instanceof PricingUnavailableError)) throw error;
+    return fn(unavailablePricing());
+  }
+}
+
 export async function publishedScenarioFigure(id: ScenarioId): Promise<{ inputs: string; figure: string }> {
   const scenario = publishedScenario(id);
-  return withSitePricing((release) => customerLabel(release, scenario));
+  return withCustomerPricing((release) => customerLabel(release, scenario));
 }
 
 const TOKEN = /\{\{price:([a-z0-9-]+)\}\}/g;
@@ -175,5 +185,5 @@ function rewrite<T>(value: T, release: ActivePricing): T {
 
 /** Replace {{price:...}} tokens in page copy with the live customer range. */
 export async function applyPublishedPrices<T>(value: T): Promise<T> {
-  return withSitePricing((release) => rewrite(value, release));
+  return withCustomerPricing((release) => rewrite(value, release));
 }
