@@ -217,25 +217,67 @@ test("a submit replay fires only the estimator label", () => {
   delete (globalThis as { window?: unknown }).window;
 });
 
-test("the engine calls the helper without the accepted flag", () => {
+test("the engine passes the accepted flag, and an estimator finish is a lead only when accepted", () => {
   const source = readFileSync(new URL("../components/P5Estimator.tsx", import.meta.url), "utf8");
-  const intakeAt = source.indexOf("trackGoogleAdsLeadConversion({service:latest.answers.service},`intake:${receipt.projectId}`)");
-  const submitAt = source.indexOf("trackGoogleAdsLeadConversion({service:d.answers.service},`estimator:${d.id}`)");
+  const intakeCall =
+    "trackGoogleAdsLeadConversion({service:latest.answers.service},`intake:${receipt.projectId}`,{accepted:receipt.accepted===true})";
+  const submitCall =
+    "trackGoogleAdsLeadConversion({service:d.answers.service},`estimator:${d.id}`,{accepted:data.accepted===true})";
+  const intakeAt = source.indexOf(intakeCall);
+  const submitAt = source.indexOf(submitCall);
+  assert.ok(intakeAt !== -1);
+  // A refused intake answer throws before the helper is reached.
   const rejectedAt = source.lastIndexOf("if(!response.ok)throw", intakeAt);
   assert.ok(rejectedAt !== -1 && rejectedAt < intakeAt);
+  // The flag travels as the third argument, never inside the context.
   assert.equal(source.includes("acceptedLead"), false);
-  assert.equal(source.includes("data.accepted"), false);
+  assert.equal(source.includes("receipt.accepted===true"), true);
+  assert.equal(source.includes("data.accepted===true"), true);
   assert.ok(submitAt > intakeAt);
+
+  // The helper's side of that call: accepted true is a lead, anything else is a finish only.
+  const store: Store = new Map();
+  const win = installWindow(store);
+  const calls: Call[] = [];
+  win.gtag = (...args: unknown[]) => {
+    if (args[1] === "conversion") calls.push(args);
+  };
+  for (const prefix of ["intake", "estimator"]) {
+    calls.length = 0;
+    const acceptedKey = `${prefix}:engine-accepted`;
+    assert.equal(trackGoogleAdsLeadConversion({ service: "kitchen" }, acceptedKey, { accepted: true }), true);
+    assert.deepEqual(calls.map(sendTo), [GOOGLE_ADS_ESTIMATOR_COMPLETED_LABEL, GOOGLE_ADS_LEAD_LABEL]);
+    assert.deepEqual(calls.map(transactionId), [acceptedKey, acceptedKey]);
+    assert.equal(store.get(`google_ads_lead:${acceptedKey}`), "sent");
+    assert.equal(trackGoogleAdsLeadConversion({ service: "kitchen" }, acceptedKey, { accepted: true }), false);
+    assert.equal(calls.length, 2);
+
+    for (const [name, acceptance] of [["refused", { accepted: false }], ["unstated", {}]] as const) {
+      calls.length = 0;
+      const key = `${prefix}:engine-${name}`;
+      assert.equal(trackGoogleAdsLeadConversion({ service: "kitchen" }, key, acceptance), true);
+      assert.deepEqual(calls.map(sendTo), [GOOGLE_ADS_ESTIMATOR_COMPLETED_LABEL], `${prefix} ${name}`);
+      assert.equal(transactionId(calls[0]), key);
+      assert.equal(store.get(`google_ads_estimator:${key}`), "sent");
+      assert.equal(store.get(`google_ads_lead:${key}`), undefined, `${prefix} ${name}: not a lead`);
+    }
+  }
+  delete (globalThis as { window?: unknown }).window;
 });
 
-test("the shared estimator engine is unchanged", () => {
+test("the shared estimator engine matches its manifest and calls the helper with the accepted flag", () => {
   const source = readFileSync(new URL("../components/P5Estimator.tsx", import.meta.url), "utf8");
   assert.match(source, /import \{trackGoogleAdsLeadConversion\} from '@\/lib\/googleAdsConversion'/);
   assert.match(
     source,
-    /trackGoogleAdsLeadConversion\(\{service:latest\.answers\.service\},`intake:\$\{receipt\.projectId\}`\)/,
+    /trackGoogleAdsLeadConversion\(\{service:latest\.answers\.service\},`intake:\$\{receipt\.projectId\}`,\{accepted:receipt\.accepted===true\}\)/,
   );
-  assert.match(source, /trackGoogleAdsLeadConversion\(\{service:d\.answers\.service\},`estimator:\$\{d\.id\}`\)/);
+  assert.match(
+    source,
+    /trackGoogleAdsLeadConversion\(\{service:d\.answers\.service\},`estimator:\$\{d\.id\}`,\{accepted:data\.accepted===true\}\)/,
+  );
+  // Every call from the engine carries the flag: the import plus exactly these two calls.
+  assert.equal(source.split("trackGoogleAdsLeadConversion").length - 1, 3);
   assert.equal(source.includes("trackEstimatorCompletion"), false);
   const manifest = JSON.parse(
     readFileSync(new URL("../lib/p5/shared-manifest.json", import.meta.url), "utf8"),
