@@ -9,6 +9,7 @@ generateFAQSchema,
 generateSpeakableSchema,
 } from "@/lib/schema";
 import { clampMetaDescription,getBaseUrl } from "@/lib/seo";
+import { applyPublishedPrices } from "@/lib/publishedScenario";
 import { BLOG_POSTS } from "@/shared/blogContent";
 import {
 getAbsoluteImageUrl,
@@ -34,7 +35,8 @@ export async function generateMetadata(
   }
 ): Promise<Metadata> {
   const params = await props.params;
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+  const found = BLOG_POSTS.find((p) => p.slug === params.slug);
+  const post = found ? await applyPublishedPrices(found) : undefined;
 
   if (!post) {
     return withBrandPageMetadata(await ({ title: "Post Not Found" }), "/blog/[slug]");
@@ -93,11 +95,11 @@ function formatDate(dateString: string): string {
 
 export default async function BlogPostPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
-
-  if (!post) {
+  const found = BLOG_POSTS.find((p) => p.slug === params.slug);
+  if (!found) {
     notFound();
   }
+  const post = await applyPublishedPrices(found);
 
   const articleSchema = generateArticleSchema({
     title: post.title,

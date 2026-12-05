@@ -1,3 +1,4 @@
+import { applyPublishedPrices } from '@/lib/publishedScenario';
 import { LLMS_TXT } from '@/shared/llmsTxt';
 import { getBaseUrl } from '@/lib/seo';
 import { BLOG_POSTS } from '@/shared/blogContent';
@@ -17,7 +18,7 @@ import { indexableGuidePath } from '@/shared/contentHubs';
  * Generated from the same data the site renders, so it can never go stale.
  * Answer-first ordering throughout, because that is what gets cited.
  */
-export const dynamic = 'force-static';
+export const dynamic = 'force-dynamic';
 
 const BASE = getBaseUrl().replace(/\/$/, '');
 
@@ -122,8 +123,9 @@ function buildLlmsFull(): string {
   return out.join('\n');
 }
 
-export function GET() {
-  return new Response(buildLlmsFull(), {
+export async function GET() {
+  const body = await applyPublishedPrices(buildLlmsFull());
+  return new Response(body, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'public, max-age=3600',

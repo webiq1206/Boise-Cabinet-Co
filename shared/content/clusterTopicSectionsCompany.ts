@@ -154,7 +154,7 @@ export const COMPANY_TOPIC_SECTIONS: Record<string, ContentSection[]> = {
     {
       h2: 'Example: comparing two Boise kitchen bids',
       paragraphs: [
-        'Bid A at the instant estimate and Bid B at the instant estimate look 40 percent apart until you line them up: Bid A uses particleboard boxes with partial-extension slides and excludes install; Bid B uses plywood, soft-close everything, and includes delivery and installation. Normalized, they are often within 10 to 15 percent, with Bid B carrying less homeowner risk.',
+        'A small Essential kitchen ({{price:kitchen-small-essential}}) and a medium Signature kitchen ({{price:kitchen-medium-signature}}) look far apart until you line them up. Both assume existing cabinets removed, no island and no countertops. One may use particleboard boxes with partial-extension slides and exclude install; the other uses plywood, soft-close everything, and includes delivery and installation. Compared on the same scope, they are often much closer, and the fuller scope carries less homeowner risk.',
         'Anchor your matrix against the planning bands in the <a href="/guides/boise-cabinet-cost-guide">Boise Cabinet Cost Guide</a> so outliers are obvious before you negotiate.',
       ],
     },

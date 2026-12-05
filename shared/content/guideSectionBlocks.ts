@@ -46,7 +46,7 @@ export function hubTopicSections(hubSlug: string, topic: string): ContentSection
           h2: 'Cabinets, islands, and appliance planning',
           paragraphs: [
             'Order cabinets at design lock; lead times often exceed eight weeks. Islands need clearance for dishwasher swings and walkways, not just catalog depth.',
-            'Appliances are usually client-supplied; we coordinate rough-in. Budget suites separately, often the instant estimate for a full kitchen in 2026.',
+            'Appliances are usually client-supplied; we coordinate rough-in. Budget a full appliance suite separately from the cabinets, often $8,000 to $25,000 in 2026.', // hardcoded-price-allow: appliance suite, not a cabinet price
           ],
         },
         {

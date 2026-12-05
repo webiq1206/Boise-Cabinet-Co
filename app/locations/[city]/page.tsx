@@ -36,6 +36,7 @@ locationPath,
 import { bot05Location } from "@/shared/content/bot05PageCopy";
 import { CTA_ESTIMATE } from "@/shared/ctaCopy";
 import { PROJECTS } from "@/shared/galleryData";
+import { applyPublishedPrices } from "@/lib/publishedScenario";
 import { GUIDE_PAGES } from "@/shared/guideContent";
 import { SITE_CONFIG } from "@/shared/siteConfig";
 import { visibleTestimonials } from "@/shared/testimonialsData";
@@ -62,9 +63,10 @@ export async function generateMetadata(props: { params: Promise<{ city: string }
   const city = getCityBySlug(params.city);
   if (!city) return {};
   const copy = bot05Location(city.slug);
-  const guide = GUIDE_DESCRIPTION_CITIES.has(city.slug)
+  const rawGuide = GUIDE_DESCRIPTION_CITIES.has(city.slug)
     ? GUIDE_PAGES.find((g) => g.guideType === "location" && g.linkedCities?.includes(city.slug))
     : undefined;
+  const guide = rawGuide ? await applyPublishedPrices(rawGuide) : undefined;
   return withBrandPageMetadata(await (buildPageMetadata({
     kind: "page",
     path: locationPath(city.slug),
@@ -82,9 +84,10 @@ export default async function LocationPage(props: { params: Promise<{ city: stri
 
   // City guides still supply neighborhood planning. Optimized cities overlay
   // BOT-05 title, hero, process, and FAQ copy on top of that local detail.
-  const guide = GUIDE_PAGES.find(
+  const rawGuide = GUIDE_PAGES.find(
     (g) => g.guideType === "location" && g.linkedCities?.includes(city.slug),
   );
+  const guide = rawGuide ? await applyPublishedPrices(rawGuide) : undefined;
 
   const images = getAreaImageSet(city.slug);
   const countyLabel = getCountyLabel(city.county);
