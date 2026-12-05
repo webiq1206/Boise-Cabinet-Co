@@ -35,6 +35,7 @@ CATALOG_CONTENT,
 ROOM_CATEGORIES,
 getRoomBySlug,
 } from "@/shared/catalog";
+import { applyPublishedPrices } from "@/lib/publishedScenario";
 import { getRoomFaqs } from "@/shared/catalog/roomFaqs";
 import { roomSeo,sentenceStart } from "@/shared/catalog/roomSeo";
 import { ROOM_PILLAR_GUIDES } from "@/shared/catalog/roomPillarGuides";
@@ -121,7 +122,7 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
   const roomCopy = bot05Room(room.slug);
   const seo = roomSeo(room);
   const phaseAnswer = roomCopy ? undefined : phase1RoomAnswer(room.slug);
-  const roomFaqs = roomCopy?.faqs ?? getRoomFaqs(room);
+  const roomFaqs = await applyPublishedPrices(roomCopy?.faqs ?? getRoomFaqs(room));
   const faqs = [...roomFaqs, ...(phaseAnswer?.faqs ?? [])];
   const pillarGuide = ROOM_PILLAR_GUIDES[room.slug];
   // The hero keeps the first sentence; the rest of its copy, the BOT-05 subhead

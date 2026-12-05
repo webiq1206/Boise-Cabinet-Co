@@ -61,7 +61,7 @@ const FAQS = [
   {
     question: "How much do new cabinets cost?",
     answer:
-      "The figure on this page is a preliminary price range for a 25 linear foot kitchen at the Signature finish, the standard tier, from the published cost book. Get an instant estimate for your own size.",
+      "The figure on this page is a preliminary price range for a medium kitchen at the Signature finish: about 20 ft of base cabinets, standard uppers, existing cabinets removed, no island, and no countertops. Get an instant estimate for your own size.",
   },
   {
     question: "Are you a registered contractor and insured?",

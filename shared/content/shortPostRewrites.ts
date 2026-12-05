@@ -102,7 +102,7 @@ export const SHORT_POST_REWRITES: Record<string, ShortPostRewrite> = {
     excerpt:
       'Outdoor cabinets in the Treasure Valley face dry 100 degree summers and freeze-thaw winters, so the box, door and hardware spec matters more than the color.',
     quickAnswer:
-      'Outdoor kitchen cabinets in Boise need outdoor-rated construction from day one: standard interior boxes fail outdoors within seasons. Most Treasure Valley outdoor cabinet programs plan from roughly the instant estimate installed in 2026, depending on linear footage, appliance cutouts and whether the run is covered or exposed.',
+      'Outdoor kitchen cabinets in Boise need outdoor-rated construction from day one: standard interior boxes fail outdoors within seasons. Outdoor kitchens are not an instant-estimator project, so the price is set in design. Linear footage, appliance cutouts and whether the run is covered or exposed decide it.',
     keyTakeaways: [
       'Placement, covered or exposed, is the first design decision.',
       'Gas and electrical trigger Ada or Canyon County permits, and some communities add HOA review.',
@@ -117,7 +117,7 @@ export const SHORT_POST_REWRITES: Record<string, ShortPostRewrite> = {
       {
         question: 'How much do outdoor kitchen cabinets cost in Boise?',
         answer:
-          'Most Treasure Valley outdoor kitchen cabinet programs plan from roughly the instant estimate installed in 2026, depending on linear footage, appliance cutouts and whether the run is covered or exposed.',
+          'Outdoor kitchens are not an instant-estimator project, so the price is set in design. Linear footage, appliance cutouts and whether the run is covered or exposed decide it.',
       },
       {
         question: 'Does an outdoor kitchen need a permit in the Treasure Valley?',
@@ -130,12 +130,12 @@ export const SHORT_POST_REWRITES: Record<string, ShortPostRewrite> = {
   'bathroom-vanity-cost-boise': {
     title: 'Bathroom vanity cost in Boise: guest vs primary',
     excerpt:
-      'Guest bath vanities in the Treasure Valley often plan the instant estimate installed, while primary suite vanities with double sinks and custom storage commonly reach the instant estimate (2026).',
+      'A single Essential vanity with the old vanity removed is {price:vanity-single-essential}. A double Signature vanity is {price:vanity-double-signature}. That range is a single Essential vanity through a 5 ft floating Luxury vanity, with the old vanity removed.',
     faqs: [
       {
         question: 'How much does a bathroom vanity cost in Boise?',
         answer:
-          'Guest bath vanity cabinets often plan the instant estimate installed; primary suite vanities with double sinks and custom storage commonly reach the instant estimate in Idaho (2026, plumbing separate).',
+          'A single Essential vanity with the old vanity removed is {price:vanity-single-essential}. A double Signature vanity is {price:vanity-double-signature}. That range is a single Essential vanity through a 5 ft floating Luxury vanity, with the old vanity removed. Plumbing is separate.',
       },
     ],
   },
@@ -349,7 +349,7 @@ export const SHORT_POST_REWRITES: Record<string, ShortPostRewrite> = {
       {
         question: 'Why can two cabinet quotes look so far apart?',
         answer:
-          'Mismatched scope. A the instant estimate bid with particleboard boxes, partial-extension slides and no installation and a the instant estimate bid with plywood, soft-close hardware, delivery and installation look 40 percent apart; normalized, bids like these are often within 10 to 15 percent.',
+          'Mismatched scope. A small Essential kitchen ({{price:kitchen-small-essential}}, existing cabinets removed, no island, no countertops) and a medium Signature kitchen ({{price:kitchen-medium-signature}}, same choices) are different projects. Line them up on construction, hardware, delivery and installation before you compare.',
       },
       {
         question: 'Should a cabinet quote be fixed price or cost plus?',

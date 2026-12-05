@@ -93,7 +93,7 @@ const tier1Articles = [
     hubSlug: 'cabinet-costs',
     serviceUrl: '/cabinets/kitchen',
     quickAnswer:
-      'Kitchen cabinet cost per linear foot in Boise often plans the instant estimate installed in 2026 depending on line, finish, and interior accessories, use LF only with a defined elevation, not as a whole-home shortcut.',
+      'A medium Signature kitchen, about 20 ft of base cabinets, existing cabinets removed, no island and no countertops, works out to {{price:kitchen-medium-signature-perft}} per foot of base cabinet. Use that only with the stated size, not as a whole-home shortcut.',
     takeaways: [
       'Linear foot pricing needs a measured run list.',
       'Islands and tall units may price separately.',

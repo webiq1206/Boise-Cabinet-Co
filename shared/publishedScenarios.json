@@ -1,29 +1,26 @@
 {
-  "note": "Inputs only. The active pricing release supplies the price. Do not store a release id, digest, or dollar figure.",
+  "note": "Instant-estimator flow inputs only. priceEstimate on the active release supplies the range. Do not store a release id, digest, or dollar figure.",
   "scenarios": [
     {
       "id": "kitchen",
-      "inputs": "A 25 linear foot kitchen at the Signature finish, the standard tier.",
-      "jobClass": "installed-cabinets",
+      "project": "kitchen-cabinets",
       "tier": "mid",
-      "lines": [{ "code": "12-31-01", "quantity": 25 }]
+      "answers": { "size": "medium", "uppers": "standard", "island": "no", "counter": "none", "removal": "yes" },
+      "inputs": "A medium kitchen, about 20 ft of base cabinets with standard upper cabinets, at the Signature finish. Existing cabinets are removed and hauled away. No island. Countertops are not included. An address is entered."
     },
     {
       "id": "vanity",
-      "inputs": "One single bathroom vanity, 24 to 36 inches, at the Signature finish, the standard tier.",
-      "jobClass": "installed-cabinets",
+      "project": "bathroom-vanity",
       "tier": "mid",
-      "lines": [{ "code": "12-41-01", "quantity": 1 }]
+      "answers": { "type": "single", "removal": "yes", "extras": "none" },
+      "inputs": "A single bathroom vanity, 24 to 36 inches, at the Signature finish. The existing vanity is removed and hauled away. No extra storage."
     },
     {
       "id": "wholeKitchen",
-      "inputs": "A whole kitchen with 25 linear feet of base cabinets and 18 linear feet of wall cabinets, at the Signature finish, the standard tier.",
-      "jobClass": "installed-cabinets",
+      "project": "kitchen-cabinets",
       "tier": "mid",
-      "lines": [
-        { "code": "12-32-01", "quantity": 25 },
-        { "code": "12-32-02", "quantity": 18 }
-      ]
+      "answers": { "size": "large", "uppers": "standard", "island": "no", "counter": "none", "removal": "yes" },
+      "inputs": "A large kitchen, about 26 ft of base cabinets with standard upper cabinets, at the Signature finish. Existing cabinets are removed and hauled away. No island. Countertops are not included. An address is entered."
     }
   ]
 }

@@ -7,6 +7,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
+import { applyPublishedPrices } from '@/lib/publishedScenario';
 import { BLOG_POSTS } from '@/shared/blogContent';
 import {
   CONTENT_HUBS,
@@ -105,8 +106,10 @@ export default async function BlogCategoryHubPage(
   const hub = getHubBySlug(params.hubSlug);
   if (!hub) notFound();
 
-  const posts = BLOG_POSTS.filter((p) => p.hubSlug === params.hubSlug).sort(
-    (a, b) => (a.publishedAt < b.publishedAt ? 1 : -1),
+  const posts = await applyPublishedPrices(
+    BLOG_POSTS.filter((p) => p.hubSlug === params.hubSlug).sort(
+      (a, b) => (a.publishedAt < b.publishedAt ? 1 : -1),
+    ),
   );
 
   // A retired hub with no posts moves permanently, in one hop, to the blog

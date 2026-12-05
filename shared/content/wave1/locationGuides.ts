@@ -120,7 +120,7 @@ const boiseSections: ContentSection[] = [
   {
     h2: 'Costs and catalog in Boise',
     paragraphs: [
-      'Kitchen cabinet packages often plan from roughly the instant estimate; vanities vary with width and finish tier.',
+      'Kitchen cabinet packages often plan from {price:kitchen-from}. That range is a small Essential kitchen through a large Luxury kitchen: existing cabinets removed, no island, no countertops, and an address entered. Vanities vary with type and finish. That range is a single Essential vanity through a 5 ft floating Luxury vanity, with the old vanity removed.',
       `<a href="${PILLAR_COST}">Cost guide</a> · <a href="/cabinets/kitchen">Kitchen catalog</a> · <a href="/cabinets/bathroom">Bath catalog</a> · <a href="${PILLAR_TV}">Treasure Valley hub</a>.`,
     ],
   },

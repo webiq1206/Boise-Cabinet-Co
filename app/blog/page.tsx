@@ -7,6 +7,7 @@ generateBreadcrumbSchema,
 generateCollectionPageSchema,
 generateWebPageSchema,
 } from "@/lib/schema";
+import { applyPublishedPrices } from "@/lib/publishedScenario";
 import { BLOG_POSTS } from "@/shared/blogContent";
 import { Metadata } from "next";
 
@@ -15,7 +16,8 @@ export const metadata: Metadata = withBrandPageMetadata((buildPageMetadata({
   path: "/blog",
 })), "/blog");
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await applyPublishedPrices(BLOG_POSTS);
   const webPageSchema = generateWebPageSchema({
     title: "Cabinet Design Insights",
     description:
@@ -33,7 +35,7 @@ export default function BlogPage() {
     description:
       "Honest cabinet design advice for Idaho homeowners: finishes, layouts, timelines, and planning guidance from Boise Cabinet Co.",
     url: "/blog",
-    items: BLOG_POSTS.map((post) => ({
+    items: posts.map((post) => ({
       name: post.title,
       url: `/blog/${post.slug}`,
     })),
@@ -54,7 +56,7 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
       />
       <BlogIndexClient
-        posts={BLOG_POSTS.map(({ slug, thumbnail, title, excerpt, category, hubSlug, publishedAt }) => ({
+        posts={posts.map(({ slug, thumbnail, title, excerpt, category, hubSlug, publishedAt }) => ({
           slug, thumbnail, title, excerpt, category, hubSlug, publishedAt,
         }))}
       />

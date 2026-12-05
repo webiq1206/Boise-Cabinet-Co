@@ -2,9 +2,9 @@ import Link from "next/link";
 import { publishedScenarioFigure, type ScenarioId } from "@/lib/publishedScenario";
 
 /**
- * A stated project from the published pricing release. The local planning
- * slider is retired. This section names the inputs and shows the customer
- * total, or Call for pricing when no release was fetched.
+ * A stated instant-estimator project. The local planning slider is retired.
+ * This section names the flow inputs and shows that project's customer range,
+ * or Call for pricing when no release was fetched.
  */
 export async function KitchenPlanningRange({ scenario = "kitchen" }: { scenario?: ScenarioId; idPrefix?: string }) {
   const { inputs, figure } = await publishedScenarioFigure(scenario);
