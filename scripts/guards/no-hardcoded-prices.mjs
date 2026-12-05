@@ -10,6 +10,8 @@ import { pathToFileURL } from "node:url";
 
 const ROOT = join(import.meta.dirname, "../..");
 const ROOTS = ["app", "components", "shared", "data"];
+/** Customer answer copy that lives outside those roots. */
+const EXTRA_FILES = ["lib/phase1Answers.ts"];
 const MONEY = /\$\s?\d[\d,]*(?:\.\d+)?(?:\s?[kKmM])?/g;
 /** Staff screens that state the owner rate or company overhead, not a customer price. */
 const ALLOW_FILES = new Set([
@@ -30,7 +32,7 @@ function files(dir, out = []) {
 
 export function hardcodedPrices() {
   const hits = [];
-  for (const rel of ROOTS.flatMap((dir) => files(dir))) {
+  for (const rel of [...ROOTS.flatMap((dir) => files(dir)), ...EXTRA_FILES]) {
     if (ALLOW_FILES.has(rel) || rel.startsWith("lib/p5/") || rel.includes("/generated/")) continue;
     const lines = readFileSync(join(ROOT, rel), "utf8").split(/\r?\n/);
     lines.forEach((line, index) => {
