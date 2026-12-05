@@ -120,7 +120,7 @@ const boiseSections: ContentSection[] = [
   {
     h2: 'Costs and catalog in Boise',
     paragraphs: [
-      'Kitchen cabinet packages often plan from roughly $15,000–$45,000+; vanities vary with width and finish tier.',
+      'Kitchen cabinet packages often plan from roughly the instant estimate; vanities vary with width and finish tier.',
       `<a href="${PILLAR_COST}">Cost guide</a> · <a href="/cabinets/kitchen">Kitchen catalog</a> · <a href="/cabinets/bathroom">Bath catalog</a> · <a href="${PILLAR_TV}">Treasure Valley hub</a>.`,
     ],
   },

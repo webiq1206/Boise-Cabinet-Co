@@ -22,7 +22,7 @@ export const ESTIMATE_PRICE_ROUND_TO = 100;
 
 /**
  * Hard sanity ceiling per estimate, in dollars. The engine's maximum possible
- * single-room range tops out around $140k (kitchen at max size with every
+ * single-room range is no longer computed here (kitchen at max size with every
  * upgrade), so anything past this bound is corrupt data, not a big project.
  */
 const MAX_SANE_PER_ROOM = 500_000;

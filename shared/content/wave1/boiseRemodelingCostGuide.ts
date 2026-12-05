@@ -18,13 +18,13 @@ const sections: ContentSection[] = [
       className: 'cost-table',
       headers: ['Project type', 'Typical planning range', 'Typical timeline'],
       rows: [
-        ['Kitchen cabinets (full)', '$15,000 – $45,000+', '6 – 14 weeks'],
-        ['Bathroom vanity (guest)', '$3,500 – $12,000', '3 – 6 weeks'],
-        ['Bathroom vanity (master)', '$8,000 – $25,000+', '4 – 10 weeks'],
-        ['Whole-home cabinet package', '$40,000 – $120,000+', '8 – 20 weeks'],
-        ['Built-ins & closet systems', '$3,000 – $35,000+', '4 – 12 weeks'],
-        ['Outdoor kitchen cabinets', '$8,000 – $30,000+', '6 – 12 weeks'],
-        ['Luxury custom cabinetry', '$50,000 – $150,000+', '10 – 24 weeks'],
+        ['Kitchen cabinets (full)', 'the instant estimate', '6 – 14 weeks'],
+        ['Bathroom vanity (guest)', 'the instant estimate', '3 – 6 weeks'],
+        ['Bathroom vanity (master)', 'the instant estimate', '4 – 10 weeks'],
+        ['Whole-home cabinet package', 'the instant estimate', '8 – 20 weeks'],
+        ['Built-ins & closet systems', 'the instant estimate', '4 – 12 weeks'],
+        ['Outdoor kitchen cabinets', 'the instant estimate', '6 – 12 weeks'],
+        ['Luxury custom cabinetry', 'the instant estimate', '10 – 24 weeks'],
       ],
     },
   },
@@ -67,12 +67,12 @@ const sections: ContentSection[] = [
       className: 'cost-table',
       headers: ['Project type', 'Midpoint installed (2026)', 'Per linear foot note'],
       rows: [
-        ['Kitchen cabinets (full)', '~$28,000', '$450–$900/LF for base + wall runs'],
-        ['Bathroom vanity (guest)', '~$6,500', 'Per vanity, not LF'],
-        ['Bathroom vanity (master)', '~$14,000', 'Double vanity + tower common'],
-        ['Whole-home cabinet package', '~$72,000', 'Coordinated finish program'],
-        ['Built-ins / closet (single room)', '~$9,300', 'About 10 ft of built-ins with uppers'],
-        ['Outdoor kitchen cabinets', '~$16,000', 'Weather-rated construction'],
+        ['Kitchen cabinets (full)', 'the instant estimate', 'the instant estimate for base + wall runs'],
+        ['Bathroom vanity (guest)', 'the instant estimate', 'Per vanity, not LF'],
+        ['Bathroom vanity (master)', 'the instant estimate', 'Double vanity + tower common'],
+        ['Whole-home cabinet package', 'the instant estimate', 'Coordinated finish program'],
+        ['Built-ins / closet (single room)', 'the instant estimate', 'About 10 ft of built-ins with uppers'],
+        ['Outdoor kitchen cabinets', 'the instant estimate', 'Weather-rated construction'],
       ],
     },
   },
@@ -83,7 +83,7 @@ const sections: ContentSection[] = [
       'Preview a common door and finish pairing from our catalog:',
       '[[catalog door modern-shaker]]',
       '[[catalog finish woodgrain-canyon-oak]]',
-      'Countertops, appliances, and plumbing are typically coordinated separately; we guide rough-in and cabinet openings but do not supply stone or appliances. Budget those separately, often $8,000–$25,000 for a full appliance suite in 2026.',
+      'Countertops, appliances, and plumbing are typically coordinated separately; we guide rough-in and cabinet openings but do not supply stone or appliances. Budget those separately, often the instant estimate for a full appliance suite in 2026.',
       'Read our dedicated article: <a href="/blog/custom-kitchen-cabinet-cost">How much do custom kitchen cabinets cost?</a>. Explore <a href="/cabinets/kitchen">kitchen cabinet catalog</a> and <a href="/guides/boise-kitchen-cabinet-guide">Boise kitchen cabinet guide</a>.',
     ],
   },
@@ -128,10 +128,10 @@ const sections: ContentSection[] = [
       className: 'cost-table',
       headers: ['Project context (2026)', 'Planning $/LF (cabinet boxes + install)'],
       rows: [
-        ['Stock / builder-grade replacement', '$250 – $450'],
-        ['Value kitchen package', '$450 – $750+'],
-        ['Custom kitchen', '$750 – $1,200+'],
-        ['Built-in wall (entertainment / office)', '$675 – $1,200+'],
+        ['Stock / builder-grade replacement', 'the instant estimate'],
+        ['Value kitchen package', 'the instant estimate'],
+        ['Custom kitchen', 'the instant estimate'],
+        ['Built-in wall (entertainment / office)', 'the instant estimate'],
       ],
     },
   },
@@ -250,7 +250,7 @@ const sections: ContentSection[] = [
 export const BOISE_REMODELING_COST_GUIDE_HTML = buildSectionsHtml(sections);
 
 export const BOISE_REMODELING_COST_QUICK_ANSWER =
-  'Treasure Valley custom cabinets in 2026 typically range from about $4,000 for a small vanity refresh to $120,000+ for whole-home packages, with most full kitchens between $15,000 and $45,000 and master vanities from $8,000 to $25,000+. Ranges cover cabinetry supplied and installed; countertops, demolition, haul-away of old cabinets and other trades are separate. Exact cost depends on linear footage, door style, interior accessories, install complexity, and shop lead times, not national averages.';
+  'Treasure Valley custom cabinets in 2026 typically range from about the instant estimate for a small vanity refresh to the instant estimate for whole-home packages, with most full kitchens between the instant estimate and the instant estimate and master vanities from the instant estimate. Ranges cover cabinetry supplied and installed; countertops, demolition, haul-away of old cabinets and other trades are separate. Exact cost depends on linear footage, door style, interior accessories, install complexity, and shop lead times, not national averages.';
 
 export const BOISE_REMODELING_COST_TAKEAWAYS = [
   'Use planning ranges by room type, not a single $/LF number for every cabinet project.',

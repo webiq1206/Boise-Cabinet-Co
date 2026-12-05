@@ -107,7 +107,7 @@ const TIMELINE_OPTIONS = [
   "Just planning for now",
 ];
 
-/** Coarse bands, so a homeowner can answer without committing to a number. */
+/** Coarse bands the visitor chooses. Not a price from this site. hardcoded-price-allow: visitor-budget */
 const BUDGET_OPTIONS = [
   "Under $15k",
   "$15k - $30k",

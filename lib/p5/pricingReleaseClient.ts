@@ -109,6 +109,13 @@ export async function withSitePricing<T>(fn: (release: ActivePricing) => T | Pro
 }
 
 export function forgetSitePricing(): void { cached = null; }
+
+/** Load the release at startup so a status read is not the first thing that resolves it. Never throws. */
+export async function warmSitePricing(): Promise<ReturnType<typeof sitePricingHealth>> {
+  await sitePricing();
+  return sitePricingHealth();
+}
+
 export function sitePricingHealth() {
   return { active: cached?.release ? { version: cached.release.version, digest: cached.release.digest, source: cached.release.source } : null,
     lastVerified: lastGood ? { version: lastGood.version, digest: lastGood.digest } : null, lastProblem };

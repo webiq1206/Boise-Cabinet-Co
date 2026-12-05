@@ -3,8 +3,8 @@
  */
 
 /**
- * Rounds a quote value UP to the nearest $5 or $0
- * Per requirements: ALL estimates must end in $0 or $5 and round UP
+ * Rounds a quote value UP to the nearest five-dollar step or a zero ending
+ * Per requirements: ALL estimates must end in a zero or a five and round UP
  * 
  * @param value - The quote value to round
  * @returns The rounded value (always ends in 0 or 5)
@@ -25,7 +25,7 @@ export function roundUpToNearest5(value: number): number {
 }
 
 /**
- * Rounds a quote value DOWN to the nearest $5 or $0.
+ * Rounds a quote value DOWN to the nearest five-dollar step or a zero ending.
  * Useful for the low-end of a displayed price range.
  */
 export function roundDownToNearest5(value: number): number {
@@ -64,8 +64,8 @@ function parseQuoteNumber(value: string | number | null | undefined): number {
 /**
  * Computes a displayed quote range around a point estimate.
  *
- * - `min` is rounded DOWN to nearest $5.
- * - `max` is rounded UP to nearest $5.
+ * - `min` is rounded DOWN to the nearest five-dollar step.
+ * - `max` is rounded UP to the nearest five-dollar step.
  */
 export function calculateQuoteRange(value: string | number | null | undefined, percent: number = 0.15): {
   point: number;
@@ -166,7 +166,7 @@ export function normalizeLineItemsForEmail(
     const serviceData = servicesDataMap[serviceId];
     const description = item.description || serviceData?.shortDescription || '';
     
-    // Round the price up to nearest $5
+    // Round the price up to the nearest five-dollar step
     const price = roundUpToNearest5(
       typeof item.adjustedPrice === 'number' 
         ? item.adjustedPrice 

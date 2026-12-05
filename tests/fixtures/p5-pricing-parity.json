@@ -1,0 +1,22 @@
+{
+  "note": "Harness baseline from this site's shared engine until p5-home-co publishes the parity fixture. Same input must keep this price.",
+  "input": {
+    "jobClass": "installed-cabinets",
+    "direct": 7000,
+    "otherCostDollars": 1400,
+    "otherCostRate": 0,
+    "competitive": {
+      "costsVerified": true,
+      "scopeDefined": true,
+      "capacityOrRepeat": true,
+      "ownerReturnConfirmed": true,
+      "cashCovered": true,
+      "reason": "Verified scope, costs and funding."
+    }
+  },
+  "expected": {
+    "price": 10500,
+    "netTarget": 0.2,
+    "jobClass": "installed-cabinets"
+  }
+}
