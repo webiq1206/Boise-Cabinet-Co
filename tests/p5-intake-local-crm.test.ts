@@ -5,7 +5,8 @@
  *
  *  1. A visitor's unpriced project request: the `crm` channel of lib/p5/intakeDeliveryRuntime.ts is
  *     the P5 lead transport. It posts form `p5-project-request` with `team_alert: "site"`, filed
- *     under the primary team, with no price.
+ *     under the primary team, with no price. A request named "[QA]" is posted like any other, with
+ *     the marker kept on the name, so a test can be found and deleted (owner, 5 December 2026).
  *  2. The estimate the team publishes: `syncCrm()` in lib/p5/deliveryAdapter.ts posts form
  *     `p5-estimator` with `team_alert: "site"` and an `estimate` of kind `document`, customer amounts
  *     only, and throws when P5 refuses it.
@@ -19,7 +20,7 @@ import {readFileSync} from 'node:fs';
 import {validateIntakeLocalCrm} from '../lib/p5/intakeCrmValidation.ts';
 import {runtimeIntakeTransports} from '../lib/p5/intakeDeliveryRuntime.ts';
 import {syncCrm} from '../lib/p5/deliveryAdapter.ts';
-import {P5_INTAKE_URL,P5_LEAD_RETRY_WINDOW_MS,PROJECT_REQUEST_LEADS_SINCE,p5LeadIntakeTransport,projectRequestHold,projectRequestIntakeBody,estimateIntakeBody} from '../lib/p5/p5LeadIntake.ts';
+import {P5_INTAKE_URL,P5_LEAD_RETRY_WINDOW_MS,PROJECT_REQUEST_LEADS_SINCE,crmDeliveryEnabled,p5LeadIntakeTransport,projectRequestHold,projectRequestIntakeBody,estimateIntakeBody} from '../lib/p5/p5LeadIntake.ts';
 import {documentEstimateBody} from '../lib/p5/documentEstimateFigures.ts';
 import {intakeDeliveryEnvelope,intakeLeadKey} from '../lib/p5/intakeDeliveryPayload.ts';
 import {INTAKE_RUNTIME_PROOF} from '../lib/p5/intakeDeliveryPolicy.ts';
@@ -114,18 +115,21 @@ test('mock: a complete request on this site satisfies the P5 lead intake contrac
   assert.equal(p5LeadIntakeTransport({enabled:true}).validate,projectRequestHold);
 });
 
-test('mock: a non-CRM channel, a request nobody can be reached about, a synthetic contact and a mismatched project are held before any send',()=>{
+test('mock: a non-CRM channel, a request nobody can be reached about and a mismatched project are held before any send; a [QA] request is not held',()=>{
   const s=snapshot(ownService);
   assert.equal(validateIntakeLocalCrm(envelope(s,'team')),'payload-review');
   assert.equal(validateIntakeLocalCrm(envelope({...s,contact:{...s.contact,email:'',phone:''}})),'contact-review');
   assert.equal(validateIntakeLocalCrm({...envelope(s),leadKey:intakeLeadKey(`${site}:00000000-0000-4000-8000-000000000000`)}),'payload-review');
   assert.equal(validateIntakeLocalCrm({...envelope(s),request:undefined}),'payload-review');
-  // A synthetic QA request never becomes a live lead, whatever the QA mailbox setting says.
+  // A [QA] request is delivered like any real lead, whatever the QA mailbox setting says: nothing holds it here.
   const qa={...s,contact:{...s.contact,name:'[QA] Fictional Person',email:'fictional@unapproved.invalid'}};
   const previous=process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;
   try{
-    delete process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;assert.equal(validateIntakeLocalCrm(envelope(qa)),'synthetic-suppressed');
-    process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST='fictional@unapproved.invalid';assert.equal(validateIntakeLocalCrm(envelope(qa)),'synthetic-suppressed');
+    delete process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;assert.equal(validateIntakeLocalCrm(envelope(qa)),null);assert.equal(projectRequestHold(envelope(qa)),null);
+    process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST='fictional@unapproved.invalid';assert.equal(validateIntakeLocalCrm(envelope(qa)),null);assert.equal(projectRequestHold(envelope(qa)),null);
+    // The other holds still apply to a [QA] request: the marker is not a pass either.
+    assert.equal(validateIntakeLocalCrm(envelope({...qa,contact:{...qa.contact,email:'',phone:''}})),'contact-review');
+    assert.equal(validateIntakeLocalCrm(envelope(qa,'team')),'payload-review');
   }finally{if(previous===undefined)delete process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;else process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST=previous;}
 });
 
@@ -133,7 +137,7 @@ test('mock: a non-CRM channel, a request nobody can be reached about, a syntheti
 // 1. Project requests: the runtime's crm channel
 // ---------------------------------------------------------------------------
 
-test('the runtime crm channel is the P5 lead transport, and it is crm-disabled without the variable',async()=>{
+test('the runtime crm channel is the P5 lead transport; it is crm-disabled without the variable, and on for the word on in any case or spacing',async()=>{
   const s=snapshot(ownService),guard=never();
   await withRuntime({P5_CRM_DELIVERY:undefined,P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
     const {crm,customer,team}=await runtimeIntakeTransports();
@@ -145,12 +149,25 @@ test('the runtime crm channel is the P5 lead transport, and it is crm-disabled w
     assert.equal(await crm.readiness(s),'crm-disabled');
     await assert.rejects(crm.send(envelope(s)),/^Error: crm-disabled$/);
   });
-  for(const value of ['off','ON','true','1',''])await withRuntime({P5_CRM_DELIVERY:value,P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
+  for(const value of ['off','true','1','',' ','yes','on!','o n'])await withRuntime({P5_CRM_DELIVERY:value,P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
+    assert.equal(crmDeliveryEnabled(),false,`P5_CRM_DELIVERY=${JSON.stringify(value)}`);
     assert.equal(await crm.readiness(s),'crm-disabled',`P5_CRM_DELIVERY=${JSON.stringify(value)}`);
     await assert.rejects(crm.send(envelope(s)),/^Error: crm-disabled$/);
   });
   assert.equal(guard.calls.length,0,'nothing was posted while the channel was off');
+  // The switch is the word on, trimmed and in any letter case: each of these opens the channel and posts once.
+  for(const value of ['on','ON',' On ','\ton\n']){
+    const {calls,fetcher}=fakeFetch();
+    await withRuntime({P5_CRM_DELIVERY:value,P5_REQUEST_LEADS_SINCE:undefined},fetcher,async()=>{
+      const {crm}=await runtimeIntakeTransports();
+      assert.equal(crmDeliveryEnabled(),true,`P5_CRM_DELIVERY=${JSON.stringify(value)}`);
+      assert.equal(await crm.readiness(s),null,`P5_CRM_DELIVERY=${JSON.stringify(value)}`);
+      assert.equal(await crm.send(envelope(s)),`p5-intake:${envelope(s).leadKey}`);
+    });
+    assert.equal(calls.length,1,`P5_CRM_DELIVERY=${JSON.stringify(value)}: one post`);assert.equal(calls[0].url,P5_INTAKE_URL);
+  }
+  for(const [value,expected] of [['on',true],['ON',true],[' On ',true],['off',false],['true',false],['1',false],['',false],[undefined,false]] as const)assert.equal(crmDeliveryEnabled(value as string|undefined),expected,JSON.stringify(value));
 });
 
 test('with the variable on, only requests saved since the lead system began are sent; P5_REQUEST_LEADS_SINCE moves that moment',async()=>{
@@ -159,8 +176,13 @@ test('with the variable on, only requests saved since the lead system began are 
   await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
     assert.equal(await crm.readiness(fresh),null);
-    assert.equal(await crm.readiness(old),'crm-disabled','an older request the team already answered stays out');
-    await assert.rejects(crm.send(envelope(old)),/^Error: crm-disabled$/);
+    assert.equal(await crm.readiness(old),'crm-before-cutoff','an older request the team already answered stays out, and says why');
+    await assert.rejects(crm.send(envelope(old)),/^Error: crm-before-cutoff$/);
+  });
+  // Off and too old are different facts: with the switch off, the older request reads as off.
+  await withRuntime({P5_CRM_DELIVERY:undefined,P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
+    const {crm}=await runtimeIntakeTransports();
+    assert.equal(await crm.readiness(old),'crm-disabled');
   });
   await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:'2026-11-01T00:00:00.000Z'},guard.fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
@@ -207,7 +229,7 @@ test('brand routing: the request is filed under its primary team, wherever on th
   }
 });
 
-test('a refused or failed request post throws a short error, and a synthetic request is never posted',async()=>{
+test('a refused or failed request post throws a short error, and a [QA] request is posted once with its marker kept',async()=>{
   const sent=envelope(snapshot(ownService)),secret='SECRET-RESPONSE-BODY customer@example.invalid';
   const cases:[string,()=>Response,RegExp][]=[
     ['refused',()=>new Response(secret,{status:500}),/^P5 intake refused the project request \(HTTP 500\)$/],
@@ -223,10 +245,24 @@ test('a refused or failed request post throws a short error, and a synthetic req
     assert.ok(!error.message.includes('SECRET')&&!error.message.includes('@'),name);
     assert.equal(calls.length,1,`${name}: one post, never a second inside one send`);
   }
-  const guard=never(),qa=snapshot(ownService,{contact:{name:'[QA] Fictional Person',email:'customer@example.invalid',phone:'',preferredContact:'email'}});
+  // A [QA] request is a real lead on this path: posted once, like any other, with the marker on the name
+  // so the test lead can be found and deleted. Nothing is synthetic-suppressed here any more.
+  const qa=snapshot(ownService,{contact:{name:'[QA] Fictional Person',email:'customer@example.invalid',phone:'',preferredContact:'email'}});
+  const qaSent=envelope(qa),posted=fakeFetch();
+  const providerId=await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:undefined},posted.fetcher,async()=>(await runtimeIntakeTransports()).crm.send(qaSent));
+  assert.equal(posted.calls.length,1,'the [QA] request is posted once');
+  assert.equal(posted.calls[0].url,P5_INTAKE_URL);assert.equal(posted.calls[0].init.method,'POST');
+  const qaBody=JSON.parse(String(posted.calls[0].init.body));
+  assert.equal(qaBody.name,'[QA] Fictional Person','the marker stays on the name');
+  assert.equal(qaBody.email,'customer@example.invalid');assert.equal(qaBody.brand,BRAND);
+  assert.equal(qaBody.form,'p5-project-request');assert.equal(qaBody.team_alert,'site');assert.equal(qaBody.external_id,qaSent.leadKey);
+  assert.equal('estimate' in qaBody,false,'still no price');
+  assert.deepEqual(qaBody,JSON.parse(JSON.stringify(projectRequestIntakeBody(qaSent))),'the same body any request gets');
+  assert.equal(providerId,`p5-intake:${qaSent.leadKey}`);
+  // An envelope for another channel is still held before any post.
+  const guard=never();
   await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
-    await assert.rejects(crm.send(envelope(qa)),/^Error: synthetic-suppressed$/);
     await assert.rejects(crm.send(envelope(snapshot(ownService),'team')),/^Error: payload-review$/);
   });
   assert.equal(guard.calls.length,0);
@@ -353,8 +389,10 @@ test('figures that cannot be used: the lead still goes, without estimate and wit
 
 test('wiring: the runtime and the adapter use the P5 lead intake; the canonical receiver and the lead dashboard are not called from them',()=>{
   const runtime=read('lib/p5/intakeDeliveryRuntime.ts'),adapter=read('lib/p5/deliveryAdapter.ts'),strip=(source:string)=>source.replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'');
-  assert.match(strip(runtime),/import \{p5LeadIntakeTransport\} from '\.\/p5LeadIntake\.ts';/);
-  assert.match(strip(runtime),/const crm=p5LeadIntakeTransport\(\{enabled:process\.env\.P5_CRM_DELIVERY==='on',since:process\.env\.P5_REQUEST_LEADS_SINCE\}\);/);
+  assert.match(strip(runtime),/import \{crmDeliveryEnabled,p5LeadIntakeTransport\} from '\.\/p5LeadIntake\.ts';/);
+  assert.match(strip(runtime),/const crm=p5LeadIntakeTransport\(\{enabled:crmDeliveryEnabled\(\),since:process\.env\.P5_REQUEST_LEADS_SINCE\}\);/);
+  // The switch is read through the shared rule only, never compared by hand in the runtime.
+  assert.doesNotMatch(strip(runtime),/P5_CRM_DELIVERY\s*[!=]==/);
   assert.doesNotMatch(strip(runtime),/canonicalReview|P5_CANONICAL_REVIEW_TOKEN|LEAD_DASHBOARD/);
   // The forwarder is loaded on demand: tests/p5-intake-reply-to.test.ts runs the adapter with a fixed dependency list.
   assert.match(strip(adapter),/await import\("\.\/p5LeadIntake\.ts"\)/);
