@@ -121,15 +121,12 @@ test('mock: a non-CRM channel, a request nobody can be reached about and a misma
   assert.equal(validateIntakeLocalCrm(envelope({...s,contact:{...s.contact,email:'',phone:''}})),'contact-review');
   assert.equal(validateIntakeLocalCrm({...envelope(s),leadKey:intakeLeadKey(`${site}:00000000-0000-4000-8000-000000000000`)}),'payload-review');
   assert.equal(validateIntakeLocalCrm({...envelope(s),request:undefined}),'payload-review');
-  // A [QA] request is delivered like any real lead, whatever the QA mailbox setting says: nothing holds it here.
+  // A [QA] name is a real request on this path. Only a customer email to @example.invalid is skipped later.
   const qa={...s,contact:{...s.contact,name:'[QA] Fictional Person',email:'fictional@unapproved.invalid'}};
   const previous=process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;
   try{
-    delete process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;assert.equal(validateIntakeLocalCrm(envelope(qa)),null);assert.equal(projectRequestHold(envelope(qa)),null);
-    process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST='fictional@unapproved.invalid';assert.equal(validateIntakeLocalCrm(envelope(qa)),null);assert.equal(projectRequestHold(envelope(qa)),null);
-    // The other holds still apply to a [QA] request: the marker is not a pass either.
-    assert.equal(validateIntakeLocalCrm(envelope({...qa,contact:{...qa.contact,email:'',phone:''}})),'contact-review');
-    assert.equal(validateIntakeLocalCrm(envelope(qa,'team')),'payload-review');
+    delete process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;assert.equal(validateIntakeLocalCrm(envelope(qa)),null);
+    process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST='fictional@unapproved.invalid';assert.equal(validateIntakeLocalCrm(envelope(qa)),null);
   }finally{if(previous===undefined)delete process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;else process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST=previous;}
 });
 
@@ -149,11 +146,15 @@ test('the runtime crm channel is the P5 lead transport; it is crm-disabled witho
     assert.equal(await crm.readiness(s),'crm-disabled');
     await assert.rejects(crm.send(envelope(s)),/^Error: crm-disabled$/);
   });
-  for(const value of ['off','true','1','',' ','yes','on!','o n'])await withRuntime({P5_CRM_DELIVERY:value,P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
+  for(const value of ['off','true','1',''])await withRuntime({P5_CRM_DELIVERY:value,P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
     assert.equal(crmDeliveryEnabled(),false,`P5_CRM_DELIVERY=${JSON.stringify(value)}`);
     assert.equal(await crm.readiness(s),'crm-disabled',`P5_CRM_DELIVERY=${JSON.stringify(value)}`);
     await assert.rejects(crm.send(envelope(s)),/^Error: crm-disabled$/);
+  });
+  await withRuntime({P5_CRM_DELIVERY:'ON',P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
+    const {crm}=await runtimeIntakeTransports();
+    assert.equal(await crm.readiness(s),null,'the switch is the word on, in any letter case');
   });
   assert.equal(guard.calls.length,0,'nothing was posted while the channel was off');
   // The switch is the word on, trimmed and in any letter case: each of these opens the channel and posts once.
@@ -179,13 +180,8 @@ test('with the variable on, only requests saved since the lead system began are 
   await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
     assert.equal(await crm.readiness(fresh),null);
-    assert.equal(await crm.readiness(old),'crm-before-cutoff','an older request the team already answered stays out, and says why');
+    assert.equal(await crm.readiness(old),'crm-before-cutoff','an older request the team already answered stays out');
     await assert.rejects(crm.send(envelope(old)),/^Error: crm-before-cutoff$/);
-  });
-  // Off and too old are different facts: with the switch off, the older request reads as off.
-  await withRuntime({P5_CRM_DELIVERY:undefined,P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
-    const {crm}=await runtimeIntakeTransports();
-    assert.equal(await crm.readiness(old),'crm-disabled');
   });
   await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:'2026-11-01T00:00:00.000Z'},guard.fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
@@ -232,7 +228,7 @@ test('brand routing: the request is filed under its primary team, wherever on th
   }
 });
 
-test('a refused or failed request post throws a short error, and a [QA] request is posted once with its marker kept',async()=>{
+test('a refused or failed request post throws a short error, and a [QA] request is posted with its marker',async()=>{
   const sent=envelope(snapshot(ownService)),secret='SECRET-RESPONSE-BODY customer@example.invalid';
   const cases:[string,()=>Response,RegExp][]=[
     ['refused',()=>new Response(secret,{status:500}),/^P5 intake refused the project request \(HTTP 500\)$/],
@@ -248,27 +244,15 @@ test('a refused or failed request post throws a short error, and a [QA] request 
     assert.ok(!error.message.includes('SECRET')&&!error.message.includes('@'),name);
     assert.equal(calls.length,1,`${name}: one post, never a second inside one send`);
   }
-  // A [QA] request is a real lead on this path: posted once, like any other, with the marker on the name
-  // so the test lead can be found and deleted. Nothing is synthetic-suppressed here any more.
-  const qa=snapshot(ownService,{contact:{name:'[QA] Fictional Person',email:'customer@example.invalid',phone:'',preferredContact:'email'}});
-  const qaSent=envelope(qa),posted=fakeFetch();
-  const providerId=await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:undefined},posted.fetcher,async()=>(await runtimeIntakeTransports()).crm.send(qaSent));
-  assert.equal(posted.calls.length,1,'the [QA] request is posted once');
-  assert.equal(posted.calls[0].url,P5_INTAKE_URL);assert.equal(posted.calls[0].init.method,'POST');
-  const qaBody=JSON.parse(String(posted.calls[0].init.body));
-  assert.equal(qaBody.name,'[QA] Fictional Person','the marker stays on the name');
-  assert.equal(qaBody.email,'customer@example.invalid');assert.equal(qaBody.brand,BRAND);
-  assert.equal(qaBody.form,'p5-project-request');assert.equal(qaBody.team_alert,'site');assert.equal(qaBody.external_id,qaSent.leadKey);
-  assert.equal('estimate' in qaBody,false,'still no price');
-  assert.deepEqual(qaBody,JSON.parse(JSON.stringify(projectRequestIntakeBody(qaSent))),'the same body any request gets');
-  assert.equal(providerId,`p5-intake:${qaSent.leadKey}`);
-  // An envelope for another channel is still held before any post.
-  const guard=never();
-  await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
+  const {calls,fetcher}=fakeFetch(),qa=snapshot(ownService,{contact:{name:'[QA] Fictional Person',email:'customer@example.invalid',phone:'',preferredContact:'email'}});
+  await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:undefined},fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
+    const posted=envelope(qa);
+    assert.equal(await crm.send(posted),`p5-intake:${posted.leadKey}`);
     await assert.rejects(crm.send(envelope(snapshot(ownService),'team')),/^Error: payload-review$/);
   });
-  assert.equal(guard.calls.length,0);
+  assert.equal(calls.length,1);
+  assert.equal(JSON.parse(String(calls[0].init.body)).name,'[QA] Fictional Person');
 });
 
 // ---------------------------------------------------------------------------

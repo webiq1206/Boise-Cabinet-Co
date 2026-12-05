@@ -24,10 +24,9 @@ import {crmDeliveryEnabled,p5LeadIntakeTransport} from './p5LeadIntake.ts';
  * The `crm` channel is on only while `P5_CRM_DELIVERY` is `on` (`crm-disabled` otherwise), and only
  * for requests saved since the lead system began taking them (`PROJECT_REQUEST_LEADS_SINCE` in
  * p5LeadIntake.ts; `P5_REQUEST_LEADS_SINCE`, an ISO moment, sets another), so older requests the
- * team already answered by email do not all arrive in HubSpot at once. A [QA] request is delivered
- * like any other, with the marker kept on its name so it can be found and deleted; only the customer
- * confirmation to a reserved test mailbox is skipped. A retry is safe: the request's id at P5 is its
- * lead key, so a repeat is a duplicate there.
+ * team already answered by email do not all arrive in HubSpot at once. A [QA] name is delivered
+ * with the marker kept. A retry is safe: the request's id at P5 is its lead key, so a repeat is a
+ * duplicate there.
  *
  * The canonical review receiver (canonicalReviewTransport.ts, project_review_v1) is NOT used by
  * this runtime. It stays in the repository, gated and untouched (`INTAKE_RUNTIME_PROOF.crm`).
