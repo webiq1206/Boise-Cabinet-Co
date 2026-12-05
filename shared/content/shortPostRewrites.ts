@@ -93,7 +93,7 @@ export const SHORT_POST_REWRITES: Record<string, ShortPostRewrite> = {
       {
         question: 'How much should I spend on kitchen cabinets for resale?',
         answer:
-          'Match the spend to your street. A the instant estimateitchen makes sense in Harris Ranch or Eagle; the same spend in an entry-level Kuna starter may exceed what comps return.',
+          'Match the spend to your street. A kitchen of that size makes sense in Harris Ranch or Eagle; the same spend in an entry-level Kuna starter may exceed what comps return.',
       },
     ],
   },

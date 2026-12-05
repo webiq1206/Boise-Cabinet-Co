@@ -1,4 +1,5 @@
 import { localAlt } from '@/shared/localAlt';
+import { KitchenPlanningRange } from "@/components/approved/KitchenPlanningRange";
 import { AboveFoldActions } from "@/components/marketing/AboveFoldActions";
 import { KitchenCabinetsQuoteForm } from "@/components/marketing/KitchenCabinetsQuoteForm";
 import { InteriorHero,InteriorPage } from '@/components/approved/InteriorLayout';
@@ -278,6 +279,8 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
                   .
                 </p>
               ) : null}
+              {room.slug === "kitchen" ? <KitchenPlanningRange scenario="wholeKitchen" /> : null}
+              {room.slug === "bathroom" ? <KitchenPlanningRange scenario="vanity" /> : null}
               {estimatorProject ? (
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Button variant="brandOutline" asChild>

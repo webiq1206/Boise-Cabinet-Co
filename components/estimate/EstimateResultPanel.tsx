@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Info, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -151,7 +152,7 @@ function IncludedSection({
 
 /** Shown wherever the estimator has no priceable selections yet. */
 export const ESTIMATE_EMPTY_MESSAGE =
-  "Make your selections to see an estimated investment range.";
+  "Call for pricing.";
 
 export interface EstimateResultPanelProps {
   /** Null until the visitor has made priceable selections (project + size). */
@@ -214,7 +215,7 @@ export function EstimateResultPanel({
 
   // Nothing priceable yet: show a neutral prompt instead of a fabricated range
   // so we never imply pricing the visitor didn't intentionally create.
-  if (!result) {
+  if (!result || !(result.priceLow > 0) || !(result.priceHigh > 0)) {
     return (
       <div
         className={cn(
@@ -229,7 +230,10 @@ export function EstimateResultPanel({
           className="text-inverse-foreground/90 leading-relaxed text-base"
           data-testid="estimate-empty-message"
         >
-          {ESTIMATE_EMPTY_MESSAGE}
+          {ESTIMATE_EMPTY_MESSAGE}{" "}
+          <Link href="/instant-estimate" className="underline underline-offset-2">
+            Get an instant estimate
+          </Link>
         </p>
       </div>
     );

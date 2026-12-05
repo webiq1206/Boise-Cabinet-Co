@@ -30,7 +30,6 @@ const RETIRED_SCREENS = [
   "components/estimate/EstimateCalculatorWizard",
   "components/estimate/LazyEstimateCalculatorWizard",
   "components/estimate/EstimateResultPanel",
-  "components/approved/KitchenPlanningRange",
 ];
 
 /** The engine's own files and the retired screens may import each other. */

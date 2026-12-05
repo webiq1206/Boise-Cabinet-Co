@@ -1,0 +1,29 @@
+{
+  "note": "Inputs only. The active pricing release supplies the price. Do not store a release id, digest, or dollar figure.",
+  "scenarios": [
+    {
+      "id": "kitchen",
+      "inputs": "A 25 linear foot kitchen at the Signature finish, the standard tier.",
+      "jobClass": "installed-cabinets",
+      "tier": "mid",
+      "lines": [{ "code": "12-31-01", "quantity": 25 }]
+    },
+    {
+      "id": "vanity",
+      "inputs": "One single bathroom vanity, 24 to 36 inches, at the Signature finish, the standard tier.",
+      "jobClass": "installed-cabinets",
+      "tier": "mid",
+      "lines": [{ "code": "12-41-01", "quantity": 1 }]
+    },
+    {
+      "id": "wholeKitchen",
+      "inputs": "A whole kitchen with 25 linear feet of base cabinets and 18 linear feet of wall cabinets, at the Signature finish, the standard tier.",
+      "jobClass": "installed-cabinets",
+      "tier": "mid",
+      "lines": [
+        { "code": "12-32-01", "quantity": 25 },
+        { "code": "12-32-02", "quantity": 18 }
+      ]
+    }
+  ]
+}
