@@ -168,7 +168,6 @@ try{
  const complexId=randomUUID(),complexKey=randomBytes(32).toString('hex');
  await store.saveDraft(complexId,complexKey,'test',{...payload,answers:{service:brand.services[0],complexity:'complex'}},0);
  const complexReview=await manual.saveManualReview({id:complexId,expectedRevision:1,input:{...pricing,service:brand.services[0],complexity:'standard'},notes:'TEST ONLY: explicitly complex scope must retain the higher default target.'},{id:'fixture-admin',email:'admin@example.invalid'});
- // Complex work targets 20% net on every site. Cabinet classes were 30% before the approved reset of 4 December 2026.
  const expectedComplexNet = .20;
  assert.equal(complexReview.estimate.targetOperatingProfit,expectedComplexNet);
  const complexFromScope=costBook.priceReviewedScope({...unresolvedScope,answers:{service:'kitchen',complexity:'complex'}},{finance,costBooks:[{...conditionalBook,rules:conditionalBook.rules.slice(0,1)}]});

@@ -365,7 +365,7 @@
     "scripts/test-p5-unit-rate-store.mts": "f9d95d84ec8a785ba1ceb1ede37c1f15311c3fd1c2f460f7c1c0182b6e0b0003",
     "scripts/test-p5-upload-adversarial.mts": "11ffdf2bfd3d606454e6fb3a9c5d337d063435dc7cc4ab44153c4a3d25e9662f",
     "scripts/test-p5-upload.mts": "04c7baca5d2d07bb37e1374d59115f9a1161380e3e585136e868d9e0633d76de",
-    "scripts/test-p5-workflow.mts": "b53ac2f3d02ea9e4f2fdb213bcf1a3f25a792b49abefae594645badece05e5f6",
+    "scripts/test-p5-workflow.mts": "5ce36fd299bd0bb0cfcba8b333a17c5607860b39ba4cea305b8b90ada1f8d948",
     "tests/fixtures/crmReceiverValidation571c6f6d.ts": "75bb102dcb5d85d929a85014e7574ac22669f34944ac0ff9a200b347bd23bef7",
     "tests/fixtures/p5-final-minor-work-copy.json": "28bfcb8d9252e7f010aa2b8d96f686fbe326720746f681493889774be6a9356e",
     "tests/fixtures/p5-main11-saved-failure.json": "e363fd7a08d1b0ceb4e4d4b9ccc16df22882911c4bdba80d8a3f8eb547152ec7",
@@ -1145,6 +1145,12 @@
         "after": "d5f81343d513f2a0c7515b31778c4a59d18d816390ae77b486bb81c4bc7bd10a"
       }
     ],
-    "note": "Cabinet pricing engine reset, owner, 4 December 2026. Eight files copied byte for byte from p5-home-co bd492d7 (pull requests 290 and 291 are in that commit). Not a full sync: every other shared file and provenance entry stays. A published release still prices the job. Compiled cabinet defaults apply only when no release is in scope. The hourly superintendent stays the fixed $125, owner, 29 November 2026. The cost book was already identical and was not written again. Not copied, because this site does not hold them: the instant estimator group cards (app/lib/estimator/flows.ts, components/estimator/GuidedEstimator.tsx, tests/guided-estimator.test.ts), the p5homeco.com pricing review screen (app/scopes/_components/JobPricingTerms.tsx), and tests/p5-net-pricing-policy.test.ts plus tests/pricing-release-runtime.test.ts, which import that estimator."
+    "note": "Cabinet pricing engine reset, owner, 4 December 2026. Eight files copied byte for byte from p5-home-co bd492d7 (pull requests 290 and 291 are in that commit). Not a full sync: every other shared file and provenance entry stays. A published release still prices the job. Compiled cabinet defaults apply only when no release is in scope. The hourly superintendent stays the fixed $125, owner, 29 November 2026. The cost book was already identical and was not written again. Not copied, because this site does not hold them: the instant estimator group cards (app/lib/estimator/flows.ts, components/estimator/GuidedEstimator.tsx, tests/guided-estimator.test.ts), the p5homeco.com pricing review screen (app/scopes/_components/JobPricingTerms.tsx), and tests/p5-net-pricing-policy.test.ts plus tests/pricing-release-runtime.test.ts, which import that estimator.",
+    "localAdjustment": {
+      "file": "scripts/test-p5-workflow.mts",
+      "before": "ab9fa45f4d5125a045fda8f29e02785488e566114c3346e52153951114958c69",
+      "after": "5ce36fd299bd0bb0cfcba8b333a17c5607860b39ba4cea305b8b90ada1f8d948",
+      "reason": "The canonical script still expects 30 percent when the brand's first service is a cabinet service. On p5homeco.com that service is handyman, so the branch never runs. This site's first service is cabinet-product, and the approved reset prices it at 20 percent. The expectation was changed from .30 to .20. No engine file was edited."
+    }
   }
 }
