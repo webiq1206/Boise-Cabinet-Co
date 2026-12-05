@@ -9,7 +9,7 @@
  * for the same key, with transaction_id equal to the key, when the finish
  * created an accepted lead. Pass acceptedLead: false for a submit replay
  * ({accepted:false, duplicate:true}); that fires only the estimator label.
- * The shared engine does not pass acceptedLead. An omitted flag still sends
+ * The shared engine passes {accepted} as the third argument. An omitted flag still sends
  * the form label, because this helper cannot read the endpoint body. An intake
  * HTTP 409 never reaches this helper. Any other key fires the form label only,
  * once for that key. Never pass PII here: no names, phones, emails or free text.
@@ -174,9 +174,12 @@ export function estimatorLeadGa4Params(ctx: LeadContext, dedupeKey?: string): Re
 export function trackGoogleAdsLeadConversion(
   ctx: LeadContext = {},
   dedupeKey?: string,
-  retryCount = 0,
+  retryOrAcceptance: number | { accepted?: boolean } = 0,
 ): boolean {
   if (typeof window === "undefined") return false;
+  // The shared estimator passes whether the request was accepted. Only an accepted one counts as a lead.
+  const retryCount = typeof retryOrAcceptance === "number" ? retryOrAcceptance : 0;
+  if (typeof retryOrAcceptance === "object") ctx = { ...ctx, acceptedLead: retryOrAcceptance.accepted === true };
   try {
     const retryKey = dedupeKey ?? "google_ads_lead:conversion";
     const pending: { storageKey: string; params: Record<string, unknown> }[] = [];
