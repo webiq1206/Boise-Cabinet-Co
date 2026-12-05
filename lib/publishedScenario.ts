@@ -25,7 +25,7 @@ export type FlowScenario = {
 
 const ADDRESS = "100 N Capitol Blvd, Boise, ID";
 
-export const PUBLISHED_SCENARIOS = scenariosFile.scenarios as FlowScenario[];
+export const PUBLISHED_SCENARIOS = scenariosFile.scenarios as unknown as FlowScenario[];
 
 export function publishedScenario(id: ScenarioId): FlowScenario {
   const scenario = PUBLISHED_SCENARIOS.find((item) => item.id === id);
