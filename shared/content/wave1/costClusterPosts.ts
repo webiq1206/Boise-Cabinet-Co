@@ -290,7 +290,7 @@ const budgetExtra: ContentSection[] = [
   },
   {
     h2: 'Sample budget allocation',
-    paragraphs: ['Illustrative split for a the instant estimateitchen + bath program:'],
+    paragraphs: ['Illustrative split for a kitchen and bath program of that size:'],
     table: {
       className: 'cost-table',
       headers: ['Category', 'Share'],

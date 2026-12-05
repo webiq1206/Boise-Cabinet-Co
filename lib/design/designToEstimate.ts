@@ -126,7 +126,7 @@ export function getDesignEstimate(
 ): DesignEstimate | null {
   const selections = designToEstimateSelections(design, opts);
   const result = calculateEstimate(selections, countSelections(design));
-  if (!result) return null;
+  if (!result || !(result.priceLow > 0) || !(result.priceHigh > 0)) return null;
   const project = toProjectType(design.roomType);
   const [wkLow, wkHigh] = TIMELINE_WEEKS[project];
 

@@ -502,7 +502,7 @@ export const COMPANY_TOPIC_SECTIONS: Record<string, ContentSection[]> = {
     {
       h2: 'Matching investment to neighborhood',
       paragraphs: [
-        'A the instant estimateitchen makes sense in Harris Ranch or Eagle; the same spend in an entry-level Kuna starter may exceed what comps return. Check the <a href="/guides/cabinet-roi-guide-boise">Boise cabinet ROI guide</a> and the <a href="/guides/boise-cabinet-cost-guide">cost guide</a> to position your spend.',
+        'A kitchen of that size makes sense in Harris Ranch or Eagle; the same spend in an entry-level Kuna starter may exceed what comps return. Check the <a href="/guides/cabinet-roi-guide-boise">Boise cabinet ROI guide</a> and the <a href="/guides/boise-cabinet-cost-guide">cost guide</a> to position your spend.',
       ],
     },
     {
