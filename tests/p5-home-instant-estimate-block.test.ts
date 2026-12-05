@@ -42,7 +42,7 @@ test('the homepage renders no price slider', () => {
   assert.doesNotMatch(home, /<KitchenPlanningRange\b|import\('\.\/KitchenPlanningRange'\)/);
   assert.doesNotMatch(html, /data-testid="kitchen-planning-range"|data-testid="kitchen-planning-figure"|role="slider"/);
   // The component itself is kept, unmounted, as the owner asked.
-  assert.match(readFileSync('components/approved/KitchenPlanningRange.tsx', 'utf8'), /export function KitchenPlanningRange/);
+  assert.match(readFileSync('components/approved/KitchenPlanningRange.tsx', 'utf8'), /export async function KitchenPlanningRange/);
 });
 
 test('the block links the instant estimate for every project, with the path to a person', () => {

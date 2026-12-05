@@ -80,7 +80,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         h2: 'Meridian cabinet costs and planning',
         paragraphs: [
-          `Being local doesn't change Meridian material or labor rates; they're the same across the valley. Kitchen packages here commonly plan from about $15,000 to $45,000 and up, with linear footage, door style and accessories deciding where you land, which works out to roughly $450 to $900 per linear foot of base and wall run on our 2026 planning figures. Every band is in the <a href="${PILLAR_COST}">Boise Cabinet Cost Guide</a>. Looking through door styles and finishes in the <a href="/catalog">catalog</a> before the consultation makes selections go faster.`,
+          `Being local doesn't change Meridian material or labor rates; they're the same across the valley. Kitchen packages here commonly plan from {{price:kitchen-from}} through {{price:kitchen-span}}. That range is a small Essential kitchen through a large Luxury kitchen: existing cabinets removed, no island, no countertops, and an address entered. A medium Signature kitchen, about 20 ft of base cabinets, works out to {{price:kitchen-medium-signature-perft}} per foot of base cabinet. Every band is in the <a href="${PILLAR_COST}">Boise Cabinet Cost Guide</a>. Looking through door styles and finishes in the <a href="/catalog">catalog</a> before the consultation makes selections go faster.`,
         ],
       },
       {
@@ -99,7 +99,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Meridian?',
         answer:
-          'Meridian prices are Treasure Valley prices. Most kitchen cabinet packages here fall somewhere from about $15,000 to $45,000+, and the spread comes from linear footage, door style and accessories.',
+          'Meridian prices are Treasure Valley prices. Most kitchen cabinet packages here fall between {{price:kitchen-span}}. That range is a small Essential kitchen through a large Luxury kitchen: existing cabinets removed, no island, no countertops, and an address entered.',
       },
       {
         question: 'Can you upgrade builder-grade cabinets in Paramount or Tuscany?',
@@ -214,7 +214,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do luxury kitchen cabinets cost in Eagle?',
         answer:
-          'Eagle kitchens often exceed the valley-typical $15,000 to $45,000 band because of scale and finish tier. Paneled appliances, stacked uppers, and premium finishes drive the difference more than location.',
+          'Eagle kitchens often sit toward the top of {{price:kitchen-span}} because of scale and finish tier. That range is a small Essential kitchen through a large Luxury kitchen: existing cabinets removed, no island, no countertops, and an address entered. Paneled appliances, stacked uppers, and premium finishes drive the difference more than location.',
       },
       {
         question: 'Do Eagle HOAs review cabinet projects?',
@@ -317,7 +317,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Nampa?',
         answer:
-          'Nampa pays Treasure Valley rates. A typical kitchen package plans at about $15,000 to $45,000+, and what sets it is linear footage, door style and accessories, not zip code.',
+          'Nampa pays Treasure Valley rates. A typical kitchen package plans at {{price:kitchen-medium-signature}} for a medium Signature kitchen: about 20 ft of base cabinets, existing cabinets removed, no island, and no countertops. Size and finish set the rest of {{price:kitchen-span}}, not zip code.',
       },
       {
         question: 'Can you fit cabinets in an older Nampa bungalow kitchen?',
@@ -399,7 +399,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         h2: 'Permits for Kuna cabinet projects',
         paragraphs: [
-          'Kuna has its own Building Department at 751 W. 4th St., which handles permits for property inside city limits; land outside them follows the county process, so check which one covers your address before you apply. A straight cabinet swap and a project that relocates plumbing, electrical or walls are different scopes. If a sink moves, for example, Kuna\'s fee schedule charges $65 for a plumbing permit on an existing home, with $10 added per extra fixture, and residential building submittals carry a $70 fee. The specific permits, costs, inspections and timelines hinge on the scope, so confirm them with the city before demolition. Our <a href="/guides/cabinet-project-process-guide">cabinet project process guide</a> covers the sequence.',
+          'Kuna has its own Building Department at 751 W. 4th St., which handles permits for property inside city limits; land outside them follows the county process, so check which one covers your address before you apply. A straight cabinet swap and a project that relocates plumbing, electrical or walls are different scopes. If a sink moves, for example, Kuna\'s fee schedule charges $65 for a plumbing permit on an existing home, with $10 added per extra fixture, and residential building submittals carry a $70 fee. The specific permits, costs, inspections and timelines hinge on the scope, so confirm them with the city before demolition. Our <a href="/guides/cabinet-project-process-guide">cabinet project process guide</a> covers the sequence.', // hardcoded-price-allow: Kuna permit fees
           'For when a cabinet install needs a permit at all, see the <a href="/resources/ada-canyon-permit-flow">Ada and Canyon County permit flow</a>.',
         ],
       },
@@ -425,7 +425,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Kuna?',
         answer:
-          'The same as anywhere in the valley. For most Kuna kitchens, a cabinet package plans in the $15,000 to $45,000+ range, set by linear footage, door style and accessories.',
+          'The same as anywhere in the valley. For most Kuna kitchens, a cabinet package plans in the {{price:kitchen-span}} range. That range is a small Essential kitchen through a large Luxury kitchen: existing cabinets removed, no island, no countertops, and an address entered.',
       },
       {
         question: 'Can you upgrade builder-grade cabinets in a newer Kuna home?',
@@ -533,7 +533,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Star?',
         answer:
-          'Close to the valley norm. Most Star kitchen packages plan around $15,000 to $45,000+; size, door style and accessories make the difference.',
+          'Close to the valley norm. Most Star kitchen packages plan around {{price:kitchen-medium-signature}} for a medium Signature kitchen, about 20 ft of base cabinets, existing cabinets removed, no island and no countertops. Size and finish make the difference across {{price:kitchen-span}}.',
       },
       {
         question: 'Can you build a large walk-in pantry for an acreage home?',
@@ -631,7 +631,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Caldwell?',
         answer:
-          'Treasure Valley rates apply here too. A typical Caldwell kitchen package plans from roughly $15,000 to $45,000+, and linear footage, door style and accessories set the figure.',
+          'Treasure Valley rates apply here too. A typical Caldwell kitchen package plans from {{price:kitchen-from}} for a small Essential kitchen. Size and finish set the rest of {{price:kitchen-span}}: existing cabinets removed, no island, no countertops, and an address entered.',
       },
       {
         question: 'Can you work in older Caldwell homes with plaster walls?',
@@ -739,7 +739,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Middleton?',
         answer:
-          'About what it costs elsewhere in the Treasure Valley. Most Middleton kitchen packages plan at roughly $15,000 to $45,000+, driven by size, door style and accessories.',
+          'About what it costs elsewhere in the Treasure Valley. Most Middleton kitchen packages plan at {{price:kitchen-medium-signature}} for a medium Signature kitchen, about 20 ft of base cabinets, existing cabinets removed, no island and no countertops. Size and finish move the figure across {{price:kitchen-span}}.',
       },
       {
         question: 'Do you install shop and outbuilding cabinets in Middleton?',

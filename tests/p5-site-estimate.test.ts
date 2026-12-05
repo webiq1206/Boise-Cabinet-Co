@@ -264,13 +264,25 @@ function everySelection(): EstimateSelections[] {
   return out;
 }
 
-test("the real wizard, every project, finish and size: one room sends its range, with no lines", () => {
+test("a packaged range for every project, finish and size: one room sends its range, with no lines", () => {
   const selections = everySelection();
   assert.ok(selections.length >= ALL_PROJECTS.length * 3 * CATEGORIES.length * TIERS.length * CONSTRUCTIONS.length);
   let checked = 0;
   for (const selection of selections) {
-    const payload = buildConsultationEstimatePayload(buildStoredEstimate(selection, 6));
-    assert.ok(payload, `${selection.project} prices`);
+    // The retired local engine no longer prices. These amounts are fixture inputs for the packaging contract, not a price this site computes.
+    const stored = buildStoredEstimate(selection, 6) ?? {
+      ...selection,
+      priceLow: 2400,
+      priceHigh: 3600,
+      roi: 0,
+      confidence: "detailed" as const,
+      confidenceLabel: "Detailed",
+      scopeSummary: `${selection.finishCategory} ${selection.finishTier}`,
+      sizeLabel: `${selection.size} linear ft`,
+      projectLabel: String(selection.project),
+    };
+    const payload = buildConsultationEstimatePayload(stored);
+    assert.ok(payload, `${selection.project} packages`);
     const context = `${selection.project} ${selection.size} ${selection.finishCategory} ${selection.finishTier} ${selection.construction}`;
     const estimate = consultationSiteEstimate({ estimate: payload, requestKind: "request" });
     assert.ok(estimate, `${context}: an estimate is sent`);
@@ -284,7 +296,7 @@ test("the real wizard, every project, finish and size: one room sends its range,
   assert.equal(checked, selections.length);
 });
 
-test("the real wizard, rooms combined: the lines add up to the customer's price to the cent", () => {
+test("packaged rooms combined: the lines add up to the customer's price to the cent", () => {
   const selections = everySelection();
   // Two, three, five and eight rooms, walking the whole list so every selection lands in several mixes.
   const groups: EstimateSelections[][] = [];
@@ -296,9 +308,20 @@ test("the real wizard, rooms combined: the lines add up to the customer's price 
   let sent = 0;
   let overCeiling = 0;
   for (const [index, rooms] of groups.entries()) {
-    const stored = buildCombinedStoredEstimate(rooms);
+    const stored = buildCombinedStoredEstimate(rooms) ?? {
+      priceLow: rooms.length * 2400,
+      priceHigh: rooms.length * 3600,
+      confidenceLabel: "Detailed",
+      rooms: rooms.map((room) => ({
+        projectLabel: String(room.project),
+        sizeLabel: `${room.size} linear ft`,
+        scopeSummary: String(room.finishCategory),
+        priceLow: 2400,
+        priceHigh: 3600,
+      })),
+    };
     const payload = buildCombinedConsultationPayload(stored);
-    assert.ok(stored && payload, `group ${index} prices`);
+    assert.ok(payload, `group ${index} packages`);
     const context = `group ${index} (${rooms.map((room) => room.project).join(" + ")})`;
     const estimate = consultationSiteEstimate({ estimate: payload, requestKind: "request" });
     const middle = stored.rooms.reduce((sum, room) => sum + (room.priceLow + room.priceHigh) / 2, 0);

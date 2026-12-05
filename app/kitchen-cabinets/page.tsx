@@ -2,6 +2,7 @@ import { localAlt } from '@/shared/localAlt';
 import { LandingMobileActions } from "@/components/marketing/LandingMobileActions";
 import { PreferToTextLine } from "@/components/contact/PreferToTextLine";
 import { LandingContactActions } from "@/components/marketing/LandingContactActions";
+import { KitchenPlanningRange } from "@/components/approved/KitchenPlanningRange";
 import { KitchenCabinetsQuoteForm } from "@/components/marketing/KitchenCabinetsQuoteForm";
 import { QuoteFormAnchor } from "@/components/quote/QuoteFormAnchor";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -60,7 +61,7 @@ const FAQS = [
   {
     question: "How much do new cabinets cost?",
     answer:
-      "It depends on the size of the space and the cabinet line you choose. The estimate is free, so call, text or send the form and we'll give you a real number.",
+      "The figure on this page is a preliminary price range for a medium kitchen at the Signature finish: about 20 ft of base cabinets, standard uppers, existing cabinets removed, no island, and no countertops. Get an instant estimate for your own size.",
   },
   {
     question: "Are you a registered contractor and insured?",
@@ -162,6 +163,8 @@ export default function KitchenCabinetsPage() {
           </div>
         </div>
       </section>
+
+      <KitchenPlanningRange scenario="kitchen" />
 
       <div className="bg-[var(--color-charcoal)] px-5 py-4 text-[#fbfaf6] sm:px-8" aria-label="Cabinet service details">
         <div className="mx-auto w-full max-w-5xl">

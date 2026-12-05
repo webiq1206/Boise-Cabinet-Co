@@ -1206,7 +1206,7 @@ export function EstimateCalculatorWizard({
                   className="text-muted-foreground"
                   data-testid="estimate-empty-message"
                 >
-                  Make your selections to see your range
+                  Call for pricing
                 </span>
               )}
             </span>
