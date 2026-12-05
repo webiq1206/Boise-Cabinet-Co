@@ -12,5 +12,6 @@ test("startup loads the published release and the status route reports it", () =
   const route = readFileSync(new URL("../app/api/p5-estimator/release/route.ts", import.meta.url), "utf8");
   assert.match(startup, /await warmSitePricing\(\)/);
   assert.match(route, /sitePricing\(\)/);
-  assert.match(route, /Call for pricing/);
+  assert.match(route, /sitePricingHealth\(\)/);
+  assert.doesNotMatch(route, /\$\d/);
 });

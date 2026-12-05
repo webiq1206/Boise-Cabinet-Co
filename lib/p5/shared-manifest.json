@@ -1,7 +1,7 @@
 {
   "source": "p5-home-co",
-  "commit": "03dabce21ab6d12ded951c56899d06de370f2601",
-  "generatedAt": "2026-12-05T07:46:48.537Z",
+  "commit": "8fd954a1350f05a610a36192f653205cb2346689",
+  "generatedAt": "2026-12-05T16:30:30.381Z",
   "note": "Shared estimator engine published from p5-home-co. Edit shared files there and run scripts/p5-sync.mjs; hash checks remain mandatory in every brand.",
   "files": {
     "app/admin/p5-estimators/page.tsx": "5b6fe750391ad1fda72d8885f338b1f72597c02034a5d8060ad0eb9d83ac90a2",
@@ -17,18 +17,18 @@
     "app/api/p5-estimator/learned-book/route.ts": "60edd4f70d6c6ffdd6756cd383429c502cf63262da08538ca3bef016323fd5a3",
     "app/api/p5-estimator/open/route.ts": "4dc406f6dbf2709dd64f3c458fd3c26c0960826778f6872927f7239d99c45783",
     "app/api/p5-estimator/pdf/route.ts": "4cac38114fc40b15faeda8011da82ddaf6df68283426b672d516143389d8d7b0",
-    "app/api/p5-estimator/release/route.ts": "4ff656682cb8ee4fd001779db16205e14feef5734b296b34fa8d00b3a2f02a77",
+    "app/api/p5-estimator/release/route.ts": "d5a7645f442e6a609aaebe359b4e08051c8ebd90fbbafdae42e785fab33561b2",
     "app/api/p5-estimator/review/route.ts": "48865e8963d7b4f05031ee504b4acb211c7d59aac9b7da896b2c59c067264073",
     "app/api/p5-estimator/revise/route.ts": "927de3d8b7cfbdc16b10a2cfe35107dbb09eb4930ed9970ce8dc440d949db01a",
     "app/api/p5-estimator/scope/route.ts": "4b64ecfd940f9e9589eb68b369e4beead35b7b25aa369b49a8290311b0265a3e",
     "app/api/p5-estimator/submit/route.ts": "e1f58ea430692d73df1c72f51b05f33c72caaec6c30687ea2b187c509c64184c",
     "app/api/p5-estimator/upload/route.ts": "30513ebab4a4f175e0f31d03efceaf020ac3f6cc0d104a6d1779fe5580a14907",
     "components/P5AddressInput.module.css": "5b1405323494f7768282a8302b15f8ca51b6d332819ec9f7b0246e2f1dad697f",
-    "components/P5AddressInput.tsx": "6cff5902e7c8b3baa05be120cfc7eb3778f4ac3b0654c7b6ee8466a42560b091",
+    "components/P5AddressInput.tsx": "5372b8587c55264c433f633ea8de6958d5a645d186bf35c8503f31abde49b011",
     "components/P5CostEditor.tsx": "475b665a619ae8d5f554e9a6d6de20f34318bcdb7c331eb9b9ad0d7e90b6d24c",
     "components/P5EstimateDetails.tsx": "af318c5fbf525d79a128b337058ddd65fb8be3fdaee0027d0b6bb0881ddbe4e7",
     "components/P5Estimator.module.css": "e2e0523658049944e5e65aee990523691a6d98e7a19f6fa9d3b92bae3a0b8c6b",
-    "components/P5Estimator.tsx": "7cb5ce640720a51f93cfd16937dc5263cde396bcfcd9c7465e894d980db07066",
+    "components/P5Estimator.tsx": "87fa683b36dfe28db2282cbbc8f7ea702512d42e619729cee25c94e4c8fbdffd",
     "components/P5EstimatorNavigation.tsx": "427346f6a31453e01f54900b1350c222c59a74d9c23691a6fc346b5cc26da8f3",
     "components/P5ExitOffer.module.css": "3d24e27f07bcd049e2770054d34b9342bdec6ac777ea3cfb5d812108d5c0b2c6",
     "components/P5ExitOffer.tsx": "e74c84e1b22aa8929da0a3d4d8804b48dda736f784f1e878829bb7618773620e",
@@ -45,7 +45,7 @@
     "components/P5ReferenceCostBudget.tsx": "81f85ff0199fdaa7484d36b56d7d404c568c0010bf7588430471a9f6201414dd",
     "components/P5ReviewRequest.tsx": "5ec1d112ee3e49e82d95d57615187c4ffe5acc3610a0c386d61d21f03fe2f0ef",
     "components/ProjectServiceDefaultsEditor.tsx": "36bee905900143c5827da25eb7f7a9a3b86dc1107466255a533302cbd03710fa",
-    "components/ProjectServiceEditor.tsx": "92c5aa8568bffd512e6f5372599bc13ce65d7893d27fd4bceeb934425145ee18",
+    "components/ProjectServiceEditor.tsx": "60bddaa7b4733a0b59649edbb655b795b8b58851dfb41a2d985c5f4ab2d5be6c",
     "lib/p5/adaptive.ts": "d874b26921c2c77a028d6609d2530a084e193699b0e9786d06e44a03f52430f4",
     "lib/p5/adminEndpoint.ts": "8e24a9be75abd48fb77ddd9a532f488e67aff00b95c3f54566aa08818b7954ef",
     "lib/p5/adminEstimate.ts": "0b71b7e883c94a09902e61d65800e94340c40f9280c6d6a61e3b3a5199af1e75",
@@ -63,6 +63,7 @@
     "lib/p5/bookShortlist.ts": "0e0f10d6c883d5d55c11c00b6e7fd4c30fe050101d482fb0c0a2bdb41a871444",
     "lib/p5/boundedCrmPayload.ts": "fe5a9737fa99b57f8fc9767a6db8c6cae7fcb65320221463ce5b14d2ab45e7a0",
     "lib/p5/brandIdentity.ts": "c8c36a736ee5e4bb9d3e53570005f2890f892e8c625a295efa3ed84ba186c5a0",
+    "lib/p5/browserAttribution.ts": "0bd946602e2c18f98a5b4b77b7752980efa9ceb0218100f4fa650355a6459c6e",
     "lib/p5/browserDraft.ts": "991fe89a429557dd00f64b9bb88e5aa1bca6262db39811175e1d5e905b74d093",
     "lib/p5/cabinetCountEvidence.ts": "1eb49a6e6a2a99e969dcab10e2f3cbe345735fb75bdd8f139e6cb1214719de78",
     "lib/p5/cabinetFacts.ts": "bf6ea1cbb67c40fd596af9650bf46d6a7705320369d35efa92ee34d8a9fa7fd6",
@@ -102,12 +103,12 @@
     "lib/p5/emailReplyTo.ts": "9d57d9f21181422a73d97f127649c94c296ca488f18b6ceebec18e6e2feb0abf",
     "lib/p5/estimateDocument.ts": "8fb4aceaaf74737d44f2710683b7d55531d06d8005c98e8f3e1daabb731fb99d",
     "lib/p5/estimateDriver.ts": "7e86bb8c32ba9e07680d45d3d4327d4f73521925c7d469f5669e900bca0245e9",
-    "lib/p5/estimateEmail.ts": "c4fd711063b6bc2f9521baa182fc7095cce6061362a8f6195fe0fcda77260673",
+    "lib/p5/estimateEmail.ts": "ac12366e8b2349030e44cfbef0145a03ce35348afd76fb679e75f0f38245298d",
     "lib/p5/estimateLinks.ts": "9dacd407e7c541e370670a7daa5650e8ebf792e534dd10f4b32899764520b6d5",
     "lib/p5/estimatePdf.ts": "5b975ecb53ac94654ebc4425a5c54d59f6316f4c75d241a0b5be0622a044e4ab",
     "lib/p5/estimateRevisions.ts": "8215ffd84e99684078b279cbaa96c5a9ec250f48721d728f31073a1be6212e58",
     "lib/p5/estimatorModelClient.ts": "fed7d6304b3e966229390090e3f331774bf5368ce83a11a607a24606c0b3a5c7",
-    "lib/p5/estimatorNotifications.ts": "3088186e8eced3dbe0a98970e4933b809d9a977e2632432af80be97a97e87a76",
+    "lib/p5/estimatorNotifications.ts": "2d21889c3f3377170d18201cc1dd0f27ca7631f6371b9ec2ed3478729b6bad52",
     "lib/p5/estimatorRoutes.ts": "a7c79c3dce08312be33eeb68104f585314dc58f9b4d69dc5e0a138ec788a7ec2",
     "lib/p5/events.ts": "fc3b2409ad76252109b3d0a4e10115b583129c84672bd313481c9f1b06db4b18",
     "lib/p5/exitCallback.ts": "9ab0cb2118925362f718de369cab17a1e176340a155f971b75458015df22e28f",
@@ -131,11 +132,12 @@
     "lib/p5/intakeAdmin.ts": "e604416fdd6124c45294a11aa82752dbfbf921ded7f369b50f87dd640074ed1a",
     "lib/p5/intakeContract.ts": "9cffbd668fd6799eb117fd51c20fb24c92adc7acf831e1190ffa0601deb0fb96",
     "lib/p5/intakeDelivery.ts": "db07deef807507224cac900a2eece0c80c327965fef052200852363b0baa63dc",
+    "lib/p5/intakeDeliveryAlert.ts": "f88c5153d2cf8f471235d9bc15ab086bc91c7d09c3c899441a1c4a86930309cb",
     "lib/p5/intakeDeliveryPayload.ts": "8c9e0f5a036f34298f0f86618608e234226e61bd053a8592f4f6012a27718a3b",
     "lib/p5/intakeDeliveryPolicy.ts": "804d301e38e53ebb1d7d54716d2ba9a541e3b405b25404809498ae4cbd2c3872",
     "lib/p5/intakeDisplay.ts": "30f74a4d961a0a4ea634a3a3670f20a4a06020c54acf7434c05207326ed53255",
     "lib/p5/intakeDraft.ts": "e0809fa14e774daf98e8f3c89313b15b623b0b2e06ac263ac334d4fe847b3577",
-    "lib/p5/intakeEmail.ts": "819a610a323e41b2d5b0f22dcb3a8401a884f208c87624d56aed571b22b48228",
+    "lib/p5/intakeEmail.ts": "3376fb722691817ccd98f0bdd778ac1e3764ee081a36a048311ab55a981fd093",
     "lib/p5/intakeEmailDelivery.ts": "900c312d877b98e385fe38e30e702cebaeb0b5ba457c4eb55a63c35a4b8151df",
     "lib/p5/intakeEndpoint.ts": "2a1e7d8070e48d9816585d16bab5e58236b810e70265eec9dbf5b6ed756faaeb",
     "lib/p5/intakeFileAccess.ts": "54c5a4f524d5d3cd666f0fa3a3adc44adf8688368cbecd776c69fcd98ca99620",
@@ -146,6 +148,7 @@
     "lib/p5/intakeQuestionMemory.ts": "8e05a9fa67756ba83415575887fcf271ca8dc1c08852e75cf8bd8d5e485eaa1f",
     "lib/p5/intakeQuestions.ts": "e6fad84a86ab792221c1eaadcc03eeba627e06c0bf5b3c658040339c62c2b972",
     "lib/p5/intakeReferenceStore.ts": "2c023fd0c62dd4583021db6f1767df8b8bfe4813cd9d6933d445c4fb31a97216",
+    "lib/p5/intakeReload.ts": "30cf69e01b851a111f0588e2c3cbd312b74da250cc48d92a333a6de2f837562b",
     "lib/p5/intakeStore.ts": "13bfcf7bfe325958468e1dac88e6b7c1489719d5524299f6062474675c301c84",
     "lib/p5/intakeTransferBrowser.ts": "4744e5c861178e754153f71434db1b5db476da1083b0646f1b163c02cd6fbeab",
     "lib/p5/intakeTransferEndpoint.ts": "2165086c648405eee828af049fbb41658d07dda3fa49a6c8a955d3548703de45",
@@ -169,7 +172,7 @@
     "lib/p5/objectStorage.ts": "85847be9ed74090540c80ee54a5dfb14e4bd96c796f9d1e3fee6ab29e6fcacb5",
     "lib/p5/openaiReasoning.ts": "4df761635a8b0bbd3618500e63a85c97ab35b4461ddc1888f5299a49044bba04",
     "lib/p5/origin.ts": "14590525c4e443514bd0e73ec20b8190209842631893fac5606c55de7d25924e",
-    "lib/p5/outbox.ts": "43534617aa0d18a3039113ca42b92141e67c1f6a1b533eadb09e392b98f99f03",
+    "lib/p5/outbox.ts": "5ec97487af81a530b5af7f52f814639f134be4e179ac20c279db8c258d098bee",
     "lib/p5/p5LeadIntake.ts": "38066ea9d839ba7e4b446bdc8c39333504aed5d05efe30dbf9866cf64df2c863",
     "lib/p5/pdf.ts": "71a4afb74cf0089f44966ed3cf7a57f2a13c529c7059f3b8755e4e40a9d960e0",
     "lib/p5/pdfAccess.ts": "e39916f767fd8b03f285c38f847754ad3766e1d6a110162e61af10cc2c8b7ce8",
@@ -183,6 +186,7 @@
     "lib/p5/priceBook.ts": "502194ab2489cf095ef9caaeb3e143c719b7fde8532db6c93ed19c9f6c494cb6",
     "lib/p5/priceBookData.ts": "91777154d515bb5f00b3bd5f963fbd6cd36f9651222f96fe8e59b2ee0cafdf6b",
     "lib/p5/pricing.ts": "ddd0d152b539408c93326795a1228483595ce510e9830055ead22550f6fd1836",
+    "lib/p5/pricing/div90Composition.ts": "db5894eb27921db3e37069d5356fe226f402c8d457d9f940037e17fb57f52e04",
     "lib/p5/pricingBasis.ts": "77f7407be492bf9b4278ffdd2a9aec8939fc22771a34614704a2887435cb68d3",
     "lib/p5/pricingCache.ts": "445c3a6e37fd9868dea6cac04c7a2a260154840281ed627c0f0372abc24bd25e",
     "lib/p5/pricingContext.ts": "92ccdcaba6d7a5f0b7870eaa42f94a77ada252431da8aeffaab41c7128f3430a",
@@ -287,7 +291,7 @@
     "scripts/check-p5-original-plan-replay.mts": "2634fe3c74263fecd55a4aa9ecbb25e79b53327639f78e5f9b816fbc46c1d8f1",
     "scripts/check-p5-reader-models.mts": "1d5a9fbf7909a5d59ab7ebaa8afcbda64abf9664d105bab838a44fc4050943dd",
     "scripts/check-p5-scope-extraction.ts": "6c1f6d77d5d769bea9fee4f821d59c552aae9a8a8a68253f4b55fd17a3280fda",
-    "scripts/lib/capturedPricingDelivery.ts": "e67829d74ac53586a6b8f4e4e4990e7ac2723c1bcc6bd89e63ffaddbe54c413d",
+    "scripts/lib/capturedPricingDelivery.ts": "b818c5a79356857ccfce4701be6fc80aed97b0b007451fc66006e01adfdd5b03",
     "scripts/lib/exactPricingReplay.mjs": "afe928f32fd51c81bc4346ce854e49a5dfc14665953aef19affdec6bf3d244d9",
     "scripts/lib/navigationDiagnostics.mjs": "1c42cf7c8bdc065709fe59b056ba37f3ad49867abcb73f21ce24dc5becf36aad",
     "scripts/lib/navigationEntry.mjs": "6f9ae022bb7e6df5d86e848b1e2e0da2a402b59522cdb0c1ce3cda15a86a10b4",
@@ -352,17 +356,17 @@
     "scripts/test-p5-pricing-spend.mts": "b7e1b5a99c4b63edaa7f20c0ac59ce03abc6de231b508bd86f9a53dee86a340f",
     "scripts/test-p5-pricing-work.mts": "9e9ea39ac8d28125edc781f607cb4b2766dbfc14c9a02216fe9583c72eaa2698",
     "scripts/test-p5-provider-budget.mts": "a2d6f3a468171fd0f97a12c05aeda64d05d3a60b72313788e09cfeca79fc29ec",
-    "scripts/test-p5-qa-deterministic.mts": "c546117dd4b39e5780a9094cb486cf431da6150efd513f02c2338c883ff53df7",
+    "scripts/test-p5-qa-deterministic.mts": "9045a5e76d565ff574df979218bb9cd0418e65165fe97031b6b04fd94874860f",
     "scripts/test-p5-receipt.mts": "e2e6b3df95282a88d8b87efd98e788cb0bad6f93d37ec9da0475e23dd477c1bd",
     "scripts/test-p5-recovery-epoch.mjs": "16a01e3e5fa8233db298e2f937bd8bcd592c596658e4e460764e015e6a592e5b",
     "scripts/test-p5-repair-persistence.mts": "cb467b2a2b7162a95aea40af8207e9c0f21216c48260399f68083626bac4b21e",
     "scripts/test-p5-resumable.mts": "4506d8547352889b017fe12fdabbe2e0b60ddf44bf83a2862d944235026f7faa",
     "scripts/test-p5-runtime-acceptance.mjs": "db174a35f39d93986988fae2c4989f5ed3529d59e7190fad691f45291c2b8eb1",
-    "scripts/test-p5-submit-endpoint.mts": "61be7f2148573bd6ec2268b9b85203b7a1f92b3af0fee725facc253c2782f5ac",
+    "scripts/test-p5-submit-endpoint.mts": "4d5806a00ed0d77481068d663457d98a88161e7a044eb731e6c1af67a9bac930",
     "scripts/test-p5-unit-rate-store.mts": "f9d95d84ec8a785ba1ceb1ede37c1f15311c3fd1c2f460f7c1c0182b6e0b0003",
     "scripts/test-p5-upload-adversarial.mts": "11ffdf2bfd3d606454e6fb3a9c5d337d063435dc7cc4ab44153c4a3d25e9662f",
     "scripts/test-p5-upload.mts": "04c7baca5d2d07bb37e1374d59115f9a1161380e3e585136e868d9e0633d76de",
-    "scripts/test-p5-workflow.mts": "5ce36fd299bd0bb0cfcba8b333a17c5607860b39ba4cea305b8b90ada1f8d948",
+    "scripts/test-p5-workflow.mts": "7d2b6884fa43c547a0969d6d8c2988d9c39ed3b47d919a3cbbb46414efbb3fc3",
     "tests/fixtures/crmReceiverValidation571c6f6d.ts": "75bb102dcb5d85d929a85014e7574ac22669f34944ac0ff9a200b347bd23bef7",
     "tests/fixtures/p5-final-minor-work-copy.json": "28bfcb8d9252e7f010aa2b8d96f686fbe326720746f681493889774be6a9356e",
     "tests/fixtures/p5-main11-saved-failure.json": "e363fd7a08d1b0ceb4e4d4b9ccc16df22882911c4bdba80d8a3f8eb547152ec7",
@@ -408,8 +412,9 @@
     "tests/p5-crm-brand-payload.test.ts": "93e3b5d95db8f7d067e3b0d62cbba7819ee235232b4456e276bd394cca5c8975",
     "tests/p5-crm-delivery.test.ts": "3b67c38c061efa47d777eb6c19cb6a1e6f7c56ae71368db8f915d686cabc2162",
     "tests/p5-crm-payload.test.ts": "21c31060786e5499f046efa882c3e955d930d782fdd14fbbedf6a81a52e8eb2a",
-    "tests/p5-customer-copy.test.ts": "491eae671053ca8df68a4837fdf2af7b2890f09729e48ca47c14542d9cafabe4",
+    "tests/p5-customer-copy.test.ts": "7563547c4b9d91b642da2ecdf45b29fab85f83e0391017ae5846703ce2cd0e7f",
     "tests/p5-customer-privacy.test.ts": "88952a234a5fa630d39762f58bdfa6c08a387c77cb0bb965c1086b343f09ac52",
+    "tests/p5-div90-composition.test.ts": "b81db0da6bf3dd6ef2996c25b7e0acb0ab073dc365588159f8088d2f197fb41e",
     "tests/p5-document-brand-asset.test.ts": "77bf18aff0e34096144047d12521d18627b84bba78186195114c00b02043e607",
     "tests/p5-document-ledger.test.ts": "a140cc520b520069cb2b04140648635c1e7718bf27c1fa90f872a0299e41d70a",
     "tests/p5-document-reading.test.ts": "1f7bda8d565bb248bcd5e62bfee7534e134cb717e69f363e58f6814d8334f2db",
@@ -440,6 +445,7 @@
     "tests/p5-intake-admin.test.ts": "82cc3e996cb7cba7d83ba6536c345f4ad6dbb1609a4d945e78acdd76f1eaf34b",
     "tests/p5-intake-attribution.test.ts": "6ac3c6f2993652797e9ef95998e410cf4958eef3f513b1fc2600b0d24f459494",
     "tests/p5-intake-contact-fields.test.ts": "2e50258d54258ee988206a3c5d91bee2aeab1521a614bae5d1db37d0cc2f0b6b",
+    "tests/p5-intake-delivery-alert.test.ts": "3e3e8541a9b74089f9f18195437ede4ebfb8422d36125a4b0e745e8cbbe0b688",
     "tests/p5-intake-delivery.test.ts": "60af110d838a318636c5853f8ac27a068d59374398f143257a5df00600da6f1e",
     "tests/p5-intake-email-files.test.ts": "17744f1868eb06ddd311168e7ed5db3e3b8b4290b5654ba3862de9c6219364d3",
     "tests/p5-intake-intent.test.ts": "b7be17dd3d8c5a7e7b15f5bbd205ebaa719617ef25791294825570e1679c1513",
@@ -458,7 +464,7 @@
     "tests/p5-intake-transfer-store.test.ts": "a6648abc5bc1fda724c9a6464c3567aac5a9b26fbba9c3f1a744010daa865fb4",
     "tests/p5-keyed-crm.test.ts": "ffd30b0748a3d39474ea8a23eb20ef22b07014d430932d41fb739e895748e2bb",
     "tests/p5-latency.test.ts": "19d4d0e7972ad73d3a032ecf80108d38defbbe370c289cac660ad765c096dfc0",
-    "tests/p5-lead-intake.test.ts": "d78ecd197fffe1eff885c776ca7972ee08d977438f2ae8bbc37f8546913825cf",
+    "tests/p5-lead-intake.test.ts": "58832cfa7408d40390b2a912536a32d25112bdd9f96371c95ad9df01c85ee690",
     "tests/p5-learned-book.test.ts": "b9a2b1758862066a91fb9dd5a4cde30c7f994e6f41f40645ddad5d36ba6ea202",
     "tests/p5-legacy-entrypoints.test.ts": "82991a3752c58309ba8e943dd91c2c49b455bb0a06bffd577d99253279ae324b",
     "tests/p5-live-consumables.test.ts": "1f40f4f85ff8e93e9e5f3fe6de8d7aaa458afa997d903d823a4c12a42c2d853e",
@@ -480,7 +486,7 @@
     "tests/p5-navigation-diagnostics.test.mjs": "d13257aef933467f032783248d2c3e87708507f719505c0e1d5f893ba43b37da",
     "tests/p5-navigation-entry.test.mjs": "ed9d0d40604f38a89d26375d4cc03b7352a8de2644cde3ab9cf6c52baac5d4cc",
     "tests/p5-navigation.test.ts": "274c35ea17be8fcaea5a0a89f067f62a9f4f792c391a09f8b37023c2d3e443f7",
-    "tests/p5-notification-policy.test.ts": "c8d8f98fe2313f53cbfb142591e6fbc028548562f85e5d2679e7394890d545d9",
+    "tests/p5-notification-policy.test.ts": "6be97c338f0b0701e375e4a120c093f22417f009071c743bd482fcaee6f5097d",
     "tests/p5-object-storage.test.ts": "a866741ebd3186928594bda8056bf01b3b181369671b175f6412bba748198274",
     "tests/p5-openai-reasoning.test.ts": "9d552040af45fba3f3076068aff22edfccb5f797ea8bc4f4e28b54303cba308c",
     "tests/p5-outbox.test.ts": "d4833856fd69136241326690156d0b8f3495c144ed0227d1160f302279048cbd",
@@ -497,6 +503,7 @@
     "tests/p5-pricing-cache-policy.test.ts": "2b5f1604aea214674c7786390862ea46eefe81c35935f6e3272a6d09953e58ca",
     "tests/p5-pricing-corrections.test.ts": "30d8da0d3d39347307e9cc62ad03e971ea5c490d50d63d0ed31841a7649e3395",
     "tests/p5-pricing-ledger.test.ts": "8134de19d94dd66974c928626eff3d93b963b2087e1509c4294096681bd837c6",
+    "tests/p5-pricing-release-client.test.ts": "209aab81ecd6f19d3df553f3528a39803ee7d64f81340c2a0b08a041c0c9f589",
     "tests/p5-pricing-source-history.test.ts": "7a2696abb429e65555da6b1bb43289e785661a05cdfdc258883ff7bdf8379be0",
     "tests/p5-pricing.test.ts": "463caa4e7397b4e9de94a80183c9ac06a79244a77fa974275753d2e90fa5baa8",
     "tests/p5-processing-budget.test.ts": "a74f86228dbfff9579ce58a28973887de8a2d99e530759b32d5eb1e636e71c1c",
@@ -552,611 +559,6 @@
     "tests/p5-upload-transfer.test.ts": "57046bd3c25bb27b905dcca03ac6f41484812501fa4ad719fc2baf99d54e1c1c",
     "tests/p5-with-timeout.test.ts": "19144aa63a2d3e7991a67ec19e2f1ae867b40d55a499a3b7ad98e45ce8c3284e",
     "tests/p5-wizard-resume.test.ts": "423176433a701f191c5e88c99924a28748c001da3b4a746b892843cf52319085",
-    "tests/p5-work-recovery.test.ts": "ef035f0257de7b9ddb4f8736044a72276a90d5599866587542f229db30debfdb",
-    "lib/p5/pricing/div90Composition.ts": "db5894eb27921db3e37069d5356fe226f402c8d457d9f940037e17fb57f52e04",
-    "lib/p5/leadAttribution.ts": "0eeeef1b47f85bc04fc3174adf45b636ae79b88ba5350ee1276865a0d813626b",
-    "lib/p5/intakeDeliveryAlert.ts": "f88c5153d2cf8f471235d9bc15ab086bc91c7d09c3c899441a1c4a86930309cb"
-  },
-  "coordinatedIntakeBatch": {
-    "base": "e6e125b83468a402264be2f1e82e5c0466baa178",
-    "files": [
-      "app/api/p5-estimator/intake-file/route.ts",
-      "components/P5Estimator.tsx",
-      "components/P5IntakeReview.tsx",
-      "lib/p5/intakeDelivery.ts",
-      "lib/p5/intakeDeliveryPayload.ts",
-      "lib/p5/intakeEmail.ts",
-      "lib/p5/intakeEmailDelivery.ts",
-      "lib/p5/intakeFileAccess.ts",
-      "tests/p5-intake-email-files.test.ts",
-      "scripts/p5-estimator-browser.mjs",
-      "lib/p5/intakeDeliveryPolicy.ts",
-      "tests/p5-intake-delivery.test.ts"
-    ],
-    "note": "Narrow intake UX and email delivery batch; preserves brand adapters, other shared files, and Cabinet localPatchProvenance."
-  },
-  "publicEstimateCopyBatch": {
-    "source": "p5-home-co/components/P5Estimator.tsx",
-    "scope": "Targeted shared copy synchronization only; retained all previously reviewed brand-local patches",
-    "date": "2026-10-08"
-  },
-  "intakeContactEmailPolishBatch": {
-    "source": "p5-home-co",
-    "scope": "Targeted shared contact validation metadata, accessible correction focus, email display and frozen Reply-To; brand adapters edited individually; prior brand-local patches retained",
-    "date": "2026-10-08"
-  },
-  "exitCallbackBatch": {
-    "source": "p5-home-co",
-    "date": "2026-10-09",
-    "scope": "Targeted exit offer and phone validation; callback adapters retain each brand routing. Existing patches and schema safety preserved."
-  },
-  "contextualIntakeBatch": {
-    "source": "p5-home-co",
-    "date": "2026-10-09",
-    "scope": "Narrow source-backed typed intent, ambiguity-safe routing and offline verification. Preserve all prior brand-local patches and schema protections."
-  },
-  "contactFirstBatch": {
-    "date": "2026-10-13",
-    "source": "p5-home-co",
-    "files": [
-      "components/P5Estimator.tsx",
-      "components/P5Estimator.module.css",
-      "components/P5ExitOffer.tsx",
-      "scripts/p5-contact-first-browser.mjs"
-    ],
-    "note": "Explicit phone-only callback entry preserves drafts and reuses the existing retry-safe callback endpoint."
-  },
-  "selectiveSourceBatches": [
-    {
-      "source": "p5-home-co",
-      "commit": "2cf6605eab12cf8397ae41cbdf08688e0d626df0",
-      "files": [
-        {
-          "file": "components/P5MobileActions.tsx",
-          "before": "2fcb2b9c229485362c95a3d7ef58c0fee71b31026c2b828f04c2369ee0852354",
-          "after": "bf8d8e78b3c2fa5a858c54d6094ace6324ebb8fb9b0d17cc6980beb8a61218d2"
-        },
-        {
-          "file": "tests/p5-mobile-action-policy.test.ts",
-          "before": null,
-          "after": "3dd2d18c085a56127b69cdb44dd22deef4670423ef82c654a49e7cf88a5947d0"
-        }
-      ],
-      "note": "Only explicitly listed files synchronized; other files and provenance retained. Runtime scope is restricted to mobile-action and route-presentation compatibility."
-    },
-    {
-      "source": "p5-home-co",
-      "commit": "4510bb11fa2006525799435d1907b588b09fc99f",
-      "files": [
-        {
-          "file": "components/P5MobileActions.tsx",
-          "before": "bf8d8e78b3c2fa5a858c54d6094ace6324ebb8fb9b0d17cc6980beb8a61218d2",
-          "after": "4c0f24ab1673cf6d5c1ac7258571da46e3663797f614bf46a7c18130a02c4ca4"
-        },
-        {
-          "file": "lib/p5/mobileActionPolicy.ts",
-          "before": null,
-          "after": "d4386dec49f05a015e1d7a864787ae2f16654782bba33e1d6ee002389b0f3cef"
-        },
-        {
-          "file": "tests/p5-mobile-action-policy.test.ts",
-          "before": "3dd2d18c085a56127b69cdb44dd22deef4670423ef82c654a49e7cf88a5947d0",
-          "after": "9431391138ef923d90c3486b65ee8eebdfcb65785bf48a5314d7fe48a67e6936"
-        }
-      ],
-      "note": "Only explicitly listed files synchronized; other files and provenance retained. Runtime scope is restricted to mobile-action and route-presentation compatibility."
-    }
-  ],
-  "selectiveVerificationBatches": [
-    {
-      "source": "p5-home-co",
-      "commit": "f3d714f06bd5851c628781cb1014d19f238197fd",
-      "files": [
-        {
-          "file": "scripts/lib/shortBrandEntry.mjs",
-          "before": null,
-          "after": "124adbf60d2bfc30065f8e03b596f487cb24a1f4b274d98d4ca55ca3ca57c166"
-        },
-        {
-          "file": "scripts/lib/navigationEntry.mjs",
-          "before": null,
-          "after": "c2aa3b3a77b5ed1f38b1371e8bef4fe0d55c888f76a35f260f2eeee0ed999adf"
-        },
-        {
-          "file": "scripts/lib/quoteEntry.mjs",
-          "before": null,
-          "after": "3ac1888048264b5b003f0a197a24236ce9e0953cdad7c8d500dae5e49fb3e1f5"
-        },
-        {
-          "file": "scripts/p5-estimator-browser.mjs",
-          "before": "82750f67c673a8e2caceeba511e41889941cf35eb65e4731518f66d3eec20ce8",
-          "after": "7d3ac59ba715ddbcd8fbadcb09c89fb799ce2982ecc730a92b576df540b5346e"
-        },
-        {
-          "file": "scripts/p5-mobile-navigation.mjs",
-          "before": "be120054af4e04c02dd02bf1a1e1120b580a39afbe568899579f29e4c963c478",
-          "after": "67409957bb2d6adc8d3a1c60b25bc29fc8135f19b9ad20bfcff99e2a31c09292"
-        },
-        {
-          "file": "scripts/p5-intake-intent-browser.mjs",
-          "before": "8992a6f56dfd2921a278db7b2ec69611a01dc84378d3859d74f4d3f880f7c764",
-          "after": "0daa6f89b57d2d945076549cb4433059396be0708a86ebb8b31ce188ce485a21"
-        },
-        {
-          "file": "scripts/p5-exit-browser.mjs",
-          "before": "6bab2c1eca63e2162a9ab304ffb85dfc222a87817d0e68ba38fb9ef3b7c4f8ba",
-          "after": "6b0556f4c8b17cd5f314f60d84246363b60e4dc54e191f91010e78374cf44a97"
-        },
-        {
-          "file": "tests/p5-navigation-entry.test.mjs",
-          "before": null,
-          "after": "0822de63492dc6ae915456e827966dc522e133dec21437c8d1705990aedd9410"
-        }
-      ],
-      "note": "Only explicitly listed files synchronized; other files and provenance retained. Runtime scope is restricted to mobile-action and route-presentation compatibility."
-    },
-    {
-      "source": "p5-home-co",
-      "commit": "dc77121da875e4668f1a3e69bff7b2b4737d913a",
-      "files": [
-        {
-          "file": "scripts/lib/shortBrandEntry.mjs",
-          "before": "124adbf60d2bfc30065f8e03b596f487cb24a1f4b274d98d4ca55ca3ca57c166",
-          "after": "0d622b1bbc45889bae9bd518fac045f92a32f07fcb89283e653c3f876e06914b"
-        },
-        {
-          "file": "scripts/p5-estimator-browser.mjs",
-          "before": "7d3ac59ba715ddbcd8fbadcb09c89fb799ce2982ecc730a92b576df540b5346e",
-          "after": "bac491a9cf34bdff15347b310b55c56c192628d02e2c7c44d141c0b76bbc3fef"
-        },
-        {
-          "file": "scripts/p5-mobile-navigation.mjs",
-          "before": "67409957bb2d6adc8d3a1c60b25bc29fc8135f19b9ad20bfcff99e2a31c09292",
-          "after": "2fb8647a6eb17805f94a081316252f531b2c0f1d414b0e816bfe9752247deb93"
-        }
-      ],
-      "note": "Only explicitly listed files synchronized; other files and provenance retained. Runtime scope is restricted to mobile-action and route-presentation compatibility."
-    },
-    {
-      "source": "p5-home-co",
-      "commit": "d2e4899207327b89d108f2698b8370527271ec05",
-      "files": [
-        {
-          "file": "scripts/lib/shortBrandEntry.mjs",
-          "before": "25bfe6351aa80da1fdfb833bf1d7bef18d5122b828e801c3b7a8f21d5862e9a5",
-          "after": "35217b333841e87fa5ee2ebea316eccb1a50b05c262efb79dcfaafcec50e1874"
-        }
-      ],
-      "note": "Only explicitly listed files synchronized; other files and provenance retained. Runtime scope is restricted to mobile-action and route-presentation compatibility."
-    },
-    {
-      "source": "p5-home-co",
-      "commit": "308937f2d8a7b2b08210f1d0e3d4919f6c5e2186",
-      "files": [
-        {
-          "file": "scripts/lib/shortBrandEntry.mjs",
-          "before": "35217b333841e87fa5ee2ebea316eccb1a50b05c262efb79dcfaafcec50e1874",
-          "after": "69b4830d542beb25a8bdfa1d37f9cd7a876c5948c9cb4f3669b0a3057ad31ffb"
-        }
-      ],
-      "note": "Only explicitly listed files synchronized; other files and provenance retained. Runtime scope is restricted to mobile-action and route-presentation compatibility."
-    },
-    {
-      "source": "p5-home-co",
-      "commit": "0f8b813a21509b0d555baa67c7debb37efa7d487",
-      "files": [
-        {
-          "file": "scripts/lib/shortBrandEntry.mjs",
-          "before": "69b4830d542beb25a8bdfa1d37f9cd7a876c5948c9cb4f3669b0a3057ad31ffb",
-          "after": "27f7270125bf48773c7564b9b98bb8ff4ca02321d7a2b8b4d5c0e857737570c2"
-        }
-      ],
-      "note": "Only explicitly listed files synchronized; other files and provenance retained. Runtime scope is restricted to mobile-action and route-presentation compatibility."
-    },
-    {
-      "source": "p5-home-co",
-      "commit": "a467c7bdc5682259958c9d9113b8929b755c65ab",
-      "date": "2026-11-19",
-      "files": [
-        {
-          "file": "scripts/lib/shortBrandEntry.mjs",
-          "before": "27f7270125bf48773c7564b9b98bb8ff4ca02321d7a2b8b4d5c0e857737570c2",
-          "after": "73dd7dbeac5f08eea2000eb1b15d50149cc36efb41dd5fb1737b5e6ccecabfef"
-        }
-      ],
-      "note": "Only this file copied: the homepage link step retries a click that opens nothing and checks the address at commit. Test code only; every other file and all prior provenance retained."
-    }
-  ],
-  "selectivePresentationBatches": [
-    {
-      "kind": "qualified-charcoal-presentation-only",
-      "source": "p5-home-co",
-      "sourceCommit": "386a52afadf495b0c30a83a6976165a73768b98b",
-      "sourceBase": "fe64fc32737c239661761d685481e35e7ed68747",
-      "targetMain": "951aacd68e30cddb4b0567c1a841ed375a0faf97",
-      "targetHeadAtApply": "b1be52d29d319e5a3fd25c25b954f021330379e8",
-      "files": [
-        {
-          "file": "components/P5Estimator.module.css",
-          "targetMainBefore": "c973c32412f8b29cbbe29ab7b1a310695686f9828d375e770f9e45eb99f5fc3b",
-          "workingBefore": "c973c32412f8b29cbbe29ab7b1a310695686f9828d375e770f9e45eb99f5fc3b",
-          "canonicalHunkSha256": "baa5baf80352865da1c501ab93874d3a65e3957131153dd9b657de2c36c8aead",
-          "canonicalSourceAfter": "e2e0523658049944e5e65aee990523691a6d98e7a19f6fa9d3b92bae3a0b8c6b",
-          "method": "exact-canonical-copy-after-identical-main-baseline",
-          "baselineByteIdentical": true,
-          "after": "e2e0523658049944e5e65aee990523691a6d98e7a19f6fa9d3b92bae3a0b8c6b"
-        },
-        {
-          "file": "components/P5ExitOffer.module.css",
-          "targetMainBefore": "88f45092817c319fa06ee60b102a8b439412f29747f25bd95ebdf9ea28b99461",
-          "workingBefore": "88f45092817c319fa06ee60b102a8b439412f29747f25bd95ebdf9ea28b99461",
-          "canonicalHunkSha256": "d1a26801c196c0ddffa464a5932421a6513df884cc0a891b66c2ea803620ac96",
-          "canonicalSourceAfter": "3d24e27f07bcd049e2770054d34b9342bdec6ac777ea3cfb5d812108d5c0b2c6",
-          "method": "exact-canonical-copy-after-identical-main-baseline",
-          "baselineByteIdentical": true,
-          "after": "3d24e27f07bcd049e2770054d34b9342bdec6ac777ea3cfb5d812108d5c0b2c6"
-        },
-        {
-          "file": "lib/p5/adminEstimate.ts",
-          "targetMainBefore": "f35f529614dbb4c01ec7df4598b5485ca00ad9ff2f8961cbf19c333061dd3718",
-          "workingBefore": "f35f529614dbb4c01ec7df4598b5485ca00ad9ff2f8961cbf19c333061dd3718",
-          "canonicalHunkSha256": "55d26be4d078a91cebd927001b313322718deedf2aa3dc62ba769944bef33206",
-          "canonicalSourceAfter": "0a324a6dfaa166e9369705381f4ce45b7d89d5b960ac9bccb125adcf51d2f024",
-          "method": "exact-canonical-copy-after-identical-main-baseline",
-          "baselineByteIdentical": true,
-          "after": "0a324a6dfaa166e9369705381f4ce45b7d89d5b960ac9bccb125adcf51d2f024"
-        },
-        {
-          "file": "lib/p5/estimateEmail.ts",
-          "targetMainBefore": "d33f40f8724c69c77f7b05c46084cf18c3c39ee7847516ac8e5565f425586b82",
-          "workingBefore": "d33f40f8724c69c77f7b05c46084cf18c3c39ee7847516ac8e5565f425586b82",
-          "canonicalHunkSha256": "28715826f0ea62070773984d8c59a1c7a5e943e19f1a3193ffe6e8a9e95d2139",
-          "canonicalSourceAfter": "8f818f679b24e032da6b53d0d541f7801fb6998e82b93936fcce8d37bca0cbb7",
-          "method": "canonical-literal-hunk-on-target-current-main",
-          "literalPatch": {
-            "old": "const C={ink:'#2C302F',",
-            "new": "const C={ink:brand.ink,",
-            "occurrences": 1
-          },
-          "targetPrivateBytesPreservedByReversePatch": true,
-          "targetBaselineDivergesFromCanonical": true,
-          "after": "07e0197745fff54cbe3e50bfebc3e8c8f44afe0458f55cecb4c9de715ffb290b"
-        },
-        {
-          "file": "lib/p5/estimatePdf.ts",
-          "targetMainBefore": "a6c5fb7e72db9fb40fec12b9c8894526f1e3f306b331daf6e6aec28a0b0dbcbf",
-          "workingBefore": "a6c5fb7e72db9fb40fec12b9c8894526f1e3f306b331daf6e6aec28a0b0dbcbf",
-          "canonicalHunkSha256": "35353f257f47a9d9f7eecef116f3915b58e22cddfddcfdaccff27aab8b1ac82d",
-          "canonicalSourceAfter": "14f02c090319226be358ad0b22c280199139ff1da4ffcac481508a445f3bb0c4",
-          "method": "exact-canonical-copy-after-identical-main-baseline",
-          "baselineByteIdentical": true,
-          "after": "14f02c090319226be358ad0b22c280199139ff1da4ffcac481508a445f3bb0c4"
-        },
-        {
-          "file": "lib/p5/intakeEmail.ts",
-          "targetMainBefore": "191c7d0b90bdf810a48dae1a3f70d8085ea36f7cf7345d5c7cdb312e71667b58",
-          "workingBefore": "191c7d0b90bdf810a48dae1a3f70d8085ea36f7cf7345d5c7cdb312e71667b58",
-          "canonicalHunkSha256": "fadbf4c8b9c43cf7ef544dd4e71238a962568c69510f50c3bea49a875825d125",
-          "canonicalSourceAfter": "54a8c19778bb3b1957f6915b55ae14660a93a1fc873dac75b4d7678977356bbd",
-          "method": "canonical-literal-hunk-on-target-current-main",
-          "literalPatch": {
-            "old": "#2C302F",
-            "new": "${brand.ink}",
-            "occurrences": 6
-          },
-          "targetPrivateBytesPreservedByReversePatch": true,
-          "targetBaselineDivergesFromCanonical": true,
-          "after": "ce5eb3eb3cf97736658c41e59af9a9eb722f2b2aa57cc232c4a8779439bb9909"
-        },
-        {
-          "file": "lib/p5/intakePdf.ts",
-          "targetMainBefore": "4fb6243e39d644772a4c76d1e9292cf48e9d5e6711206bb2d1e83920b78a55a4",
-          "workingBefore": "4fb6243e39d644772a4c76d1e9292cf48e9d5e6711206bb2d1e83920b78a55a4",
-          "canonicalHunkSha256": "e007e146aab9c00e4073af6acef6439836f9f2bcde2b947be198bfea78886d66",
-          "canonicalSourceAfter": "c8e438c5025ae5c09aaa3427fa80e2b7ecb57e3c96f6a7c2759dcc6ada788f04",
-          "method": "exact-canonical-copy-after-identical-main-baseline",
-          "baselineByteIdentical": true,
-          "after": "c8e438c5025ae5c09aaa3427fa80e2b7ecb57e3c96f6a7c2759dcc6ada788f04"
-        }
-      ],
-      "brandOwned": {
-        "file": "lib/p5/brand.ts",
-        "targetMainBefore": "92efca56aa112584f9a2c4b9272209779967c5c1618a544c7f80537c07e3fab1",
-        "workingBefore": "19121f43fb642dd5a468e3c69615e7daf8b266ded0df044368ea20d5a19e67d3",
-        "after": "6d6d7c3121c5ca2ecff0afc51f46c6084df396a5501f99ba3b12b7e72e221696",
-        "allOtherFactsAccentContactBytesPreserved": true
-      },
-      "canonicalHunkReceipt": "evidence/charcoal-palette-transport/canonical-hunks.json",
-      "note": "Only seven explicit shared presentation files/hash entries and site-owned ink changed. Divergent email authentication, recipients, documents and URLs retained from target current main. No full sync or guard/allowlist changes."
-    },
-    {
-      "kind": "qualified-charcoal-additional-six",
-      "source": "p5-home-co",
-      "sourceCommit": "5224bc47b761dc89b07c77a29c4560778d66c53c",
-      "sourceBase": "386a52afadf495b0c30a83a6976165a73768b98b",
-      "targetMain": "951aacd68e30cddb4b0567c1a841ed375a0faf97",
-      "targetHeadAtApply": "b1be52d29d319e5a3fd25c25b954f021330379e8",
-      "files": [
-        {
-          "file": "app/admin/p5-estimators/page.tsx",
-          "sourceBaseHash": "f9b7f729daa74f542cdece161d2bf158fb784f5a8c55356fe7283e73db2c139d",
-          "sourceAfterHash": "489c406a30e5aba809f6c603738d999c2e412f9b67968281a8ea16e748587b62",
-          "targetMainBefore": "f9b7f729daa74f542cdece161d2bf158fb784f5a8c55356fe7283e73db2c139d",
-          "workingBefore": "f9b7f729daa74f542cdece161d2bf158fb784f5a8c55356fe7283e73db2c139d",
-          "after": "489c406a30e5aba809f6c603738d999c2e412f9b67968281a8ea16e748587b62",
-          "method": "exact-canonical-copy-after-identical-target-main/source-base",
-          "old": "#17201b",
-          "new": "#383837",
-          "occurrences": 2,
-          "offsets": [
-            1192,
-            6167
-          ],
-          "nonColorBytesSha256": "62bd1390a3157fa537e08d41dfd58cc35fbf782d64718554c33b9fa3437a60ee",
-          "allNonColorPrivateBytesAndTokensPreserved": true,
-          "canonicalHunkSha256": "e3038b40fc08c04908c3db7039ca0a57cfa0cd58d1787a5bc3b28f58b8f95801"
-        },
-        {
-          "file": "components/P5LazyEstimator.tsx",
-          "sourceBaseHash": "237e404e81442499d54bf8668134e77b36513898b91503d5f275af80e6b8019a",
-          "sourceAfterHash": "44952d803cb508548eaf796b715c692483da029c8a7336d542e9f8c85b3514e0",
-          "targetMainBefore": "237e404e81442499d54bf8668134e77b36513898b91503d5f275af80e6b8019a",
-          "workingBefore": "237e404e81442499d54bf8668134e77b36513898b91503d5f275af80e6b8019a",
-          "after": "44952d803cb508548eaf796b715c692483da029c8a7336d542e9f8c85b3514e0",
-          "method": "exact-canonical-copy-after-identical-target-main/source-base",
-          "old": "#20231f",
-          "new": "#383837",
-          "occurrences": 1,
-          "offsets": [
-            1842
-          ],
-          "nonColorBytesSha256": "dcb7f094ffcbd654e25285d521d9c8f28f07833b22e06e6a9a33ccf9d4135d4a",
-          "allNonColorPrivateBytesAndTokensPreserved": true,
-          "canonicalHunkSha256": "2c98a470c9fd310222f55b34de30edb9d1089b3be3311bed996b7042b6577279"
-        },
-        {
-          "file": "components/P5LinePricing.tsx",
-          "sourceBaseHash": "9e0359cd6bff8226f491daab60c5ef468cc2f60dda67ee632910eaf5094b741d",
-          "sourceAfterHash": "c1c70510dd64d26532f3a93345bbcd1466ac5cf0ac20fd2a90bd2cf4de1ae544",
-          "targetMainBefore": "9e0359cd6bff8226f491daab60c5ef468cc2f60dda67ee632910eaf5094b741d",
-          "workingBefore": "9e0359cd6bff8226f491daab60c5ef468cc2f60dda67ee632910eaf5094b741d",
-          "after": "c1c70510dd64d26532f3a93345bbcd1466ac5cf0ac20fd2a90bd2cf4de1ae544",
-          "method": "exact-canonical-copy-after-identical-target-main/source-base",
-          "old": "#17201b",
-          "new": "#383837",
-          "occurrences": 1,
-          "offsets": [
-            858
-          ],
-          "nonColorBytesSha256": "b83fc66c1c358ed4fcac36c6a3d84000342ccf2345eab7d421b679391c6bbdf0",
-          "allNonColorPrivateBytesAndTokensPreserved": true,
-          "canonicalHunkSha256": "a4f7bccc348a09e9c50f69e618c7cb283100ab3ac71442888772b386baf92816"
-        },
-        {
-          "file": "components/P5OverheadReview.tsx",
-          "sourceBaseHash": "ea137874fedfde8551b375d56cdc1999a196c615dab034a22da04a3a6f03c3f0",
-          "sourceAfterHash": "e1442f25857ba4887d677526cd3fbeb8d043fa91acaf834726f09fb21dd2a812",
-          "targetMainBefore": "ea137874fedfde8551b375d56cdc1999a196c615dab034a22da04a3a6f03c3f0",
-          "workingBefore": "ea137874fedfde8551b375d56cdc1999a196c615dab034a22da04a3a6f03c3f0",
-          "after": "e1442f25857ba4887d677526cd3fbeb8d043fa91acaf834726f09fb21dd2a812",
-          "method": "exact-canonical-copy-after-identical-target-main/source-base",
-          "old": "#17201b",
-          "new": "#383837",
-          "occurrences": 1,
-          "offsets": [
-            634
-          ],
-          "nonColorBytesSha256": "17a04ca266531d8b4e01a186e77b2b42718ca99b17383843077c2334e1268c35",
-          "allNonColorPrivateBytesAndTokensPreserved": true,
-          "canonicalHunkSha256": "a5dd1cee969d723c2a510d965daa81fb1f7396042ec58a886cbbe0140aed2e4c"
-        },
-        {
-          "file": "components/P5PriceReferences.tsx",
-          "sourceBaseHash": "bd4bd0f88b5f1079ec21df963faf35cf1a0ec629fa66328fe8e537597a900b26",
-          "sourceAfterHash": "5dfa49099e6a7b0b7c43601063b1bcf7aa29b7ff8b64a8b1545d9b3f57ac7c4a",
-          "targetMainBefore": "bd4bd0f88b5f1079ec21df963faf35cf1a0ec629fa66328fe8e537597a900b26",
-          "workingBefore": "bd4bd0f88b5f1079ec21df963faf35cf1a0ec629fa66328fe8e537597a900b26",
-          "after": "5dfa49099e6a7b0b7c43601063b1bcf7aa29b7ff8b64a8b1545d9b3f57ac7c4a",
-          "method": "exact-canonical-copy-after-identical-target-main/source-base",
-          "old": "#17201b",
-          "new": "#383837",
-          "occurrences": 1,
-          "offsets": [
-            1144
-          ],
-          "nonColorBytesSha256": "416da511b58df03f855928ed1c71cb5f09243dfe0bd63ce32a0d3659198f7c1a",
-          "allNonColorPrivateBytesAndTokensPreserved": true,
-          "canonicalHunkSha256": "4e8b8ddc4545ca7d1193f322ad2fde494cf6e6e2cf0c1b1d3d5546dd2795ca80"
-        },
-        {
-          "file": "components/P5ProjectReview.module.css",
-          "sourceBaseHash": "acf5143d5c61ca7f08cca1e233643d05fe04dd9c8c2e870f013f6c180c4889d9",
-          "sourceAfterHash": "6074a02c6ca1a38ed903d7bf730dfa13458e7b9bb0cb9e688ee45479e8ec1af7",
-          "targetMainBefore": "acf5143d5c61ca7f08cca1e233643d05fe04dd9c8c2e870f013f6c180c4889d9",
-          "workingBefore": "acf5143d5c61ca7f08cca1e233643d05fe04dd9c8c2e870f013f6c180c4889d9",
-          "after": "6074a02c6ca1a38ed903d7bf730dfa13458e7b9bb0cb9e688ee45479e8ec1af7",
-          "method": "exact-canonical-copy-after-identical-target-main/source-base",
-          "old": "#17201b",
-          "new": "#383837",
-          "occurrences": 1,
-          "offsets": [
-            64
-          ],
-          "nonColorBytesSha256": "6c0b308a61b68b08607f34070a02465c8d82b177fb3221ca7f6e0cef516dd1b9",
-          "allNonColorPrivateBytesAndTokensPreserved": true,
-          "canonicalHunkSha256": "3f8677da22b5c1631b999c1b91b3fd65b44b8fb9508914e1a507226c03d33a76"
-        }
-      ],
-      "canonicalHunkReceipt": "evidence/charcoal-palette-cabinet-six/canonical-hunks.json",
-      "note": "Six explicitly qualified presentation files only; seven literal ink changes. Previous seven-file batch, all other hashes/provenance and target code preserved. No full sync/allowlist/guard changes."
-    }
-  ],
-  "scopeAndTotal": {
-    "date": "2026-11-16",
-    "source": "p5-home-co",
-    "files": [
-      "components/P5EstimateDetails.tsx",
-      "lib/p5/customerProjection.ts",
-      "lib/p5/estimateDocument.ts",
-      "lib/p5/estimateEmail.ts",
-      "lib/p5/estimatePdf.ts",
-      "lib/p5/presentation.ts",
-      "tests/p5-crm-brand-payload.test.ts",
-      "tests/p5-customer-privacy.test.ts",
-      "tests/p5-estimate-document.test.ts",
-      "tests/p5-estimator-flow.test.ts",
-      "tests/p5-presentation.test.ts"
-    ],
-    "note": "Customer copy carries the scope of work and one total; hunks applied to this brand's own copies."
-  },
-  "documentEstimatorLeads": {
-    "date": "2026-11-18",
-    "source": "p5-home-co",
-    "commit": "7e0338cb185e84afa3be5b1c85d0600b99d01d58",
-    "files": [
-      {
-        "file": "lib/p5/documentEstimateFigures.ts",
-        "before": null,
-        "after": "bcfb00ee4c343c8578bae359258306cdc93f3f34b19ca1870663a558da661793"
-      },
-      {
-        "file": "lib/p5/p5LeadIntake.ts",
-        "before": null,
-        "after": "622a1aa11d0e4c241e7dc1f4524836a890d4d5b208cbab950776a282f25cac16"
-      },
-      {
-        "file": "tests/p5-lead-intake.test.ts",
-        "before": null,
-        "after": "da130020d2d897a0c9121306c76d77e0c88142b4f2ffe2fdcda41ae05bef6156"
-      },
-      {
-        "file": "lib/p5/manualReview.ts",
-        "before": "e3ed20a0be818321c4f722b355c0c93e795227e18ab40388a596271fe8246c2d",
-        "after": "5ca06845c122ec946a7385673c7e7492f02adac9817ea7ab4a6e29ccc1a737f7"
-      },
-      {
-        "file": "lib/p5/submitEndpoint.ts",
-        "before": "b31ebb0613bc8d3e5b0cd11b35b693d86d43ffdc81e0ed833975346c9e26dcc7",
-        "after": "0f832f48dac5c3d47464ba6414db8f59f97269031c3e9a342f73c5ebf2d0967f"
-      }
-    ],
-    "note": "Document estimator leads: project requests and published estimates are posted to the P5 lead intake. Exactly five shared files copied byte for byte from p5-home-co at the commit above; no full sync, every other entry retained. manualReview.ts and submitEndpoint.ts were identical to the previous p5-home-co version before the copy. Brand-owned and edited here: lib/p5/intakeDeliveryRuntime.ts, lib/p5/deliveryAdapter.ts, lib/p5/intakeCrmValidation.ts, tests/p5-intake-local-crm.test.ts."
-  },
-  "pricingRelease": {
-    "source": "p5-home-co",
-    "commit": "9db2e94a73d6e99057e4714bf832fce50ca0cc1c",
-    "date": "2026-11-28",
-    "files": [
-      "lib/p5/pricingContext.ts",
-      "lib/p5/pricingReleaseScope.ts",
-      "lib/p5/pricingReleaseClient.ts",
-      "lib/p5/pricingRelease.ts",
-      "lib/p5/priceBook.ts",
-      "lib/p5/pricingCorrections.ts",
-      "lib/p5/netPricingPolicy.ts",
-      "lib/p5/pricing.ts",
-      "lib/p5/submitEndpoint.ts",
-      "lib/p5/projectCatalog.ts",
-      "lib/p5/learnedBook.ts",
-      "lib/p5/backgroundJobs.ts",
-      "lib/p5/adminEndpoint.ts"
-    ],
-    "note": "One approved pricing release. The shared engine reads the catalog and bid rules from the release in scope; this site fetches the active release from p5homeco.com (P5_PRICING_RELEASE_TOKEN) and prices from its compiled baseline until one is published. Copied on their own, not a full sync.",
-    "fixedSuperintendent": {
-      "commit": "d5120bb55c53085d1d31782ab5d8804b4aa4d3c5",
-      "date": "2026-11-29",
-      "files": [
-        "lib/p5/netPricingPolicy.ts",
-        "lib/p5/pricingRelease.ts"
-      ],
-      "note": "Owner, 29 November 2026: an hourly superintendent (01-31-02) sells at the fixed $125 an hour. Two files copied on their own."
-    }
-  },
-  "adminAppScreens": {
-    "source": "p5-home-co",
-    "commit": "b99a342d9b65a68740bc9eeb96e039d43ccb064d",
-    "note": "Estimator setup as an app screen and the line-by-line cost editor (owner, 4 December 2026). Six files copied on their own, not a full sync. The app blocks they use are in the brand-owned app/admin/p5-estimators/app-screens.css, written by p5-home-co scripts/p5-admin-app-css.mjs.",
-    "files": [
-      "app/admin/p5-estimators/page.tsx",
-      "components/P5OverheadReview.tsx",
-      "components/ProjectServiceDefaultsEditor.tsx",
-      "components/P5CostEditor.tsx",
-      "tests/p5-cost-editor.test.ts",
-      "scripts/p5-admin-pricing-browser.mjs"
-    ]
-  },
-  "estimatePdfTemplate": {
-    "source": "p5-home-co",
-    "pullRequest": 288,
-    "note": "Estimate PDFs in the template the owner approved on 4 December 2026: the customer file is the scope line by line with one price, the internal file has our cost and the client price on every line. Every page is the company letterhead with this site's own logo. Two files copied on their own, not a full sync.",
-    "files": [
-      "lib/p5/estimatePdf.ts",
-      "lib/p5/adminEstimate.ts"
-    ]
-  },
-  "cabinetPricingReset": {
-    "source": "p5-home-co",
-    "commit": "bd492d7cc9e5bfc00138ddc2eb8e618222d12095",
-    "pullRequests": [
-      290,
-      291
-    ],
-    "date": "2026-12-05",
-    "files": [
-      {
-        "file": "lib/p5/netPricingPolicy.ts",
-        "before": "07bf8a84fff54000b937dff0887cf214dc5e8c0d0fb51172725c4f01d1a51e42",
-        "after": "b0233d6b23fb657f258c7eaf5db582631558af60fe87df068d03d863dfd81bd6"
-      },
-      {
-        "file": "lib/p5/pricingRelease.ts",
-        "before": "eabbd915398539e8d8201baaf292e7674c5ffcd3625fc03a7c6f9c81406e2088",
-        "after": "6ddcd711ff3a13877e683c60d1e11c21bc122020e378e9510d89d880deb942bb"
-      },
-      {
-        "file": "lib/p5/approvedQuote.ts",
-        "before": null,
-        "after": "7d7e4fecb2f2f521f84245872cefbb295bb418e855b04102983d6f076afc1ad0"
-      },
-      {
-        "file": "lib/p5/pricingWorkbook.ts",
-        "before": null,
-        "after": "1e289d637569ea9c2b9b7424257e953e414d19b17933eb17e82583bad38da551"
-      },
-      {
-        "file": "components/P5CostEditor.tsx",
-        "before": "79caad5618e1c2f86eda7d66a7856beeb71ec420ee3e332fa4771a61a66d1498",
-        "after": "475b665a619ae8d5f554e9a6d6de20f34318bcdb7c331eb9b9ad0d7e90b6d24c"
-      },
-      {
-        "file": "tests/p5-planning-books.test.ts",
-        "before": "318185d45bb8dfdca306998aac136ef8684de0b7707735f0c465382d0cc62897",
-        "after": "290eb1c757bca19d12cec13fc1980e94464cee942a56043ee05eb917e8a4500d"
-      },
-      {
-        "file": "tests/pricing-release.test.ts",
-        "before": null,
-        "after": "1099c8f1c22984b4aee4a5af7c0bad486c861dd6d127c80f26ae53d12a681fd3"
-      },
-      {
-        "file": "tests/approved-quote.test.ts",
-        "before": null,
-        "after": "d5f81343d513f2a0c7515b31778c4a59d18d816390ae77b486bb81c4bc7bd10a"
-      }
-    ],
-    "note": "Cabinet pricing engine reset, owner, 4 December 2026. Eight files copied byte for byte from p5-home-co bd492d7 (pull requests 290 and 291 are in that commit). Not a full sync: every other shared file and provenance entry stays. A published release still prices the job. Compiled cabinet defaults apply only when no release is in scope. The hourly superintendent stays the fixed $125, owner, 29 November 2026. The cost book was already identical and was not written again. Not copied, because this site does not hold them: the instant estimator group cards (app/lib/estimator/flows.ts, components/estimator/GuidedEstimator.tsx, tests/guided-estimator.test.ts), the p5homeco.com pricing review screen (app/scopes/_components/JobPricingTerms.tsx), and tests/p5-net-pricing-policy.test.ts plus tests/pricing-release-runtime.test.ts, which import that estimator.",
-    "localAdjustment": {
-      "file": "scripts/test-p5-workflow.mts",
-      "before": "ab9fa45f4d5125a045fda8f29e02785488e566114c3346e52153951114958c69",
-      "after": "5ce36fd299bd0bb0cfcba8b333a17c5607860b39ba4cea305b8b90ada1f8d948",
-      "reason": "The canonical script still expects 30 percent when the brand's first service is a cabinet service. On p5homeco.com that service is handyman, so the branch never runs. This site's first service is cabinet-product, and the approved reset prices it at 20 percent. The expectation was changed from .30 to .20. No engine file was edited."
-    }
-  },
-  "failClosedCompiledBook": {
-    "source": "p5-home-co",
-    "commit": "fe124a30f63bc70a98a98316064b484c708cba10",
-    "pullRequest": 292,
-    "date": "2026-12-05",
-    "note": "Shared lib/p5 copied byte for byte from p5-home-co fe124a30, except brand-owned files. compiledBookAllowed prices from the compiled book only when P5_COMPILED_BOOK=test, NODE_TEST_CONTEXT, or NODE_ENV is development or test. Otherwise a missing release is Call for pricing. Owner, 4 December 2026, t2199u. The cost book amounts were not changed. The hourly superintendent stays the fixed $125, owner, 29 November 2026. lib/p5/pricing/div90Composition.ts is new and is required by the workbook compiler."
+    "tests/p5-work-recovery.test.ts": "ef035f0257de7b9ddb4f8736044a72276a90d5599866587542f229db30debfdb"
   }
 }

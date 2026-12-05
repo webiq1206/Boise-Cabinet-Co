@@ -13,9 +13,12 @@ const ROOTS = ["app", "components", "shared", "data"];
 /** Customer answer copy that lives outside those roots. */
 const EXTRA_FILES = ["lib/phase1Answers.ts"];
 const MONEY = /\$\s?\d[\d,]*(?:\.\d+)?(?:\s?[kKmM])?/g;
-/** Staff screens that state the owner rate or company overhead, not a customer price. */
+/** Staff screens that state the owner rate, company overhead, or a shared
+ * planning assumption. ProjectServiceEditor is copied byte for byte with the
+ * shared engine, so its unit basis stays in that file. */
 const ALLOW_FILES = new Set([
   "components/ProjectServiceDefaultsEditor.tsx",
+  "components/ProjectServiceEditor.tsx",
   "components/P5OverheadReview.tsx",
   "components/consultation/ConsultationFields.tsx",
 ]);

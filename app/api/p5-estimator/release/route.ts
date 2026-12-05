@@ -2,10 +2,10 @@ import {NET_POLICY_VERSION} from "@/lib/p5/netPricingPolicy";
 import {estimatorModelConfiguration} from '@/lib/p5/modelPolicy';
 import {ESTIMATOR_VERSION,estimatorRelease} from '@/lib/p5/version';
 import {priceBookSummary} from '@/lib/p5/priceBook';
+import {sitePricing,sitePricingHealth} from '@/lib/p5/pricingReleaseClient';
 import {scopeModelSetting} from '@/lib/p5/extraction';
 import {readLearnedLines} from '@/lib/p5/learnedBook';
 import {query} from '@/lib/p5/database';
-import {sitePricing, sitePricingHealth} from '@/lib/p5/pricingReleaseClient';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 /** Counts only: which pricing data this deployment holds. No rates, amounts or names. */
@@ -18,23 +18,10 @@ async function policySummary(){
   }catch{return {present:null};}
 }
 export async function GET(){
+  // priceBookSummary only sees a release after one has been loaded into this process.
+  await sitePricing();
   const book=process.env.P5_PRICE_BOOK==='off'?{off:true}:priceBookSummary();
   const reader=scopeModelSetting();
-  const release=await sitePricing();
-  const health=sitePricingHealth();
-  const live=release.source==="fetched"||release.source==="published";
-  return Response.json({
-    version:ESTIMATOR_VERSION,
-    bidPricingVersion:NET_POLICY_VERSION,
-    ...estimatorRelease(),
-    pricingRelease:live?{version:release.version,digest:release.digest,source:release.source}:{version:null,digest:null,source:release.source},
-    pricingAvailable:live,
-    customerMessage:live?null:"Call for pricing",
-    pricingHealth:health,
-    policy:await policySummary(),
-    priceBook:book,
-    modelPolicy:estimatorModelConfiguration(),
-    scopeReader:{model:reader.model,source:reader.source,ignored:reader.ignored||null},
-    learnedBookLines:(await readLearnedLines()).length,
-  },{headers:{'cache-control':'no-store'}});
+  // bidPricingVersion stays the field name. It is the estimator formula label, not the pricing release.
+  return Response.json({version:ESTIMATOR_VERSION,bidPricingVersion:NET_POLICY_VERSION,estimatorFormula:NET_POLICY_VERSION,...estimatorRelease(),policy:await policySummary(),priceBook:book,pricingRelease:sitePricingHealth(),modelPolicy:estimatorModelConfiguration(),scopeReader:{model:reader.model,source:reader.source,ignored:reader.ignored||null},learnedBookLines:(await readLearnedLines()).length},{headers:{'cache-control':'no-store'}});
 }
