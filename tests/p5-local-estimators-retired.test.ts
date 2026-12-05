@@ -30,7 +30,6 @@ const RETIRED_SCREENS = [
   "components/estimate/EstimateCalculatorWizard",
   "components/estimate/LazyEstimateCalculatorWizard",
   "components/estimate/EstimateResultPanel",
-  "components/approved/KitchenPlanningRange",
 ];
 
 /** The engine's own files and the retired screens may import each other. */
@@ -118,6 +117,16 @@ test("the request route drops a posted planning range and sends no estimate to p
   assert.equal(/consultationSiteEstimate/.test(route), false, "no structured estimate is built for p5");
   const bridgeCall = route.slice(route.lastIndexOf("forwardConsultationToP5Intake("));
   assert.equal(/^\s*estimate:(?!\s*undefined)/m.test(bridgeCall.slice(0, bridgeCall.indexOf("after(() => pending)"))), false);
+});
+
+test("the chat probe is availability only and carries no price", async () => {
+  const { GET } = await import("../app/api/assistant/chat/route.ts");
+  const response = await GET();
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.deepEqual(Object.keys(body), ["available"]);
+  assert.equal(typeof body.available, "boolean");
+  assert.equal(JSON.stringify(body).includes("$"), false);
 });
 
 test("the assistant has no pricing tool and points to the instant estimate", async () => {

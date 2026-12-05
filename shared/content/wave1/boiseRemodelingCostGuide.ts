@@ -12,26 +12,26 @@ const sections: ContentSection[] = [
   {
     h2: 'Typical custom cabinet cost ranges by project type in Boise',
     paragraphs: [
-      'The table below reflects 2026 planning ranges we use with homeowners in consultations, for cabinetry supplied and installed. Your home, linear footage, door style, and interior accessories will move you within or beyond these bands; the next section lists what a range includes.',
+      'The table below is the instant estimator, for cabinetry supplied and installed. A kitchen figure is a small Essential kitchen through a large Luxury kitchen: existing cabinets removed, no island, no countertops, and an address entered. A vanity figure is a single Essential vanity or a double Signature vanity, with the old vanity removed. A built-in figure is an 8 ft Essential closet through a Luxury media wall. Whole-home, outdoor, and luxury multi-room work is priced in design.',
     ],
     table: {
       className: 'cost-table',
       headers: ['Project type', 'Typical planning range', 'Typical timeline'],
       rows: [
-        ['Kitchen cabinets (full)', '$15,000 – $45,000+', '6 – 14 weeks'],
-        ['Bathroom vanity (guest)', '$3,500 – $12,000', '3 – 6 weeks'],
-        ['Bathroom vanity (master)', '$8,000 – $25,000+', '4 – 10 weeks'],
-        ['Whole-home cabinet package', '$40,000 – $120,000+', '8 – 20 weeks'],
-        ['Built-ins & closet systems', '$3,000 – $35,000+', '4 – 12 weeks'],
-        ['Outdoor kitchen cabinets', '$8,000 – $30,000+', '6 – 12 weeks'],
-        ['Luxury custom cabinetry', '$50,000 – $150,000+', '10 – 24 weeks'],
+        ['Kitchen cabinets (full)', '{{price:kitchen-span}}', '6 to 14 weeks'],
+        ['Bathroom vanity (guest)', '{{price:vanity-single-essential}}', '3 to 6 weeks'],
+        ['Bathroom vanity (master)', '{{price:vanity-double-signature}}', '4 to 10 weeks'],
+        ['Whole-home cabinet package', 'Priced room by room', '8 to 20 weeks'],
+        ['Built-ins and closet systems', '{{price:builtins-span}}', '4 to 12 weeks'],
+        ['Outdoor kitchen cabinets', 'Priced in design', '6 to 12 weeks'],
+        ['Luxury custom cabinetry', 'Priced in design', '10 to 24 weeks'],
       ],
     },
   },
   {
     h2: 'What the planning ranges include and exclude',
     paragraphs: [
-      'Every range on our site is for cabinetry. The kitchen range assumes about 24 feet of base cabinets, 18 feet of wall cabinets and one tall cabinet. Optional items are priced only when your scope includes them.',
+      'Every range on our site is for cabinetry from the instant estimator. A kitchen is a small, medium, or large kitchen with standard uppers. A vanity is a single, double, or 5 ft custom or floating vanity. A built-in is an 8 ft wall, or a media wall. Optional items are priced only when your scope includes them.',
     ],
     table: {
       className: 'cost-table',
@@ -67,12 +67,12 @@ const sections: ContentSection[] = [
       className: 'cost-table',
       headers: ['Project type', 'Midpoint installed (2026)', 'Per linear foot note'],
       rows: [
-        ['Kitchen cabinets (full)', '~$28,000', '$450–$900/LF for base + wall runs'],
-        ['Bathroom vanity (guest)', '~$6,500', 'Per vanity, not LF'],
-        ['Bathroom vanity (master)', '~$14,000', 'Double vanity + tower common'],
-        ['Whole-home cabinet package', '~$72,000', 'Coordinated finish program'],
-        ['Built-ins / closet (single room)', '~$9,300', 'About 10 ft of built-ins with uppers'],
-        ['Outdoor kitchen cabinets', '~$16,000', 'Weather-rated construction'],
+        ['Kitchen cabinets (full)', '{{price:kitchen-medium-signature}}', '{{price:kitchen-medium-signature-perft}} per foot of base on a medium Signature kitchen'],
+        ['Bathroom vanity (guest)', '{{price:vanity-single-essential}}', 'Single vanity, not per foot'],
+        ['Bathroom vanity (master)', '{{price:vanity-double-signature}}', 'Double vanity, old vanity removed'],
+        ['Whole-home cabinet package', 'Priced room by room', 'Coordinated finish program'],
+        ['Built-ins / closet (single room)', '{{price:builtins-closet-essential}}', '8 ft Essential closet'],
+        ['Outdoor kitchen cabinets', 'Priced in design', 'Weather-rated construction'],
       ],
     },
   },
@@ -83,7 +83,7 @@ const sections: ContentSection[] = [
       'Preview a common door and finish pairing from our catalog:',
       '[[catalog door modern-shaker]]',
       '[[catalog finish woodgrain-canyon-oak]]',
-      'Countertops, appliances, and plumbing are typically coordinated separately; we guide rough-in and cabinet openings but do not supply stone or appliances. Budget those separately, often $8,000–$25,000 for a full appliance suite in 2026.',
+      'Countertops, appliances, and plumbing are typically coordinated separately; we guide rough-in and cabinet openings but do not supply stone or appliances. Budget a full appliance suite separately, often $8,000 to $25,000 in 2026.', // hardcoded-price-allow: appliance suite, not a cabinet price
       'Read our dedicated article: <a href="/blog/custom-kitchen-cabinet-cost">How much do custom kitchen cabinets cost?</a>. Explore <a href="/cabinets/kitchen">kitchen cabinet catalog</a> and <a href="/guides/boise-kitchen-cabinet-guide">Boise kitchen cabinet guide</a>.',
     ],
   },
@@ -126,12 +126,12 @@ const sections: ContentSection[] = [
     ],
     table: {
       className: 'cost-table',
-      headers: ['Project context (2026)', 'Planning $/LF (cabinet boxes + install)'],
+      headers: ['Project context', 'Preliminary range'],
       rows: [
-        ['Stock / builder-grade replacement', '$250 – $450'],
-        ['Value kitchen package', '$450 – $750+'],
-        ['Custom kitchen', '$750 – $1,200+'],
-        ['Built-in wall (entertainment / office)', '$675 – $1,200+'],
+        ['8 ft Essential closet', '{{price:builtins-closet-essential}}'],
+        ['Value kitchen package', '$450 to $750 or more'], // hardcoded-price-allow: published statistic, not a P5 price
+        ['Custom kitchen', '$750 to $1,200 or more'], // hardcoded-price-allow: published statistic, not a P5 price
+        ['Built-in wall (entertainment / office)', '$675 to $1,200 or more'], // hardcoded-price-allow: published statistic, not a P5 price
       ],
     },
   },
@@ -250,7 +250,7 @@ const sections: ContentSection[] = [
 export const BOISE_REMODELING_COST_GUIDE_HTML = buildSectionsHtml(sections);
 
 export const BOISE_REMODELING_COST_QUICK_ANSWER =
-  'Treasure Valley custom cabinets in 2026 typically range from about $4,000 for a small vanity refresh to $120,000+ for whole-home packages, with most full kitchens between $15,000 and $45,000 and master vanities from $8,000 to $25,000+. Ranges cover cabinetry supplied and installed; countertops, demolition, haul-away of old cabinets and other trades are separate. Exact cost depends on linear footage, door style, interior accessories, install complexity, and shop lead times, not national averages.';
+  'Treasure Valley custom cabinets start at {{price:vanity-from}} for a single Essential vanity with the old vanity removed. Most full kitchens fall between {{price:kitchen-span}}: a small Essential kitchen through a large Luxury kitchen, existing cabinets removed, no island, no countertops, and an address entered. A double Signature vanity is {{price:vanity-double-signature}}. Whole-home packages are priced room by room. Ranges cover cabinetry supplied and installed; countertops, demolition, haul-away beyond the stated removal, and other trades are separate. Exact cost depends on size, door style, interior accessories, install complexity, and shop lead times.';
 
 export const BOISE_REMODELING_COST_TAKEAWAYS = [
   'Use planning ranges by room type, not a single $/LF number for every cabinet project.',

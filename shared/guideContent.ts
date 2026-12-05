@@ -47,7 +47,7 @@ const costPillarFaqs = [
   {
     question: 'How much do custom kitchen cabinets cost in Boise?',
     answer:
-      'Most Treasure Valley kitchen cabinet packages plan from roughly $15,000–$45,000+ for value cabinet lines and higher for fully custom layouts, depending on linear footage, door style, and interior accessories.',
+      'Most Treasure Valley kitchen cabinet packages plan from {price:kitchen-from} for a small Essential kitchen and up through {price:kitchen-span}. That range is a small Essential kitchen through a large Luxury kitchen: existing cabinets removed, no island, no countertops, and an address entered.',
   },
   {
     question: 'What affects custom cabinet pricing the most?',
@@ -77,7 +77,7 @@ const costPillarFaqs = [
   {
     question: 'How much do bathroom vanity cabinets cost in Boise?',
     answer:
-      'Single-vanity packages often plan from roughly $2,500–$8,000+; double vanities and linen storage increase investment. Finish and drawer interior selections matter.',
+      'A single Essential vanity with the old vanity removed starts at {price:vanity-from}. That range is a single Essential vanity through a 5 ft floating Luxury vanity, with the old vanity removed.',
   },
   {
     question: 'What does a whole-home cabinet package cost?',
@@ -280,7 +280,7 @@ const GUIDE_PAGE_SOURCES: GuidePageData[] = [
       {
         question: 'How much do kitchen cabinets cost in Boise?',
         answer:
-          'Plan on roughly $15,000–$45,000+ for most Boise kitchen cabinet packages. Linear footage and the collection you pick move the number, and the cabinet cost guide breaks it down further.',
+          'Plan on {price:kitchen-span} for Boise kitchen cabinet packages. That range is a small Essential kitchen through a large Luxury kitchen: existing cabinets removed, no island, no countertops, and an address entered. The cabinet cost guide breaks the same ranges down by size.',
       },
       {
         question: 'What Boise neighborhoods do you serve?',

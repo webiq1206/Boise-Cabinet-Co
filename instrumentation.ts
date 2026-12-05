@@ -1,4 +1,10 @@
 export async function register() {
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    // Resolve the published release before the first price. A failure must not take the process down.
+    void import("./instrumentation-node")
+      .then((node) => node.warmPublishedPricing())
+      .catch((error) => console.error("[pricing-release] warmup failed:", error));
+  }
   if (process.env.NEXT_RUNTIME === "nodejs" && process.env.NODE_ENV === "production") {
     void import('./lib/p5/backgroundJobs').then(m=>m.bootEstimatorWorker()).catch(()=>console.error('[p5-worker] Startup deferred; estimator requests can resume saved work.'));
     const dbUrl =

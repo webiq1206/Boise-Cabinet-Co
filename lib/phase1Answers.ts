@@ -74,7 +74,7 @@ const ROOMS: Record<string, Phase1Answer> = {
   kitchen: {
     heading: "Kitchen cabinets in Boise, Idaho",
     paragraph:
-      "Kitchen cabinets in Boise, designed around how you cook. Boise Cabinet Co plans base runs, uppers, pantries, and panels to your layout, installed by our team or a qualified partner we manage. Free in-home design consultation. Most full kitchens we install plan at $15,000 to $45,000+ (2026). " + REGISTERED_INSURED + ".",
+      "Kitchen cabinets in Boise, designed around how you cook. Boise Cabinet Co plans base runs, uppers, pantries, and panels to your layout, installed by our team or a partner we manage. Free in-home design consultation. Small Essential through large Luxury, cabinets removed and no island: {{price:kitchen-span}}. " + REGISTERED_INSURED + ".",
     faqs: [
       {
         question: "What boxes do Boise Cabinet Co kitchen cabinets use?",

@@ -1,4 +1,5 @@
 import { localAlt } from '@/shared/localAlt';
+import { KitchenPlanningRange } from "@/components/approved/KitchenPlanningRange";
 import { AboveFoldActions } from "@/components/marketing/AboveFoldActions";
 import { KitchenCabinetsQuoteForm } from "@/components/marketing/KitchenCabinetsQuoteForm";
 import { InteriorHero,InteriorPage } from '@/components/approved/InteriorLayout';
@@ -34,6 +35,7 @@ CATALOG_CONTENT,
 ROOM_CATEGORIES,
 getRoomBySlug,
 } from "@/shared/catalog";
+import { applyPublishedPrices } from "@/lib/publishedScenario";
 import { getRoomFaqs } from "@/shared/catalog/roomFaqs";
 import { roomSeo,sentenceStart } from "@/shared/catalog/roomSeo";
 import { ROOM_PILLAR_GUIDES } from "@/shared/catalog/roomPillarGuides";
@@ -119,8 +121,9 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
 
   const roomCopy = bot05Room(room.slug);
   const seo = roomSeo(room);
-  const phaseAnswer = roomCopy ? undefined : phase1RoomAnswer(room.slug);
-  const roomFaqs = roomCopy?.faqs ?? getRoomFaqs(room);
+  const rawPhase = roomCopy ? undefined : phase1RoomAnswer(room.slug);
+  const phaseAnswer = rawPhase ? await applyPublishedPrices(rawPhase) : undefined;
+  const roomFaqs = await applyPublishedPrices(roomCopy?.faqs ?? getRoomFaqs(room));
   const faqs = [...roomFaqs, ...(phaseAnswer?.faqs ?? [])];
   const pillarGuide = ROOM_PILLAR_GUIDES[room.slug];
   // The hero keeps the first sentence; the rest of its copy, the BOT-05 subhead
@@ -278,6 +281,8 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
                   .
                 </p>
               ) : null}
+              {room.slug === "kitchen" ? <KitchenPlanningRange scenario="wholeKitchen" /> : null}
+              {room.slug === "bathroom" ? <KitchenPlanningRange scenario="vanity" /> : null}
               {estimatorProject ? (
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                   <Button variant="brandOutline" asChild>

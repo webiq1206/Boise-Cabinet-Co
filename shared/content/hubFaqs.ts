@@ -6,7 +6,7 @@ export function getHubPillarFaqs(hubSlug: string): Array<{ question: string; ans
       {
         question: 'How much do kitchen cabinets cost in Boise?',
         answer:
-          'Most Treasure Valley kitchen cabinet projects plan between roughly $15,000 and $45,000+ for cabinetry supplied and installed in 2026, depending on line, door style, interior accessories, and linear footage. Countertops, demolition, haul-away and other trades are separate.',
+          'Most Treasure Valley kitchen cabinet projects fall between {price:kitchen-span} for cabinetry supplied and installed. That range is a small Essential kitchen through a large Luxury kitchen: existing cabinets removed, no island, no countertops, and an address entered. Countertops, demolition, haul-away and other trades are separate.',
       },
       {
         question: 'How long does a kitchen cabinet project take?',
@@ -48,7 +48,7 @@ export function getHubPillarFaqs(hubSlug: string): Array<{ question: string; ans
       {
         question: 'How much do bathroom vanities cost in Meridian or Boise?',
         answer:
-          'Single vanity refreshes often plan $2,500 to $8,000 for cabinetry. Double vanities with custom storage and mirrors commonly reach $6,000 to $18,000+ before tops and plumbing (2026).',
+          'A single Essential vanity with the old vanity removed is {price:vanity-single-essential}. A double Signature vanity is {price:vanity-double-signature}. Tops and plumbing are separate. That range is a single Essential vanity through a 5 ft floating Luxury vanity, with the old vanity removed.',
       },
       {
         question: 'What should I plan for a floating vanity?',
@@ -90,7 +90,7 @@ export function getHubPillarFaqs(hubSlug: string): Array<{ question: string; ans
       {
         question: 'How much do built-ins and closet systems cost in Boise?',
         answer:
-          'Reach-in closets often plan $1,500 to $5,000. Full wall units, mudroom lockers, and pantry systems commonly run $4,000 to $25,000+ depending on size and finish (2026, installed).',
+          'An 8 ft Essential closet is {price:builtins-closet-essential}. That range is an 8 ft Essential closet through a Luxury media wall.',
       },
       {
         question: 'What rooms benefit most from custom built-ins?',
@@ -132,7 +132,7 @@ export function getHubPillarFaqs(hubSlug: string): Array<{ question: string; ans
       {
         question: 'How much does whole-home cabinetry cost in the Treasure Valley?',
         answer:
-          'Multi-room programs often plan $40,000 to $120,000+ installed in 2026, depending on room count, line, and finish consistency across spaces.',
+          'Multi-room programs are priced room by room with the instant estimate. Room count, line, and finish consistency are set in design.',
       },
       {
         question: 'Should I order cabinets room by room or as one program?',

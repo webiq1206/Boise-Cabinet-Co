@@ -120,12 +120,12 @@ test('mock: a non-CRM channel, a request nobody can be reached about, a syntheti
   assert.equal(validateIntakeLocalCrm(envelope({...s,contact:{...s.contact,email:'',phone:''}})),'contact-review');
   assert.equal(validateIntakeLocalCrm({...envelope(s),leadKey:intakeLeadKey(`${site}:00000000-0000-4000-8000-000000000000`)}),'payload-review');
   assert.equal(validateIntakeLocalCrm({...envelope(s),request:undefined}),'payload-review');
-  // A synthetic QA request never becomes a live lead, whatever the QA mailbox setting says.
+  // A [QA] name is a real request on this path. Only a customer email to @example.invalid is skipped later.
   const qa={...s,contact:{...s.contact,name:'[QA] Fictional Person',email:'fictional@unapproved.invalid'}};
   const previous=process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;
   try{
-    delete process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;assert.equal(validateIntakeLocalCrm(envelope(qa)),'synthetic-suppressed');
-    process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST='fictional@unapproved.invalid';assert.equal(validateIntakeLocalCrm(envelope(qa)),'synthetic-suppressed');
+    delete process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;assert.equal(validateIntakeLocalCrm(envelope(qa)),null);
+    process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST='fictional@unapproved.invalid';assert.equal(validateIntakeLocalCrm(envelope(qa)),null);
   }finally{if(previous===undefined)delete process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST;else process.env.SYNTHETIC_QA_EMAIL_ALLOWLIST=previous;}
 });
 
@@ -145,10 +145,14 @@ test('the runtime crm channel is the P5 lead transport, and it is crm-disabled w
     assert.equal(await crm.readiness(s),'crm-disabled');
     await assert.rejects(crm.send(envelope(s)),/^Error: crm-disabled$/);
   });
-  for(const value of ['off','ON','true','1',''])await withRuntime({P5_CRM_DELIVERY:value,P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
+  for(const value of ['off','true','1',''])await withRuntime({P5_CRM_DELIVERY:value,P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
     assert.equal(await crm.readiness(s),'crm-disabled',`P5_CRM_DELIVERY=${JSON.stringify(value)}`);
     await assert.rejects(crm.send(envelope(s)),/^Error: crm-disabled$/);
+  });
+  await withRuntime({P5_CRM_DELIVERY:'ON',P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
+    const {crm}=await runtimeIntakeTransports();
+    assert.equal(await crm.readiness(s),null,'the switch is the word on, in any letter case');
   });
   assert.equal(guard.calls.length,0,'nothing was posted while the channel was off');
 });
@@ -159,8 +163,8 @@ test('with the variable on, only requests saved since the lead system began are 
   await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
     assert.equal(await crm.readiness(fresh),null);
-    assert.equal(await crm.readiness(old),'crm-disabled','an older request the team already answered stays out');
-    await assert.rejects(crm.send(envelope(old)),/^Error: crm-disabled$/);
+    assert.equal(await crm.readiness(old),'crm-before-cutoff','an older request the team already answered stays out');
+    await assert.rejects(crm.send(envelope(old)),/^Error: crm-before-cutoff$/);
   });
   await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:'2026-11-01T00:00:00.000Z'},guard.fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
@@ -207,7 +211,7 @@ test('brand routing: the request is filed under its primary team, wherever on th
   }
 });
 
-test('a refused or failed request post throws a short error, and a synthetic request is never posted',async()=>{
+test('a refused or failed request post throws a short error, and a [QA] request is posted with its marker',async()=>{
   const sent=envelope(snapshot(ownService)),secret='SECRET-RESPONSE-BODY customer@example.invalid';
   const cases:[string,()=>Response,RegExp][]=[
     ['refused',()=>new Response(secret,{status:500}),/^P5 intake refused the project request \(HTTP 500\)$/],
@@ -223,13 +227,15 @@ test('a refused or failed request post throws a short error, and a synthetic req
     assert.ok(!error.message.includes('SECRET')&&!error.message.includes('@'),name);
     assert.equal(calls.length,1,`${name}: one post, never a second inside one send`);
   }
-  const guard=never(),qa=snapshot(ownService,{contact:{name:'[QA] Fictional Person',email:'customer@example.invalid',phone:'',preferredContact:'email'}});
-  await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:undefined},guard.fetcher,async()=>{
+  const {calls,fetcher}=fakeFetch(),qa=snapshot(ownService,{contact:{name:'[QA] Fictional Person',email:'customer@example.invalid',phone:'',preferredContact:'email'}});
+  await withRuntime({P5_CRM_DELIVERY:'on',P5_REQUEST_LEADS_SINCE:undefined},fetcher,async()=>{
     const {crm}=await runtimeIntakeTransports();
-    await assert.rejects(crm.send(envelope(qa)),/^Error: synthetic-suppressed$/);
+    const posted=envelope(qa);
+    assert.equal(await crm.send(posted),`p5-intake:${posted.leadKey}`);
     await assert.rejects(crm.send(envelope(snapshot(ownService),'team')),/^Error: payload-review$/);
   });
-  assert.equal(guard.calls.length,0);
+  assert.equal(calls.length,1);
+  assert.equal(JSON.parse(String(calls[0].init.body)).name,'[QA] Fictional Person');
 });
 
 // ---------------------------------------------------------------------------

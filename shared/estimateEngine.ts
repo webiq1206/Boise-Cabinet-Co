@@ -134,15 +134,17 @@ export const PROJECT_PRICING: Record<
     roi: number;
   }
 > = {
-  kitchen: { perUnitLow: 414.13, perUnitHigh: 698.31, upperPerUnitLow: 285.61, upperPerUnitHigh: 485.52, roi: 72 },
-  bathroom: { perUnitLow: 880.00, perUnitHigh: 1320.00, upperPerUnitLow: 0, upperPerUnitHigh: 0, roi: 68 },
-  laundry: { perUnitLow: 462.00, perUnitHigh: 720, upperPerUnitLow: 330.00, upperPerUnitHigh: 506.00, roi: 62 },
+  // Rates removed (owner, 4 December 2026): this retired engine must not hold a price.
+  // The published release on p5homeco.com is the only price. Zeros keep the project keys.
+  kitchen: { perUnitLow: 0, perUnitHigh: 0, upperPerUnitLow: 0, upperPerUnitHigh: 0, roi: 0 },
+  bathroom: { perUnitLow: 0, perUnitHigh: 0, upperPerUnitLow: 0, upperPerUnitHigh: 0, roi: 0 },
+  laundry: { perUnitLow: 0, perUnitHigh: 0, upperPerUnitLow: 0, upperPerUnitHigh: 0, roi: 0 },
   // Price the mudroom bench and wall cabinets separately. For office runs, split the desk-and-uppers package into its base and wall components.
-  mudroom: { perUnitLow: 407.00, perUnitHigh: 616.00, upperPerUnitLow: 550.00, upperPerUnitHigh: 770.00, roi: 58 },
-  "home-office": { perUnitLow: 627.39, perUnitHigh: 834.48, upperPerUnitLow: 285.61, upperPerUnitHigh: 485.52, roi: 55 },
-  entertainment: { perUnitLow: 847.00, perUnitHigh: 1320.00, upperPerUnitLow: 285.61, upperPerUnitHigh: 485.52, roi: 58 },
-  "built-ins": { perUnitLow: 847.00, perUnitHigh: 1320.00, upperPerUnitLow: 285.61, upperPerUnitHigh: 485.52, roi: 60 },
-  pantry: { perUnitLow: 550.00, perUnitHigh: 880.00, upperPerUnitLow: 0, upperPerUnitHigh: 0, roi: 56 },
+  mudroom: { perUnitLow: 0, perUnitHigh: 0, upperPerUnitLow: 0, upperPerUnitHigh: 0, roi: 0 },
+  "home-office": { perUnitLow: 0, perUnitHigh: 0, upperPerUnitLow: 0, upperPerUnitHigh: 0, roi: 0 },
+  entertainment: { perUnitLow: 0, perUnitHigh: 0, upperPerUnitLow: 0, upperPerUnitHigh: 0, roi: 0 },
+  "built-ins": { perUnitLow: 0, perUnitHigh: 0, upperPerUnitLow: 0, upperPerUnitHigh: 0, roi: 0 },
+  pantry: { perUnitLow: 0, perUnitHigh: 0, upperPerUnitLow: 0, upperPerUnitHigh: 0, roi: 0 },
 };
 
 /** Door style premium, keyed by door style id. */
@@ -894,38 +896,14 @@ export function normalizeSelections(sel: EstimateSelections): EstimateSelections
 
 /** Compiled by P5 p5-planning-unit-sells.mts, ordinary installed pricing. */
 export const cabinetPlanningSell: Record<ProjectType,readonly [number,number]> = {
-  "kitchen": [
-    414.13,
-    285.61
-  ],
-  "bathroom": [
-    880,
-    0
-  ],
-  "laundry": [
-    462,
-    330
-  ],
-  "pantry": [
-    550,
-    0
-  ],
-  "mudroom": [
-    693,
-    0
-  ],
-  "home-office": [
-    913,
-    0
-  ],
-  "entertainment": [
-    847,
-    285.61
-  ],
-  "built-ins": [
-    847,
-    285.61
-  ]
+  "kitchen": [0, 0],
+  "bathroom": [0, 0],
+  "laundry": [0, 0],
+  "pantry": [0, 0],
+  "mudroom": [0, 0],
+  "home-office": [0, 0],
+  "entertainment": [0, 0],
+  "built-ins": [0, 0]
 };
 
 export function calculateEstimate(
@@ -936,6 +914,8 @@ export function calculateEstimate(
   // Return null so the UI shows the "make your selections" prompt instead of a
   // fabricated range, and nothing is stored for the consultation form.
   if (!isPriceable(selections)) return null;
+  // Retired (owner, 29 November 2026). Do not compute a price from numbers in this file.
+  return null;
   const sel = normalizeSelections(selections);
   const project = sel.project as ProjectType;
   const pricing = PROJECT_PRICING[project];
@@ -968,7 +948,7 @@ export function calculateEstimate(
     /* Nothing specified yet: return the rate band itself. Taken directly rather
        than through the identity below, because `sqrt(lo*hi) / sqrt(hi/lo)` is
        `lo` only in exact arithmetic - in floating point it lands a fraction
-       either side, which is enough to flip a price sitting exactly on a $50
+       either side, which is enough to flip a price sitting exactly on a rounding
        rounding boundary. */
     priceLow = roundPrice(rawLow);
     priceHigh = roundPrice(rawHigh);
@@ -1229,10 +1209,10 @@ export function buildConsultationEstimatePayload(
   };
 }
 
-/** Formats an estimate price range like "$28k to $42k" for compact display. */
+/** The retired engine has no price to format. */
 export function formatEstimateRangeShort(
-  priceLow: number,
-  priceHigh: number,
+  _priceLow: number,
+  _priceHigh: number,
 ): string {
-  return `$${Math.round(priceLow / 1000)}k to $${Math.round(priceHigh / 1000)}k`;
+  return "Call for pricing";
 }

@@ -71,7 +71,7 @@ export interface EstimateRecord {
   capturedAt: string;
   rangeLow: number;
   rangeHigh: number;
-  /** The range exactly as the homeowner saw it, e.g. "$28k to $41k". */
+  /** The range exactly as the homeowner saw it. */
   rangeFormatted: string;
   confidenceLabel: string;
   confidencePercent: number;

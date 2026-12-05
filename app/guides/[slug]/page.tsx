@@ -16,6 +16,7 @@ getBlogHeroImage,
 getBlogImageAlt,
 } from '@/shared/blogImages';
 import { getHubBySlug,guidePath } from '@/shared/contentHubs';
+import { applyPublishedPrices } from '@/lib/publishedScenario';
 import { GUIDE_PAGES,getGuideBySlug } from '@/shared/guideContent';
 import fs from 'fs';
 import { Metadata } from 'next';
@@ -32,7 +33,8 @@ export async function generateMetadata(
   }
 ): Promise<Metadata> {
   const params = await props.params;
-  const guide = getGuideBySlug(params.slug);
+  const found = getGuideBySlug(params.slug);
+  const guide = found ? await applyPublishedPrices(found) : undefined;
   if (!guide) return withBrandPageMetadata(await ({ title: 'Guide Not Found' }), "/guides/[slug]");
 
   const rawTitle = guide.seoTitle || guide.title;
@@ -85,8 +87,9 @@ function formatDate(dateString: string): string {
 
 export default async function GuidePage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
-  const guide = getGuideBySlug(params.slug);
-  if (!guide) notFound();
+  const found = getGuideBySlug(params.slug);
+  if (!found) notFound();
+  const guide = await applyPublishedPrices(found);
 
   const hub = getHubBySlug(guide.hubSlug);
   const path = guidePath(guide.slug);
