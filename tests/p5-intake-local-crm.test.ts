@@ -167,7 +167,10 @@ test('the runtime crm channel is the P5 lead transport; it is crm-disabled witho
     });
     assert.equal(calls.length,1,`P5_CRM_DELIVERY=${JSON.stringify(value)}: one post`);assert.equal(calls[0].url,P5_INTAKE_URL);
   }
-  for(const [value,expected] of [['on',true],['ON',true],[' On ',true],['off',false],['true',false],['1',false],['',false],[undefined,false]] as const)assert.equal(crmDeliveryEnabled(value as string|undefined),expected,JSON.stringify(value));
+  for(const [value,expected] of [['on',true],['ON',true],[' On ',true],['off',false],['true',false],['1',false],['',false]] as const)assert.equal(crmDeliveryEnabled(value),expected,JSON.stringify(value));
+  // With no argument the switch is read from the site setting, so the setting is fixed here, never inherited from the build.
+  await withRuntime({P5_CRM_DELIVERY:undefined},guard.fetcher,async()=>{assert.equal(crmDeliveryEnabled(),false);assert.equal(crmDeliveryEnabled(undefined),false);});
+  await withRuntime({P5_CRM_DELIVERY:'on'},guard.fetcher,async()=>{assert.equal(crmDeliveryEnabled(),true);});
 });
 
 test('with the variable on, only requests saved since the lead system began are sent; P5_REQUEST_LEADS_SINCE moves that moment',async()=>{
