@@ -11,11 +11,22 @@ export function googleTagBootstrap(options: {
   var config = ${config};
   var host = window.location.hostname.toLowerCase();
   if (host !== config.hostname && host !== 'www.' + config.hostname) return;
+  var consent = window.p5Consent || {};
+  if (consent.ad_storage !== 'granted' || consent.analytics_storage !== 'granted' ||
+      consent.ad_user_data !== 'granted' || consent.ad_personalization !== 'granted' || consent.gpc === true) return;
   if (navigator.webdriver === true) return;
   try { if (sessionStorage.getItem('p5_analytics_disabled') === '1') return; } catch (e) {}
   if (document.getElementById('p5-google-tag')) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied', analytics_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied'
+  });
+  window.gtag('consent', 'update', {
+    ad_storage: 'granted', analytics_storage: 'granted',
+    ad_user_data: 'granted', ad_personalization: 'granted'
+  });
   window.gtag('js', new Date());
   window.gtag('config', config.measurementId);
   window.gtag('config', config.adsId);
@@ -28,18 +39,20 @@ export function googleTagBootstrap(options: {
   function rememberCampaign() {
     try {
       var consent = window.p5Consent || {};
-      if (consent.ad_storage === 'denied' || consent.ad_user_data === 'denied' || consent.analytics_storage === 'denied') {
+      if (consent.ad_storage !== 'granted' || consent.ad_user_data !== 'granted' ||
+          consent.analytics_storage !== 'granted' || consent.ad_personalization !== 'granted' || consent.gpc === true) {
         sessionStorage.removeItem('p5_attribution_first_v1');
         sessionStorage.removeItem('p5_attribution_latest_v1');
         return;
       }
       var query = new URLSearchParams(window.location.search || '');
       var allowed = ['gclid', 'gbraid', 'wbraid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+      var pending = window.__p5PendingCampaign || {};
       var touch = { landing_page: window.location.pathname || '/' };
       var hasCampaign = false;
       for (var i = 0; i < allowed.length; i++) {
         var key = allowed[i];
-        var value = query.get(key);
+        var value = query.get(key) || pending[key];
         if (value && value.length <= 300 && /^[A-Za-z0-9._~:-]+$/.test(value)) {
           touch[key] = value;
           hasCampaign = true;
@@ -51,6 +64,7 @@ export function googleTagBootstrap(options: {
       var latestKey = 'p5_attribution_latest_v1';
       if (!sessionStorage.getItem(firstKey)) sessionStorage.setItem(firstKey, JSON.stringify(touch));
       if (hasCampaign || !sessionStorage.getItem(latestKey)) sessionStorage.setItem(latestKey, JSON.stringify(touch));
+      if (window.__p5PendingCampaign) delete window.__p5PendingCampaign;
     } catch (e) { /* No storage or invalid campaign data must never block a form. */ }
   }
   if (window.addEventListener) window.addEventListener('p5:consent', rememberCampaign);

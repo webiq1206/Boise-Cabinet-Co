@@ -1,4 +1,5 @@
 import { track } from "@/lib/analytics/track";
+import { optionalTrackingAllowed } from "@/lib/privacy/browserConsent";
 
 /**
  * Tap-to-call and tap-to-text conversions. These labels are click events.
@@ -21,12 +22,7 @@ export function callTextClickAnalyticsAllowed(): boolean {
   if (typeof window === "undefined") return false;
   const host = window.location.hostname.toLowerCase();
   if (host !== LIVE_HOST && host !== `www.${LIVE_HOST}`) return false;
-  if (navigator.webdriver === true) return false;
-  try {
-    if (sessionStorage.getItem("p5_analytics_disabled") === "1") return false;
-  } catch {
-    /* Unavailable storage does not block a real visitor, matching the tag bootstrap. */
-  }
+  if (!optionalTrackingAllowed()) return false;
   return typeof (window as { gtag?: unknown }).gtag === "function";
 }
 

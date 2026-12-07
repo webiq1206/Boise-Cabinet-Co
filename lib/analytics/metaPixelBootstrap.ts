@@ -11,6 +11,10 @@ import { AT_WINDOW_LOAD } from "./afterFirstInteraction";
  */
 export function buildPixelBootstrap(pixelId: string): string {
   return `(function(f,b){
+  var consent=f.p5Consent||{};
+  if(consent.ad_storage!=='granted'||consent.analytics_storage!=='granted'||consent.ad_user_data!=='granted'||consent.ad_personalization!=='granted'||consent.gpc===true)return;
+  if(typeof navigator!=='undefined'&&navigator.webdriver===true)return;
+  try{if(sessionStorage.getItem('p5_analytics_disabled')==='1')return;}catch(e){}
   if(f.fbq)return;
   var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];

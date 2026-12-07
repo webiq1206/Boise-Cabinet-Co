@@ -4,6 +4,7 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { buildPixelBootstrap } from "@/lib/analytics/metaPixelBootstrap";
+import { optionalTrackingAllowed } from "@/lib/privacy/browserConsent";
 
 /**
  * Meta (Facebook) conversion pixel.
@@ -30,7 +31,7 @@ export function MetaPixel() {
   const isFirstRender = useRef(true);
 
   useEffect(() => {
-    if (!PIXEL_ID) return;
+    if (!PIXEL_ID || !optionalTrackingAllowed()) return;
     // The base snippet already fires PageView on first load; only track the
     // client-side navigations after it.
     if (isFirstRender.current) {
@@ -42,7 +43,7 @@ export function MetaPixel() {
   }, [pathname]);
 
   // Never load on dev/preview traffic, and no-op until the pixel ID is set.
-  if (!PIXEL_ID || process.env.NODE_ENV !== "production") return null;
+  if (!PIXEL_ID || process.env.NODE_ENV !== "production" || !optionalTrackingAllowed()) return null;
 
   return (
     <>

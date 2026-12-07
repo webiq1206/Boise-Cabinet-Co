@@ -9,20 +9,14 @@
  * type, a step name, a boolean), never free-text user input.
  */
 import { trackGoogleAdsLeadConversion, type LeadContext } from "@/lib/googleAdsConversion";
+import { optionalTrackingAllowed } from "@/lib/privacy/browserConsent";
 
 export type TrackParams = Record<string, string | number | boolean | undefined>;
 
 export function track(eventName: string, params?: TrackParams): void {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || !optionalTrackingAllowed()) return;
   const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-  if (typeof gtag === "function") {
-    gtag("event", eventName, params);
-    return;
-  }
-  if (process.env.NODE_ENV === "development") {
-    // eslint-disable-next-line no-console
-    console.debug("[analytics]", eventName, params);
-  }
+  if (typeof gtag === "function") gtag("event", eventName, params);
 }
 
 /**

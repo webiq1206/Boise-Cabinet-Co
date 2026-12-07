@@ -2,9 +2,6 @@ import { ApprovedShell } from "@/components/approved/ApprovedShell";
 import {withBrandPageMetadata} from '@/lib/brand-page-metadata';
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
-import { GoogleAnalytics } from '@/components/seo/GoogleAnalytics'
-import { MicrosoftClarity } from '@/components/seo/MicrosoftClarity'
-import { MetaPixel } from '@/components/seo/MetaPixel'
 import { AnalyticsBridge } from '@/components/seo/AnalyticsBridge'
 import { Navigation, SiteActionBar } from '@/components/Navigation'
 import { SkipLink } from '@/components/family/SkipLink'
@@ -14,6 +11,7 @@ import { Footer } from '@/components/Footer'
 import { LazyAssistantWidget } from '@/components/assistant/LazyAssistantWidget'
 import { Toaster } from '@/components/ui/toaster'
 import { Providers } from '@/components/Providers'
+import { PrivacyConsentProvider } from '@/components/privacy/PrivacyConsentProvider'
 import { ScrollToTop } from '@/components/ScrollToTop'
 import { HOMEPAGE_DESCRIPTION, HOMEPAGE_TITLE } from '@/lib/seo'
 import './globals.css'
@@ -145,34 +143,31 @@ export default function RootLayout({
           title="Boise Cabinet Co | Cabinet guides and insights"
           href="https://boisecabinet.co/feed.xml"
         />
-        <GoogleAnalytics />
-        <MicrosoftClarity />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased">
         <noscript>
           <style>{`.reveal-init{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        {/* In <body>: the pixel's <noscript> fallback img is invalid inside <head>.
-            next/script queues PageView after hydration; fbevents.js waits for the first interaction. */}
-        <MetaPixel />
-        <AnalyticsBridge />
-        <SkipLink target="main-content" label="Skip to main content" />
-        <Providers>
-          <ScrollToTop />
-          <ApprovedShell><div className="flex flex-col min-h-screen">
-            <Navigation />
-            <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-              {children}
-            </main>
-            {/* Footer renders on the server and is handed to the client switch, so its guide and
-                hub link data never ships in the JavaScript bundle of every page. */}
-            <ConditionalFooter footer={<Footer />} />
-            <SiteActionBar />
-          </div></ApprovedShell>
-          <StickyCtaYield />
-          <LazyAssistantWidget />
-          <Toaster />
-        </Providers>
+        <PrivacyConsentProvider>
+          <AnalyticsBridge />
+          <SkipLink target="main-content" label="Skip to main content" />
+          <Providers>
+            <ScrollToTop />
+            <ApprovedShell><div className="flex flex-col min-h-screen">
+              <Navigation />
+              <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
+              {/* Footer renders on the server and is handed to the client switch, so its guide and
+                   hub link data never ships in the JavaScript bundle of every page. */}
+              <ConditionalFooter footer={<Footer />} />
+              <SiteActionBar />
+            </div></ApprovedShell>
+            <StickyCtaYield />
+            <LazyAssistantWidget />
+            <Toaster />
+          </Providers>
+        </PrivacyConsentProvider>
       </body>
     </html>
   )

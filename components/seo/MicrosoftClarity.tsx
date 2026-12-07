@@ -1,3 +1,5 @@
+'use client'
+
 /**
  * Microsoft Clarity for heatmaps and session recordings.
  * Project ID: x5wv0z61ij
@@ -36,6 +38,13 @@ const CLARITY_SNIPPET = `(function(c,l,a,r,i,t,y){
     if(!banner)return false;
     var state=(banner.getAttribute('data-consent')||banner.getAttribute('data-state')||'').toLowerCase();
     return state!=='granted'&&state!=='accepted'&&state!=='allow';
+  }
+  function trackingAllowed(){
+    var consent=c.p5Consent||{};
+    if(consent.ad_storage!=="granted"||consent.analytics_storage!=="granted"||consent.ad_user_data!=="granted")return false;
+    if(consent.gpc===true||navigator.webdriver===true)return false;
+    try{if(sessionStorage.getItem("p5_analytics_disabled")==="1")return false;}catch(e){}
+    return true;
   }
   function mark(el){
     if(!el||!el.setAttribute)return;
@@ -101,7 +110,7 @@ const CLARITY_SNIPPET = `(function(c,l,a,r,i,t,y){
   }
   function load(){
     watchForms();
-    if(tagPresent()||consentPending())return;
+    if(tagPresent()||consentPending()||!trackingAllowed())return;
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
     t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
     y=l.getElementsByTagName(r)[0];
@@ -111,7 +120,12 @@ const CLARITY_SNIPPET = `(function(c,l,a,r,i,t,y){
   function start(){watchForms();load();}
   if(l.readyState==="complete")start();
   else c.addEventListener("load",start);
-  c.addEventListener("consentgranted",function(){if(l.readyState!=="loading")load();});
+  c.addEventListener("p5:consent",function(event){
+    var state=event&&event.detail||{};
+    if(state.ad_storage==="granted"&&state.analytics_storage==="granted"&&state.ad_user_data==="granted"&&!state.gpc){if(l.readyState!=="loading")load();return;}
+    var scripts=l.querySelectorAll('script[src*="clarity.ms/tag/'+i+'"]');
+    for(var n=0;n<scripts.length;n++)scripts[n].remove();
+  });
 })(window, document, "clarity", "script", "${CLARITY_ID}");`
 
 export function MicrosoftClarity() {

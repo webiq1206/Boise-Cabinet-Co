@@ -1,3 +1,5 @@
+'use client';
+
 import { googleTagBootstrap } from '@/lib/analyticsBootstrap';
 import Script from 'next/script'
 

@@ -1,5 +1,7 @@
 "use client";
 
+import { optionalTrackingAllowed } from "@/lib/privacy/browserConsent";
+
 /**
  * Privacy-safe campaign context kept for the duration of a visit. Only known
  * acquisition parameters are retained; form fields, arbitrary query strings,
@@ -79,7 +81,7 @@ export function mergeAttribution(
 }
 
 export function captureAttribution(): Attribution {
-  if (typeof window === "undefined") return {};
+  if (typeof window === "undefined" || !optionalTrackingAllowed()) return {};
   const search = new URLSearchParams(window.location.search);
   const currentCampaign = campaignValues(search);
   const current: Attribution = {
@@ -118,7 +120,7 @@ export function captureAttribution(): Attribution {
 }
 
 export function storedAttribution(): Attribution {
-  if (typeof window === "undefined") return {};
+  if (typeof window === "undefined" || !optionalTrackingAllowed()) return {};
   try {
     return JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "{}") as Attribution;
   } catch {

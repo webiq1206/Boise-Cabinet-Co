@@ -1,3 +1,5 @@
+import { optionalTrackingAllowed } from "@/lib/privacy/browserConsent";
+
 /**
  * Google Ads conversion helpers shared by every lead path on this site.
  *
@@ -176,7 +178,7 @@ export function trackGoogleAdsLeadConversion(
   dedupeKey?: string,
   retryOrAcceptance: number | { accepted?: boolean } = 0,
 ): boolean {
-  if (typeof window === "undefined") return false;
+  if (typeof window === "undefined" || !optionalTrackingAllowed()) return false;
   // The shared estimator passes whether the request was accepted. Only an accepted one counts as a lead.
   const retryCount = typeof retryOrAcceptance === "number" ? retryOrAcceptance : 0;
   if (typeof retryOrAcceptance === "object") ctx = { ...ctx, acceptedLead: retryOrAcceptance.accepted === true };
