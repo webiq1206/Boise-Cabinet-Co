@@ -230,7 +230,9 @@ export async function getProjectInvoices(projectId: string): Promise<PortalInvoi
     .from(projectInvoices)
     .where(eq(projectInvoices.projectId, projectId));
 
-  if (rows.length === 0) return DEMO_INVOICES;
+  // A real project with no invoice yet shows none. The sample amounts are for the preview project only:
+  // a customer must never be shown a figure nobody billed.
+  if (rows.length === 0) return [];
 
   return rows.map((inv, i) => ({
     id: inv.id,
@@ -261,7 +263,7 @@ export async function getProjectMessages(
     .from(projectMessages)
     .where(eq(projectMessages.projectId, projectId));
 
-  if (rows.length === 0) return DEMO_MESSAGES;
+  if (rows.length === 0) return [];
 
   return rows.map((m) => ({
     id: m.id,
