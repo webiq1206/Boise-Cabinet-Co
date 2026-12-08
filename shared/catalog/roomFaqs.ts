@@ -17,7 +17,7 @@ const ROOM_SPECIFIC_FAQS: Record<string, RoomFaq[]> = {
     {
       question: "How much do custom kitchen cabinets cost in Boise?",
       answer:
-        "Most Treasure Valley kitchen cabinet packages plan from roughly $15,000 to $45,000+ installed in 2026 (cabinetry only; countertops, demolition and other trades separate), depending on linear footage, door style, finish tier, and interior accessories. See our Boise Cabinet Cost Guide for detailed planning bands.",
+        "Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops and reconnecting the sink, plumbing, electrical and appliance changes, backsplash tile, flooring and painting are not included. Size, finish level and options such as an island or uppers to the ceiling move the range. See our Boise Cabinet Cost Guide for more stated examples.",
     },
     {
       question: "Can you design around my existing kitchen layout?",
@@ -34,7 +34,7 @@ const ROOM_SPECIFIC_FAQS: Record<string, RoomFaq[]> = {
     {
       question: "How much does a custom bathroom vanity cost in Boise?",
       answer:
-        "Single-vanity packages often plan from roughly $2,500 to $8,000+; double vanities and linen towers increase the investment. Finish tier and drawer interiors matter more than width alone.",
+        "Our instant estimate gives a preliminary range of $2,109 to $9,960 across the four finish levels, Essential to Luxury (December 2026), for a single vanity 24 to 36 inches wide with a top, with the existing vanity removed. A double vanity 60 to 72 inches wide with a top is $4,224 to $16,160 on the same basis. Moving plumbing or electrical, mirrors and lighting are not included. Finish level and drawer interiors matter more than width alone.",
     },
     {
       question: "Are your vanity cabinets moisture resistant?",

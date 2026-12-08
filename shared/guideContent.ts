@@ -47,7 +47,7 @@ const costPillarFaqs = [
   {
     question: 'How much do custom kitchen cabinets cost in Boise?',
     answer:
-      'Most Treasure Valley kitchen cabinet packages plan from roughly $15,000–$45,000+ for value cabinet lines and higher for fully custom layouts, depending on linear footage, door style, and interior accessories.',
+      'Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops and reconnecting the sink, plumbing, electrical and appliance changes, backsplash tile, flooring and painting are not included. Size, finish level and options such as an island or uppers to the ceiling move the range.',
   },
   {
     question: 'What affects custom cabinet pricing the most?',
@@ -77,7 +77,7 @@ const costPillarFaqs = [
   {
     question: 'How much do bathroom vanity cabinets cost in Boise?',
     answer:
-      'Single-vanity packages often plan from roughly $2,500–$8,000+; double vanities and linen storage increase investment. Finish and drawer interior selections matter.',
+      'Our instant estimate gives a preliminary range of $2,109 to $9,960 across the four finish levels, Essential to Luxury (December 2026), for a single vanity 24 to 36 inches wide with a top, with the existing vanity removed. A double vanity 60 to 72 inches wide with a top is $4,224 to $16,160 on the same basis. A single vanity with a linen tower is $3,009 to $13,640. Moving plumbing or electrical, flooring, wall repair and painting behind the old vanity, mirrors and lighting are not included.',
   },
   {
     question: 'What does a whole-home cabinet package cost?',
@@ -280,7 +280,7 @@ const GUIDE_PAGE_SOURCES: GuidePageData[] = [
       {
         question: 'How much do kitchen cabinets cost in Boise?',
         answer:
-          'Plan on roughly $15,000–$45,000+ for most Boise kitchen cabinet packages. Linear footage and the collection you pick move the number, and the cabinet cost guide breaks it down further.',
+          'Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops are not included. Size and finish level move the range, and the cabinet cost guide breaks it down further.',
       },
       {
         question: 'What Boise neighborhoods do you serve?',

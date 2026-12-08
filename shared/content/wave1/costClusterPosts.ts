@@ -18,7 +18,7 @@ const kitchenExtra: ContentSection[] = [
   {
     h2: 'What is a typical kitchen cabinets budget in Boise?',
     paragraphs: [
-      'Most full kitchen cabinet packages we plan in Ada County fall between roughly $15,000 and $45,000+ installed in 2026, with layout changes and custom cabinetry at the upper end. That is cabinetry supplied and installed. A full kitchen remodel with countertops, appliances, demolition and other trades is a larger, separate budget.',
+      'Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. That is cabinetry supplied and installed. Countertops and reconnecting the sink, plumbing, electrical and appliance changes, backsplash tile, flooring and painting are not included. A full kitchen remodel with countertops, appliances, demolition and other trades is a larger, separate budget.',
       'Meridian and Eagle kitchens often include larger islands, walk-in pantries, and panel-ready appliances. Kuna and Star homes may have builder-grade layouts worth reconfiguring for open concept living.',
     ],
   },
@@ -93,7 +93,7 @@ const bathroomExtra: ContentSection[] = [
   {
     h2: 'Guest bath vs master bath costs in Idaho',
     paragraphs: [
-      'Guest bath and powder room vanities in Star, Middleton, and Kuna often plan between $3,500 and $12,000 installed (2026). Master suites with double sinks and custom storage commonly reach $8,000 to $25,000+. A full bathroom remodel with tile, showers and plumbing is a separate, larger budget handled by other trades.',
+      'For a guest bath or powder room in Star, Middleton or Kuna, our instant estimate gives a preliminary range of $2,109 to $9,960 across the four finish levels, Essential to Luxury (December 2026), for a single vanity 24 to 36 inches wide with a top, with the existing vanity removed. For a primary suite, a double vanity 60 to 72 inches wide with a top is $4,224 to $16,160 on the same basis. Moving plumbing or electrical, mirrors and lighting are not included. A full bathroom remodel with tile, showers and plumbing is a separate, larger budget handled by other trades.',
     ],
   },
   {
@@ -132,7 +132,7 @@ const wholeHomeExtra: ContentSection[] = [
   {
     h2: 'What defines a whole-home cabinetry budget?',
     paragraphs: [
-      'Whole-home cabinet programs in Boise and Meridian often span $40,000 to $120,000+ installed in 2026, depending on room count, line and finish. Structural, plumbing and other trade work is budgeted separately.',
+      'Whole-home cabinet programs in Boise and Meridian are priced room by room from your layouts, so we publish no single range: room count and finish level set the total. Use the <a href="/instant-estimate">instant estimate</a> for one room at a time, or <a href="/estimate">request a quote</a> for the program. Structural, plumbing and other trade work is budgeted separately.',
     ],
   },
   {
@@ -165,7 +165,7 @@ const additionExtra: ContentSection[] = [
   {
     h2: 'built-in storage cost ranges in the Treasure Valley',
     paragraphs: [
-      'Ground-floor additions often run $80,000–$250,000+ including design, permits, foundation, framing, MEP, and finish. Second stories can exceed this when structural retrofits are required.',
+      'Ground-floor additions are priced by a builder from design, permits, foundation, framing, MEP, and finish, and second stories cost more when structural retrofits are required. We publish no figure for them here; we price the cabinetry inside.',
     ],
   },
   {
@@ -198,7 +198,7 @@ const luxuryExtra: ContentSection[] = [
   {
     h2: 'What counts as a luxury cabinet program in Boise and Eagle?',
     paragraphs: [
-      'Custom millwork, specialty finishes and integrated lighting define luxury cabinet programs, often $50,000 to $150,000+ for multi-room cabinet scope in 2026. Stone, windows and other trades are separate budgets.',
+      'Custom millwork, specialty finishes and integrated lighting define luxury cabinet programs, which are priced from your plans for multi-room cabinet scope. For one room at Luxury finish, our instant estimate gives a preliminary range of $87,649 to $92,920 (December 2026) for new cabinets installed in a large kitchen with uppers to the ceiling and island cabinets of about 8 feet, with the existing cabinets removed and countertops not included. Stone, windows and other trades are separate budgets.',
     ],
   },
   {
@@ -233,11 +233,11 @@ const perSqFtExtra: ContentSection[] = [
     paragraphs: ['See table in our <a href="' + PILLAR_COST + '">main cost guide</a>.'],
     table: {
       className: 'cost-table',
-      headers: ['Context', '$/SF (indicative)'],
+      headers: ['Context', 'Where the price comes from'],
       rows: [
-        ['Whole-home major remodel', '$100 – $200+'],
-        ['Addition new construction portion', '$200 – $350+'],
-        ['Mid kitchen (room SF only)', '$250 – $450+'],
+        ['Whole-home major remodel', 'A remodeler\'s written scope'],
+        ['Addition new construction portion', 'A builder\'s written scope'],
+        ['Kitchen cabinets', 'Our <a href="/instant-estimate">instant estimate</a>, by kitchen size and finish level, not by room square feet'],
       ],
     },
   },
@@ -290,7 +290,7 @@ const budgetExtra: ContentSection[] = [
   },
   {
     h2: 'Sample budget allocation',
-    paragraphs: ['Illustrative split for a $120,000 kitchen + bath program:'],
+    paragraphs: ['Illustrative split for a kitchen and bath cabinet program:'],
     table: {
       className: 'cost-table',
       headers: ['Category', 'Share'],
@@ -324,7 +324,7 @@ export const COST_CLUSTER_CONTENT: Record<
   'kitchen-cabinet-cost-boise': {
     html: buildSectionsHtml(clusterSections('kitchen cabinet cost', kitchenExtra)),
     quickAnswer:
-      'Kitchen cabinets in Boise and the Treasure Valley typically range from about $15,000 to $45,000+ installed, driven by line, layout complexity, finishes, and interior accessories. Countertops, appliances, demolition and other trades are budgeted separately (2026).',
+      'Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops, appliances, plumbing and electrical changes and other trades are budgeted separately.',
     takeaways: [
       'Cabinet line and box material are the largest cost swing.',
       'Interior organizers and hardware add up quickly.',
@@ -335,7 +335,7 @@ export const COST_CLUSTER_CONTENT: Record<
   'bathroom-vanity-cost-boise': {
     html: buildSectionsHtml(clusterSections('bathroom vanity cost', bathroomExtra)),
     quickAnswer:
-      'Guest bath vanity cabinets often plan $3,500–$12,000 installed; master vanity suites with double sinks and custom storage commonly reach $8,000–$25,000+ in Idaho (2026, plumbing separate).',
+      'Our instant estimate gives a preliminary range of $2,109 to $9,960 across the four finish levels, Essential to Luxury (December 2026), for a single vanity 24 to 36 inches wide with a top, with the existing vanity removed. A double vanity 60 to 72 inches wide with a top is $4,224 to $16,160 on the same basis. Moving plumbing or electrical is not included.',
     takeaways: [
       'Master and guest vanities should not share one budget number.',
       'Moisture-rated finishes are worth specifying upfront.',
@@ -345,7 +345,7 @@ export const COST_CLUSTER_CONTENT: Record<
   'whole-home-cabinet-cost-boise': {
     html: buildSectionsHtml(clusterSections('whole-home cabinet cost', wholeHomeExtra)),
     quickAnswer:
-      'Whole-home cabinet packages in the Treasure Valley often range from $40,000 to $120,000+ installed in 2026, depending on room count, line, finish, and coordinated delivery.',
+      'Whole-home cabinet packages in the Treasure Valley are priced room by room from your layouts: room count, finish level and coordinated delivery set the total. Request a quote for the program, or use the instant estimate for one room at a time.',
     takeaways: [
       'Treat whole-home cabinets as one specification.',
       'Hold 10–15% contingency for field adjustments.',
@@ -355,7 +355,7 @@ export const COST_CLUSTER_CONTENT: Record<
   'luxury-custom-cabinet-cost-boise': {
     html: buildSectionsHtml(clusterSections('luxury custom cabinet cost', luxuryExtra)),
     quickAnswer:
-      'Luxury custom cabinets in Eagle, the Foothills, and premium Boise neighborhoods often exceed $60,000 for multi-room scope, with extended design development and premium finishes.',
+      'Luxury custom cabinets in Eagle, the Foothills, and premium Boise neighborhoods are priced from your plans, with extended design development and premium finishes. For one room at Luxury finish, our instant estimate gives a preliminary range of $87,649 to $92,920 (December 2026) for new cabinets installed in a large kitchen with uppers to the ceiling and island cabinets of about 8 feet, with the existing cabinets removed and countertops not included.',
     takeaways: [
       'Design time is part of the investment.',
       'HOA review affects calendar, not just aesthetics.',

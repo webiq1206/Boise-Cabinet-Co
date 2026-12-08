@@ -12,26 +12,28 @@ const sections: ContentSection[] = [
   {
     h2: 'Typical custom cabinet cost ranges by project type in Boise',
     paragraphs: [
-      'The table below reflects 2026 planning ranges we use with homeowners in consultations, for cabinetry supplied and installed. Your home, linear footage, door style, and interior accessories will move you within or beyond these bands; the next section lists what a range includes.',
+      'The table below shows preliminary ranges from our <a href="/instant-estimate">instant estimate</a> (December 2026), cabinetry supplied and installed, across the four finish levels from Essential to Luxury. Kitchen rows are new cabinets installed with standard uppers, no island and the existing cabinets removed; vanity rows have the existing vanity removed. The next section lists what a range includes.',
     ],
     table: {
       className: 'cost-table',
-      headers: ['Project type', 'Typical planning range', 'Typical timeline'],
+      headers: ['Project', 'Preliminary range, Essential to Luxury finish', 'Typical timeline'],
       rows: [
-        ['Kitchen cabinets (full)', '$15,000 – $45,000+', '6 – 14 weeks'],
-        ['Bathroom vanity (guest)', '$3,500 – $12,000', '3 – 6 weeks'],
-        ['Bathroom vanity (master)', '$8,000 – $25,000+', '4 – 10 weeks'],
-        ['Whole-home cabinet package', '$40,000 – $120,000+', '8 – 20 weeks'],
-        ['Built-ins & closet systems', '$3,000 – $35,000+', '4 – 12 weeks'],
-        ['Outdoor kitchen cabinets', '$8,000 – $30,000+', '6 – 12 weeks'],
-        ['Luxury custom cabinetry', '$50,000 – $150,000+', '10 – 24 weeks'],
+        ['Small kitchen, about 14 ft of base cabinets', '$9,769 to $32,730', '6 to 14 weeks'],
+        ['Medium kitchen, about 20 ft of base cabinets', '$14,253 to $48,430', '6 to 14 weeks'],
+        ['Large kitchen, about 26 ft of base cabinets', '$17,537 to $59,880', '6 to 14 weeks'],
+        ['Single vanity, 24 to 36 inches, with top', '$2,109 to $9,960', '3 to 6 weeks'],
+        ['Double vanity, 60 to 72 inches, with top', '$4,224 to $16,160', '4 to 10 weeks'],
+        ['Built-in bookshelves with lower doors, 8 ft wall', '$3,731 to $11,070', '4 to 12 weeks'],
+        ['Whole-home cabinet package', '<a href="/estimate">Request a quote</a>', '8 to 20 weeks'],
+        ['Outdoor kitchen cabinets', '<a href="/estimate">Request a quote</a>', '6 to 12 weeks'],
+        ['Luxury custom cabinetry', '<a href="/estimate">Request a quote</a>', '10 to 24 weeks'],
       ],
     },
   },
   {
     h2: 'What the planning ranges include and exclude',
     paragraphs: [
-      'Every range on our site is for cabinetry. The kitchen range assumes about 24 feet of base cabinets, 18 feet of wall cabinets and one tall cabinet. Optional items are priced only when your scope includes them.',
+      'Every range on our site is for cabinetry. Not included, in the estimator\'s own words: plumbing, electrical and appliance changes; backsplash tile, flooring and painting; countertops and reconnecting the sink. Permits, if your jurisdiction requires one for this work, are not yet determined. Optional items are priced only when your scope includes them.',
     ],
     table: {
       className: 'cost-table',
@@ -42,37 +44,34 @@ const sections: ContentSection[] = [
         ['Fillers, toe kicks and finished end panels', 'Included'],
         ['Pulls and knobs, and installing them', 'Included'],
         ['Removing packaging from the installed cabinets', 'Included'],
-        ['Removal and haul-away of existing cabinets', 'Optional, priced when in scope'],
+        ['Removing the existing cabinets', 'Included in the kitchen ranges above'],
         ['Crown, light rail and interior accessories (roll-outs, trash pull-outs, organizers)', 'Optional, priced when in scope'],
         ['Countertops and backsplash', 'Excluded (we coordinate openings; we do not supply stone)'],
         ['Demolition beyond cabinet removal, drywall, flooring and paint repair', 'Excluded'],
         ['Plumbing, electrical, gas and other trades', 'Excluded'],
-        ['Appliances and permits', 'Excluded'],
+        ['Appliances', 'Excluded'],
       ],
     },
   },
   {
-    h2: 'Boise cabinet cost index (June 2026 planning bands)',
+    h2: 'Boise cabinet cost index (December 2026 instant estimate ranges)',
     /* ONE `paragraphs` key only. This section carried two, so the object
        literal silently kept the last and dropped the first - taking the
-       index's own source line and its "Last updated June 2026" attribution
+       index's own source line and its "Last updated" attribution
        off the published page. buildSectionsHtml renders paragraphs before
        the table and has no after-table slot, so all three sit here. */
     paragraphs: [
-      'This index summarizes midpoint planning bands from Treasure Valley consultations. Figures are updated quarterly for budgeting and comparison, not contract pricing. Firm numbers require approved shop drawings and finish selections.',
-      'Eagle and foothills projects often exceed these midpoints on finish tier and scale; Nampa and Caldwell projects at value finish levels often land below. Use the <a href="/instant-estimate">instant estimate</a> for a preliminary price range for your room.',
-      'Source: Boise Cabinet Co planning ranges across Boise, Meridian, Nampa, Eagle, Kuna, Caldwell, and Star. Last updated June 2026. Midpoints are installed cabinetry only.',
+      'This index lists preliminary ranges from our instant estimate at Signature finish. They are for budgeting, not contract pricing. Firm numbers require approved shop drawings and finish selections.',
+      'Eagle and foothills projects often sit at Premium or Luxury finish and larger sizes; Nampa and Caldwell projects at Essential finish land lower. Use the <a href="/instant-estimate">instant estimate</a> for a preliminary price range for your room.',
+      'Source: the Boise Cabinet Co instant estimate, last updated December 2026. Installed cabinetry only.',
     ],
     table: {
       className: 'cost-table',
-      headers: ['Project type', 'Midpoint installed (2026)', 'Per linear foot note'],
+      headers: ['Project', 'Range at Signature finish', 'Per foot note'],
       rows: [
-        ['Kitchen cabinets (full)', '~$28,000', '$450–$900/LF for base + wall runs'],
-        ['Bathroom vanity (guest)', '~$6,500', 'Per vanity, not LF'],
-        ['Bathroom vanity (master)', '~$14,000', 'Double vanity + tower common'],
-        ['Whole-home cabinet package', '~$72,000', 'Coordinated finish program'],
-        ['Built-ins / closet (single room)', '~$9,300', 'About 10 ft of built-ins with uppers'],
-        ['Outdoor kitchen cabinets', '~$16,000', 'Weather-rated construction'],
+        ['Medium kitchen, about 20 ft of base cabinets, no island', '$17,429 to $18,490', '$871 to $925 per foot of base cabinets'],
+        ['Single vanity, 24 to 36 inches, with top', '$3,129 to $3,300', 'Per vanity, not per foot'],
+        ['Built-in bookshelves with lower doors, 10 ft wall', '$6,631 to $6,970', '$663 to $697 per foot of wall'],
       ],
     },
   },
@@ -83,7 +82,7 @@ const sections: ContentSection[] = [
       'Preview a common door and finish pairing from our catalog:',
       '[[catalog door modern-shaker]]',
       '[[catalog finish woodgrain-canyon-oak]]',
-      'Countertops, appliances, and plumbing are typically coordinated separately; we guide rough-in and cabinet openings but do not supply stone or appliances. Budget those separately, often $8,000–$25,000 for a full appliance suite in 2026.',
+      'Countertops, appliances, and plumbing are typically coordinated separately; we guide rough-in and cabinet openings but do not supply stone or appliances. Budget those separately with your appliance dealer and fabricator.',
       'Read our dedicated article: <a href="/blog/custom-kitchen-cabinet-cost">How much do custom kitchen cabinets cost?</a>. Explore <a href="/cabinets/kitchen">kitchen cabinet catalog</a> and <a href="/guides/boise-kitchen-cabinet-guide">Boise kitchen cabinet guide</a>.',
     ],
   },
@@ -122,16 +121,16 @@ const sections: ContentSection[] = [
     h2: 'Cabinet cost per linear foot in Boise, is it useful?',
     paragraphs: [
       'Cost per linear foot is a shorthand, not a contract price. It varies by line, door style, interior accessories, and whether installation is included. Pantry walls and islands count differently than base runs alone.',
-      'For whole-home or large kitchen planning, many homeowners ask for a $/LF range after preliminary design. We publish realistic bands in <a href="/blog/cabinet-cost-per-linear-foot">cabinet cost per linear foot in Boise</a>.',
+      'The figures below are preliminary instant estimate ranges (December 2026) for a medium kitchen with about 20 feet of base cabinets, divided by those feet, so the uppers are inside the number. More in <a href="/blog/cabinet-cost-per-linear-foot">cabinet cost per linear foot in Boise</a>.',
     ],
     table: {
       className: 'cost-table',
-      headers: ['Project context (2026)', 'Planning $/LF (cabinet boxes + install)'],
+      headers: ['Finish level', 'Preliminary range per foot of base cabinets'],
       rows: [
-        ['Stock / builder-grade replacement', '$250 – $450'],
-        ['Value kitchen package', '$450 – $750+'],
-        ['Custom kitchen', '$750 – $1,200+'],
-        ['Built-in wall (entertainment / office)', '$675 – $1,200+'],
+        ['Essential finish', '$712 to $757'],
+        ['Signature finish', '$871 to $925'],
+        ['Premium finish', '$1,657 to $1,758'],
+        ['Luxury finish', '$2,283 to $2,422'],
       ],
     },
   },
@@ -250,7 +249,7 @@ const sections: ContentSection[] = [
 export const BOISE_REMODELING_COST_GUIDE_HTML = buildSectionsHtml(sections);
 
 export const BOISE_REMODELING_COST_QUICK_ANSWER =
-  'Treasure Valley custom cabinets in 2026 typically range from about $4,000 for a small vanity refresh to $120,000+ for whole-home packages, with most full kitchens between $15,000 and $45,000 and master vanities from $8,000 to $25,000+. Ranges cover cabinetry supplied and installed; countertops, demolition, haul-away of old cabinets and other trades are separate. Exact cost depends on linear footage, door style, interior accessories, install complexity, and shop lead times, not national averages.';
+  'Treasure Valley custom cabinets start from preliminary instant estimate ranges like these (December 2026, Essential to Luxury finish): $2,109 to $9,960 for a single vanity 24 to 36 inches wide with a top, and $14,253 to $48,430 for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Ranges cover cabinetry supplied and installed; countertops, plumbing, electrical and appliance changes, backsplash tile, flooring and painting are separate. Your range depends on size, finish level and options, not national averages.';
 
 export const BOISE_REMODELING_COST_TAKEAWAYS = [
   'Use planning ranges by room type, not a single $/LF number for every cabinet project.',

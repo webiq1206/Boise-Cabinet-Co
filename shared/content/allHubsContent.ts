@@ -24,7 +24,7 @@ export const KITCHEN_PILLAR = buildPillarGuide({
   hubSlug: 'kitchen-cabinets',
   tags: ['kitchen', 'cabinets', 'boise'],
   quickAnswer:
-    'Treasure Valley kitchen cabinets typically plan $15,000–$45,000+ installed in 2026 for value to custom lines, with lead times of 6–12 weeks after design lock depending on scope and finishes.',
+    'For new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed, our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), countertops not included. Lead times run 6 to 12 weeks after design lock depending on scope and finishes.',
   takeaways: [
     'Lock layout before ordering cabinets.',
     'Cabinet lead times drive the calendar, order at design lock.',
@@ -80,7 +80,7 @@ export const BATHROOM_PILLAR = buildPillarGuide({
   hubSlug: 'bathroom-vanities',
   tags: ['bathroom', 'vanity', 'cabinets'],
   quickAnswer:
-    'Guest bath vanity cabinets often plan $3,500–$12,000 installed; master vanity suites with double sinks and custom storage commonly reach $8,000–$25,000+ in Ada and Canyon County (2026).',
+    'Our instant estimate gives a preliminary range of $2,109 to $9,960 across the four finish levels, Essential to Luxury (December 2026), for a single vanity 24 to 36 inches wide with a top, with the existing vanity removed. A double vanity 60 to 72 inches wide with a top is $4,224 to $16,160 on the same basis. Moving plumbing or electrical is not included.',
   takeaways: [
     'Vanity height and depth affect comfort and storage.',
     'Moisture-resistant finishes matter in Idaho baths.',
@@ -128,7 +128,7 @@ export const BUILT_INS_PILLAR = buildPillarGuide({
   hubSlug: 'built-ins-storage',
   tags: ['built-ins', 'storage', 'cabinets'],
   quickAnswer:
-    'Built-in cabinet programs in the Treasure Valley often plan $4,500–$35,000+ per room installed in 2026, depending on size, finish, and hardware, outdoor and garage walls can run higher.',
+    'Our instant estimate gives preliminary ranges across the four finish levels, Essential to Luxury (December 2026), of $3,504 to $11,900 for mudroom lockers and a bench on an 8 foot wall, $3,731 to $11,070 for built-in bookshelves with lower doors on an 8 foot wall and $5,631 to $23,250 for a full media wall. Outdoor and garage walls are priced by request.',
   takeaways: [
     'Measure traffic paths before locking locker depth.',
     'Match door style to kitchen and bath for resale cohesion.',
@@ -180,7 +180,7 @@ export const WHOLE_HOME_PILLAR = buildPillarGuide({
   hubSlug: 'whole-home-cabinetry',
   tags: ['whole-home', 'cabinets'],
   quickAnswer:
-    'Whole-home cabinet packages in the Treasure Valley often span $40,000–$120,000+ depending on room count, line, and finish, phased delivery can spread investment.',
+    'Whole-home cabinet packages in the Treasure Valley are priced room by room from your layouts, so there is no single preliminary range: room count and finish level set the total. Use the instant estimate for one room at a time or request a quote for the program; phased delivery can spread investment.',
   takeaways: [
     'Pick one door style and finish family early.',
     'Sequence rooms by construction schedule.',

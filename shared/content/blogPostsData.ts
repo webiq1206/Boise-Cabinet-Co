@@ -92,7 +92,7 @@ export const WAVE1_COST_CLUSTERS: BlogPostData[] = [
     'Kitchen Cabinet Cost Boise (2026 Planning Ranges)',
     'Kitchen Cabinet Cost Boise | Treasure Valley',
     'Kitchen cabinet cost in Boise, Meridian, and Eagle: lines, finishes, installation, and budgeting from a local custom cabinet team.',
-    'Kitchen cabinets in Boise typically range from about $15,000 to $45,000+ installed depending on line, layout, and finishes.',
+    'Our instant estimate gives a preliminary range of $14,253 to $48,430 (December 2026, Essential to Luxury finish) for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, existing cabinets removed, countertops not included.',
     ['kitchen', 'cost', 'cabinets', 'boise'],
   ),
   makeCostCluster(
@@ -108,7 +108,7 @@ export const WAVE1_COST_CLUSTERS: BlogPostData[] = [
     'Whole-Home Cabinet Cost Boise',
     'Whole-Home Cabinet Cost Boise Idaho',
     'Whole-home cabinet package cost planning for Boise, Meridian, and Eagle: phasing, finishes, and coordinated delivery.',
-    'Whole-home cabinet programs often plan between $40,000 and $120,000+ depending on room count and line.',
+    'Whole-home cabinet programs are priced room by room from your layouts; room count, finish level and phasing set the total.',
     ['whole-home', 'cost', 'cabinets'],
   ),
   makeCostCluster(
@@ -116,7 +116,7 @@ export const WAVE1_COST_CLUSTERS: BlogPostData[] = [
     'Luxury Custom Cabinet Cost Boise & Eagle',
     'Luxury Custom Cabinet Cost Boise Idaho',
     'Luxury custom cabinet costs in Eagle, the Foothills, and premium Boise neighborhoods: finishes, design time, and installation.',
-    'Luxury custom cabinets often exceed $60,000 for multi-room scope with premium finishes and hardware.',
+    'Luxury custom cabinets are priced from your plans: multi-room scope, premium finishes and hardware, and longer design development.',
     ['luxury', 'cost', 'cabinets', 'eagle'],
   ),
   makeCostCluster(

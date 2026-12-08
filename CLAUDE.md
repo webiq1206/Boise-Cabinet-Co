@@ -44,6 +44,53 @@ structured `estimate` sent with a request.
   (`npm run verify:local-estimators-retired`, first in prebuild, and part of
   the `tests/p5-*.test.ts` run in CI).
 
+## Published prices come from the instant estimator (owner rule applied 8 December 2026)
+
+Every cabinet, vanity, built-in, refacing, painting or refinishing price on a
+public page (articles, guides, FAQs and their FAQPage data, room and city
+pages, titles and descriptions, the budget worksheet PDF, project pages) is the
+P5 instant estimator's own preliminary customer range for stated inputs, so a
+visitor who taps "Get an instant estimate" is never told a different story.
+
+* The figures are `shared/content/p5PublishedFigures.json`, written by
+  `scripts/pricing/p5-published-figures.mts` (`npm run pricing:p5-figures`,
+  needs p5-home-co beside this repository). 58 cases, each with its `label`
+  (the exact inputs), four finish tiers (Essential, Signature, Premium,
+  Luxury) with `low`, `high` and sometimes `perFoot`, and `spans`; `said`
+  holds what the estimator says is excluded and not yet determined. Never edit
+  the JSON by hand. The site never imports p5-home-co; the JSON is committed.
+* The cabinet lines come from the published pricing release through
+  `scripts/pricing/p5-live-cost-rows.json`. That file holds internal costs: it
+  is read by the script only and is never imported by the site.
+* Copy states the inputs in plain words ("a medium kitchen with about 20 feet
+  of base cabinets, standard uppers and no island"), the finish level or
+  levels, "preliminary", "instant estimate" and "December 2026", and where the
+  passage discusses scope, what is left out in the estimator's own words (from
+  `said`). Use a tier's full range or a span the JSON provides. Never narrow a
+  band, average, round, add two cases together or work out a per foot figure
+  the JSON does not hold. A per foot kitchen figure is per foot of BASE
+  cabinets and says so.
+* No figure for what the estimator does not price: single hardware pieces, a
+  single door, countertops alone, appliances, outdoor kitchens, whole-home and
+  multi-room programs, additions, whole remodels, stock or semi-custom lines.
+  Keep the topic and point to `/instant-estimate` or "Request a quote"
+  (`/estimate`). A whole-home program is "priced room by room".
+* A third-party figure stays only when it is attributed and on the test's
+  allowlist with a reason (today: the City of Kuna permit fees in
+  `cityCabinetGuides.ts`, and the request form's budget bands, which are the
+  visitor's own answer). A cabinet price is never allowlisted.
+* Never call the instant estimate a quote, bid, final or firm price, never
+  state a number of minutes, and never name a supplier, SKU or dealer cost.
+* Guard: `tests/published-figures.test.ts` (`npm run verify:published-prices`,
+  in prebuild). Every dollar amount in published copy must be a number in the
+  JSON, and an amount written "$X to $Y" must be one of its ranges. When the
+  cost book changes, run the script again and fix the copy until the test
+  passes. After changing `shared/resourcePdfContent.ts` run
+  `npm run resources:generate`; after `data/projects.json`,
+  `npm run projects:build`.
+* Not covered: `shared/portalPlaceholder.ts` (the signed-in portal's demo
+  record) still holds a sample range label and is outside the scan.
+
 ## Instant estimate (`/instant-estimate`): framed, never copied
 
 Owner decision, 13 November 2026: the P5 family's central estimator is the
