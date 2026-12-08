@@ -16,6 +16,7 @@ type Call = unknown[];
 
 function installWindow(store: Store) {
   const win = {
+    p5Consent: { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' },
     sessionStorage: {
       getItem: (key: string) => store.get(key) ?? null,
       setItem: (key: string, value: string) => {

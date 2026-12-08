@@ -16,6 +16,8 @@ function installBrowser(options: { host?: string; webdriver?: boolean; disabled?
   if (options.disabled) store.set("p5_analytics_disabled", "1");
   const listeners = new Set<(event: Event) => void>();
   const window = {
+    sessionStorage: {getItem: (key: string) => store.get(key) ?? null},
+    p5Consent: { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' },
     location: { hostname: options.host ?? "boisecabinet.co", pathname: "/" },
     gtag: options.gtag === false ? undefined : (...args: unknown[]) => { calls.push(args); },
   };
