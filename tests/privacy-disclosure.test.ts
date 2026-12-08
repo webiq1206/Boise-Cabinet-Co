@@ -298,8 +298,12 @@ test("clarity masks every form field before the tag loads", () => {
     },
     getElementsByTagName: (tag: string) => doc.querySelectorAll(tag),
   };
+  let onConsent: ((event: {detail: Record<string, string>}) => void) | undefined;
   const windowFake = {
-    addEventListener() {},
+    p5Consent: {} as Record<string, string>,
+    addEventListener(name: string, fn: NonNullable<typeof onConsent>) {
+      if (name === "p5:consent") onConsent = fn;
+    },
     document: documentFake,
   };
   let observer: { cb: (records: Array<Record<string, unknown>>) => void } | null = null;
@@ -317,6 +321,11 @@ test("clarity masks every form field before the tag loads", () => {
   try {
     const run = new Function("window", "document", "MutationObserver", script);
     run(windowFake, documentFake, globalThis.MutationObserver);
+    assert.equal(scriptEl, null, "Clarity stays off before consent");
+    assert.equal(text.getAttribute("data-clarity-mask"), "True");
+    windowFake.p5Consent = {ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted"};
+    assert.ok(onConsent);
+    onConsent({detail: windowFake.p5Consent});
   } finally {
     globalThis.MutationObserver = PreviousObserver;
   }
@@ -341,7 +350,10 @@ test("clarity masks every form field before the tag loads", () => {
   assert.equal(text.getAttribute("data-clarity-mask"), "True");
 
   const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
-  assert.match(layout, /<MicrosoftClarity \/>/);
+  assert.match(layout, /<PrivacyConsentProvider>/);
+  assert.doesNotMatch(layout, /<MicrosoftClarity/);
+  const provider = readFileSync(new URL("../components/privacy/PrivacyConsentProvider.tsx", import.meta.url), "utf8");
+  assert.match(provider, /\{tagsAllowed \? \([\s\S]*?<MicrosoftClarity \/>/);
   assert.match(script, /function load\(\)\{\s*watchForms\(\);/);
 
   const lateEcho = new El("DIV");
