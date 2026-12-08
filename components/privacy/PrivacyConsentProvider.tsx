@@ -77,11 +77,7 @@ export function PrivacyConsentProvider({ children }: { children: ReactNode }) {
         const serverDecision = result.decision === "granted" ? "granted" : "denied";
         // A locally saved refusal overrides a stale server grant. An allow is
         // accepted only when the server cookie confirms it.
-        const next = local === "denied"
-          ? "denied"
-          : serverDecision === "granted" && local !== "denied"
-            ? "granted"
-            : "denied";
+        const next = local === "denied" ? "denied" : serverDecision;
         if (hasGpc || isPrivacyTestSuppressed()) {
           saveLocalChoice("denied");
           revokeOptionalTracking();
