@@ -6,7 +6,7 @@ export function getHubPillarFaqs(hubSlug: string): Array<{ question: string; ans
       {
         question: 'How much do kitchen cabinets cost in Boise?',
         answer:
-          'Most Treasure Valley kitchen cabinet projects plan between roughly $15,000 and $45,000+ for cabinetry supplied and installed in 2026, depending on line, door style, interior accessories, and linear footage. Countertops, demolition, haul-away and other trades are separate.',
+          'Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops and reconnecting the sink, plumbing, electrical and appliance changes, backsplash tile, flooring and painting are not included. Permits, if your jurisdiction requires one for this work, are not yet determined.',
       },
       {
         question: 'How long does a kitchen cabinet project take?',
@@ -48,7 +48,7 @@ export function getHubPillarFaqs(hubSlug: string): Array<{ question: string; ans
       {
         question: 'How much do bathroom vanities cost in Meridian or Boise?',
         answer:
-          'Single vanity refreshes often plan $2,500 to $8,000 for cabinetry. Double vanities with custom storage and mirrors commonly reach $6,000 to $18,000+ before tops and plumbing (2026).',
+          'Our instant estimate gives a preliminary range of $2,109 to $9,960 across the four finish levels, Essential to Luxury (December 2026), for a single vanity 24 to 36 inches wide with a top, with the existing vanity removed. A double vanity 60 to 72 inches wide with a top is $4,224 to $16,160 on the same basis. Moving plumbing or electrical, flooring, wall repair and painting behind the old vanity, mirrors and lighting are not included.',
       },
       {
         question: 'What should I plan for a floating vanity?',
@@ -90,7 +90,7 @@ export function getHubPillarFaqs(hubSlug: string): Array<{ question: string; ans
       {
         question: 'How much do built-ins and closet systems cost in Boise?',
         answer:
-          'Reach-in closets often plan $1,500 to $5,000. Full wall units, mudroom lockers, and pantry systems commonly run $4,000 to $25,000+ depending on size and finish (2026, installed).',
+          'Our instant estimate gives these preliminary ranges across the four finish levels, Essential to Luxury (December 2026): $1,245 to $3,460 for a walk-in closet system on an 8 foot wall, $3,504 to $11,900 for mudroom lockers and a bench on an 8 foot wall, and $3,731 to $11,070 for built-in bookshelves with lower doors on an 8 foot wall. Electrical, lighting and plumbing, and wall repair and painting around the new built-in, are not included. For a pantry system or a reach-in closet, request a quote.',
       },
       {
         question: 'What rooms benefit most from custom built-ins?',
@@ -132,7 +132,7 @@ export function getHubPillarFaqs(hubSlug: string): Array<{ question: string; ans
       {
         question: 'How much does whole-home cabinetry cost in the Treasure Valley?',
         answer:
-          'Multi-room programs often plan $40,000 to $120,000+ installed in 2026, depending on room count, line, and finish consistency across spaces.',
+          'A whole-home program has no single preliminary range: it is priced room by room from your layouts, and room count, finish level and finish consistency across spaces set the total. Use the instant estimate for one room at a time, or request a quote for the whole program.',
       },
       {
         question: 'Should I order cabinets room by room or as one program?',

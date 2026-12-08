@@ -120,7 +120,7 @@ const boiseSections: ContentSection[] = [
   {
     h2: 'Costs and catalog in Boise',
     paragraphs: [
-      'Kitchen cabinet packages often plan from roughly $15,000–$45,000+; vanities vary with width and finish tier.',
+      'Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops are not included. Vanities vary with width and finish level.',
       `<a href="${PILLAR_COST}">Cost guide</a> · <a href="/cabinets/kitchen">Kitchen catalog</a> · <a href="/cabinets/bathroom">Bath catalog</a> · <a href="${PILLAR_TV}">Treasure Valley hub</a>.`,
     ],
   },

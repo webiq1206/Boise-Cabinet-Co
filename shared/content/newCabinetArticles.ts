@@ -93,7 +93,7 @@ const tier1Articles = [
     hubSlug: 'cabinet-costs',
     serviceUrl: '/cabinets/kitchen',
     quickAnswer:
-      'Kitchen cabinet cost per linear foot in Boise often plans $400–$1,200+ installed in 2026 depending on line, finish, and interior accessories, use LF only with a defined elevation, not as a whole-home shortcut.',
+      'For new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed, our instant estimate gives a preliminary range of $712 to $2,422 per foot of base cabinets across the four finish levels, Essential to Luxury (December 2026), with the uppers inside that figure and countertops not included. Use a per foot figure only with a defined elevation, not as a whole-home shortcut.',
     takeaways: [
       'Linear foot pricing needs a measured run list.',
       'Islands and tall units may price separately.',

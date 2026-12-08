@@ -342,7 +342,7 @@ const cabinetHardwareContent = `
 <p>If anyone in your home has limited grip or hand strength, hardware choice matters for comfort and independence. <strong>D-shaped and bar pulls</strong> are far easier to use than small round knobs, because you can hook a few fingers or even a wrist through them. Pulls on both doors and drawers, mounted so they are easy to reach, make a kitchen work for every age - a small decision with a big daily payoff, and a smart one for aging-in-place planning.</p>
 
 <h2 id="budget">How much does cabinet hardware cost?</h2>
-<p>Hardware typically runs <strong>3–5% of a cabinet budget</strong>, but the range is wide: basic knobs and pulls can be a few dollars each, while designer solid-brass or specialty pieces run $15–$40+ each. A typical kitchen needs 30–50 pieces, so the choice adds up. Because it is one of the easiest details to change later, some homeowners start modest and upgrade over time - but buying quality once usually feels better every day. For how hardware fits the overall number, see the <a href="/guides/boise-cabinet-cost-guide">Boise cabinet cost guide</a>.</p>
+<p>Hardware typically runs <strong>3 to 5% of a cabinet budget</strong>, but the range is wide: basic knobs and pulls cost the least, while designer solid-brass or specialty pieces cost several times as much each. A typical kitchen needs 30 to 50 pieces, so the choice adds up. Because it is one of the easiest details to change later, some homeowners start modest and upgrade over time - but buying quality once usually feels better every day. For how hardware fits the overall number, see the <a href="/guides/boise-cabinet-cost-guide">Boise cabinet cost guide</a>.</p>
 
 <h2 id="checklist">Hardware selection checklist</h2>
 <ul>
@@ -649,14 +649,14 @@ const cabinetConstructionContent = `
 `;
 
 const costPerLinearFootContent = `
-<p class="text-lg">Cabinet cost per linear foot is a rough pricing shorthand: you measure the total length of cabinet runs (in feet) and multiply by a per-foot rate. In the Boise area in 2026, custom cabinets commonly land in the range of <strong>$300 to $900+ per linear foot installed</strong>, depending on construction, finish, and accessories. It is useful for a ballpark, but it can mislead, because two kitchens of the same length can cost very differently based on drawers, specialty cabinets, and finish. Treat it as a starting estimate, not a quote.</p>
+<p class="text-lg">Cabinet cost per linear foot is a rough pricing shorthand: you measure the total length of cabinet runs (in feet) and multiply by a per-foot rate. For new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed, our <a href="/instant-estimate">instant estimate</a> gives a preliminary range of <strong>$712 to $2,422 per foot of base cabinets</strong> across the four finish levels, Essential to Luxury (December 2026), with the uppers inside that figure and countertops not included. It is useful for a ballpark, but it can mislead, because two kitchens of the same length can cost very differently based on drawers, specialty cabinets, and finish. Treat it as a starting estimate, not a quote.</p>
 
 <div class="summary-block">
   <p><strong>Key takeaways:</strong> Per-linear-foot is a ballpark, not a bid. Measure your runs, multiply by a rate, but know that drawers, tall/specialty cabinets, finish, and accessories swing the real number. For an accurate figure, you need a design and a written scope. <a href="/instant-estimate">Get an instant estimate</a>.</p>
 </div>
 
 <h2 id="what-it-means">What "per linear foot" actually measures</h2>
-<p>A linear foot is one foot of horizontal cabinet run measured along the wall, regardless of height. To estimate, you add up the lengths of your base cabinets (and often count wall cabinets separately or bundle them into the rate). A galley kitchen with 20 feet of cabinets at $500 per foot pencils out to roughly $10,000 for cabinetry - as a starting point. The method is popular because it is quick and lets you compare rough scope, but it flattens a lot of important detail into a single number.</p>
+<p>A linear foot is one foot of horizontal cabinet run measured along the wall, regardless of height. To estimate, you add up the lengths of your base cabinets (and often count wall cabinets separately or bundle them into the rate). In our instant estimate, a medium kitchen with about 20 feet of base cabinets at Signature finish comes to a preliminary range of $871 to $925 per foot of base cabinets, or $17,429 to $18,490 in total (December 2026), as a starting point. The method is popular because it is quick and lets you compare rough scope, but it flattens a lot of important detail into a single number.</p>
 
 <h2 id="why-it-varies">Why the per-foot number varies so much</h2>
 <p>The same 20 feet can cost wildly different amounts. Here is what moves it:</p>
@@ -672,20 +672,21 @@ const costPerLinearFootContent = `
 <h2 id="ranges">Rough per-linear-foot ranges in the Treasure Valley</h2>
 <table>
   <thead>
-    <tr><th>Tier</th><th>Rough range (installed)</th><th>What you get</th></tr>
+    <tr><th>Finish level</th><th>Preliminary range per foot of base cabinets</th><th>Stated kitchen</th></tr>
   </thead>
   <tbody>
-    <tr><td>Stock / entry</td><td>$150–$300/ft</td><td>Fixed sizes, basic construction</td></tr>
-    <tr><td>Semi-custom</td><td>$300–$550/ft</td><td>More options, better build</td></tr>
-    <tr><td>Custom</td><td>$500–$900+/ft</td><td>Exact fit, premium construction and finish</td></tr>
+    <tr><td>Essential</td><td>$712 to $757</td><td>Medium kitchen, about 20 feet of base cabinets, standard uppers, no island</td></tr>
+    <tr><td>Signature</td><td>$871 to $925</td><td>Same kitchen</td></tr>
+    <tr><td>Premium</td><td>$1,657 to $1,758</td><td>Same kitchen</td></tr>
+    <tr><td>Luxury</td><td>$2,283 to $2,422</td><td>Same kitchen</td></tr>
   </tbody>
 </table>
-<p>These are planning ranges, not quotes - your actual number depends on the mix above. Use them to sanity-check a budget, then confirm with a real design.</p>
+<p>These are preliminary ranges from our instant estimate (December 2026), not quotes, for new cabinets installed with the existing cabinets removed and countertops not included. Your actual number depends on the mix above. Use them to sanity-check a budget, then confirm with a real design.</p>
 
 <h2 id="how-to-estimate">How to estimate your project</h2>
 <ol>
   <li>Measure the total length of your base cabinet runs in feet.</li>
-  <li>Pick a per-foot rate for your tier from the table above.</li>
+  <li>Pick the per-foot range for your finish level from the table above.</li>
   <li>Multiply for a rough cabinetry figure.</li>
   <li>Add for tall/specialty cabinets, an island, and premium finish or hardware.</li>
   <li>Remember countertops, appliances, and other trades are separate.</li>
@@ -695,7 +696,7 @@ const costPerLinearFootContent = `
 </div>
 
 <h2 id="pitfalls">Where per-foot pricing misleads</h2>
-<p>Be careful using per-linear-foot to compare two companies. One quote's "$400 per foot" might include plywood boxes, soft-close everything, and a painted finish, while another's includes particleboard and basic hardware. The rate looks similar; the cabinets are not. Always compare what is actually in the price - construction, finish, and included accessories - rather than the headline number. A slightly higher per-foot rate with better construction is usually the better long-term value.</p>
+<p>Be careful using per-linear-foot to compare two companies. One quote's per-foot rate might include plywood boxes, soft-close everything, and a painted finish, while another's includes particleboard and basic hardware. The rate looks similar; the cabinets are not. Always compare what is actually in the price - construction, finish, and included accessories - rather than the headline number. A slightly higher per-foot rate with better construction is usually the better long-term value.</p>
 
 <h2 id="beyond-cabinets">What the number leaves out</h2>
 <p>Per-linear-foot pricing covers the cabinetry, but a kitchen project has more: countertops, sink and faucet, backsplash, appliances, lighting, and any electrical or plumbing changes. When you set a budget, hold the cabinet number in one bucket and these related costs in another so nothing surprises you. For the full local picture, the <a href="/guides/boise-cabinet-cost-guide">Boise cabinet cost guide</a> breaks down every line.</p>
@@ -707,11 +708,11 @@ const costPerLinearFootContent = `
 <p>An island can quietly double the cabinetry in a kitchen while adding little wall length, so it breaks the per-linear-foot shortcut. Islands often carry drawers on one side, seating overhang and finished panels on the other, and sometimes a sink or cooktop cutout - all of which add cost that a simple wall measurement misses. The same goes for tall pantries, appliance panels that hide the dishwasher or fridge, glass-front display cabinets, and clever corner solutions. Each of these is worth the money for the function it adds, but each also nudges your true cost above a flat per-foot figure. When you sketch a budget, list these specialty pieces separately so they are not lost in the averages.</p>
 
 <h2 id="size-examples">Rough examples by kitchen size</h2>
-<p>To make the ranges tangible, here is how the math tends to look for custom cabinetry in the Treasure Valley. These are planning illustrations, not quotes:</p>
+<p>To make the ranges tangible, here is how the numbers look in our instant estimate (December 2026) for new cabinets installed with standard uppers and the existing cabinets removed, countertops not included. These are preliminary ranges, not quotes:</p>
 <ul>
-  <li><strong>Small kitchen (~15 linear feet):</strong> at roughly $500–$700 per foot, cabinetry lands around $7,500–$10,500, before an island or premium finishes.</li>
-  <li><strong>Mid-size kitchen (~25 linear feet):</strong> at a similar rate, roughly $12,500–$17,500, with a modest island pushing it higher.</li>
-  <li><strong>Large kitchen (~35+ linear feet with an island):</strong> often $20,000–$30,000+ for custom cabinetry, driven by drawer banks, tall cabinets, and finish.</li>
+  <li><strong>Small kitchen (about 14 feet of base cabinets, no island):</strong> $697 to $893 per foot of base cabinets, or $9,769 to $12,500 in total, at Essential to Signature finish.</li>
+  <li><strong>Medium kitchen (about 20 feet of base cabinets):</strong> $14,253 to $18,490 with no island at Essential to Signature finish, and $17,498 to $23,560 with island cabinets of about 8 feet.</li>
+  <li><strong>Large kitchen (about 26 feet of base cabinets, with island cabinets of about 8 feet):</strong> $20,782 to $27,690 at Essential to Signature finish and $49,382 to $72,210 at Premium to Luxury finish.</li>
 </ul>
 <p>Notice how quickly finish and specialty pieces move these numbers - which is exactly why a real design beats a per-foot guess. Our <a href="/instant-estimate">instant estimate</a> turns your specific room and choices into a preliminary price range.</p>
 
@@ -787,14 +788,14 @@ const rtaCabinetsContent = `
 `;
 
 const customCabinetCostContent = `
-<p class="text-lg">Custom kitchen cabinets typically cost <strong>$500 to $1,200+ per linear foot installed</strong> in 2026, which puts a full custom kitchen in roughly the <strong>$15,000 to $45,000+</strong> range depending on size, materials, finish, and complexity. In the Boise and Treasure Valley market, most custom kitchens land somewhere in the middle of that spread. The biggest cost drivers are the size of the kitchen, the construction and finish you choose, and how many drawers and specialty cabinets you include - not any single line item. The most accurate way to know your number is a design and a written scope, but the ranges below will get you a confident ballpark.</p>
+<p class="text-lg">For new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed, our <a href="/instant-estimate">instant estimate</a> gives a preliminary range of <strong>$14,253 to $48,430</strong> across the four finish levels, Essential to Luxury (December 2026), which is <strong>$712 to $2,422 per foot of base cabinets</strong>. Countertops are not included. The biggest cost drivers are the size of the kitchen, the construction and finish you choose, and how many drawers and specialty cabinets you include - not any single line item. The most accurate way to know your number is a design and a written scope, but the ranges below will get you a confident ballpark.</p>
 
 <div class="summary-block">
-  <p><strong>Key takeaways:</strong> Custom kitchen cabinets run about $500–$1,200+ per linear foot installed, or roughly $15,000–$45,000+ for a full kitchen. Size, construction, finish, and specialty cabinets move the number most. Get a real range with our <a href="/instant-estimate">instant estimate</a>.</p>
+  <p><strong>Key takeaways:</strong> New cabinets for a medium kitchen with about 20 feet of base cabinets come to a preliminary range of $14,253 to $48,430 in our instant estimate (December 2026, Essential to Luxury finish, countertops not included). Size, construction, finish, and specialty cabinets move the number most. Get a real range with our <a href="/instant-estimate">instant estimate</a>.</p>
 </div>
 
 <h2 id="ranges">What custom kitchen cabinets cost</h2>
-<p>Because every custom kitchen is different, it helps to think in ranges rather than a single price. Per linear foot - the length of your cabinet runs - custom cabinetry commonly falls between $500 and $1,200 or more installed, with the high end reflecting premium materials, intricate door styles, specialty finishes, and loaded storage. Translated to a whole kitchen, a smaller custom kitchen might start around $15,000, a mid-size kitchen often lands in the $20,000 to $30,000 range, and a large kitchen with an island, tall cabinets, and high-end finishes can climb past $45,000. These figures are for cabinetry; countertops, appliances, and other trades are separate. The wide spread is not vague pricing - it reflects how many choices go into a custom kitchen.</p>
+<p>Because every custom kitchen is different, it helps to think in ranges rather than a single price. In our instant estimate (December 2026), new cabinets installed with standard uppers, no island and the existing cabinets removed come to a preliminary range of $9,769 to $32,730 for a small kitchen with about 14 feet of base cabinets, $14,253 to $48,430 for a medium kitchen with about 20 feet, and $17,537 to $59,880 for a large kitchen with about 26 feet, each across the four finish levels from Essential to Luxury. A large kitchen with uppers to the ceiling and island cabinets of about 8 feet is $27,322 to $92,920. In the estimator's own words, these are not included: plumbing, electrical and appliance changes; backsplash tile, flooring and painting; countertops and reconnecting the sink. Permits, if your jurisdiction requires one for this work, are not yet determined. The wide spread is not vague pricing. It reflects how many choices go into a custom kitchen.</p>
 
 <h2 id="drivers">What drives the cost</h2>
 <p>Understanding the drivers helps you steer the budget with intention. The single biggest factor is simply <strong>size</strong> - more linear feet of cabinets means more materials and labor. After that, <strong>construction quality</strong> matters: plywood boxes, dovetailed solid-wood drawers, and soft-close everything cost more than particleboard and basic hardware, and they are worth it for longevity. <strong>Finish</strong> is a major swing factor, with painted and specialty finishes generally costing more than a basic stain. <strong>Door style</strong> plays a role too, as inset and intricate profiles cost more than simple Shaker or slab. <strong>Storage and specialty cabinets</strong> - drawer banks, pantries, appliance panels, and clever corner solutions - each add cost for the function they deliver. Finally, <strong>layout complexity and installation</strong> - odd walls, tall ceilings, and tricky spaces - add labor. Together these explain why two kitchens of the same size can cost very differently.</p>
@@ -802,15 +803,15 @@ const customCabinetCostContent = `
 <h2 id="tiers">Custom vs stock vs semi-custom cost</h2>
 <table>
   <thead>
-    <tr><th>Tier</th><th>Rough per linear foot (installed)</th><th>What you get</th></tr>
+    <tr><th>Tier</th><th>What you get</th></tr>
   </thead>
   <tbody>
-    <tr><td>Stock / RTA</td><td>$150–$300</td><td>Fixed sizes, basic build, filler gaps</td></tr>
-    <tr><td>Semi-custom</td><td>$300–$550</td><td>More options and better construction</td></tr>
-    <tr><td>Custom</td><td>$500–$1,200+</td><td>Exact fit, premium construction and finish</td></tr>
+    <tr><td>Stock / RTA</td><td>Fixed sizes, basic build, filler gaps</td></tr>
+    <tr><td>Semi-custom</td><td>More options and better construction</td></tr>
+    <tr><td>Custom</td><td>Exact fit, premium construction and finish</td></tr>
   </tbody>
 </table>
-<p>Custom costs more up front, but for a home you will keep, the exact fit, maximized storage, and construction that lasts often make it the better long-term value. For a deeper comparison, see <a href="/blog/stock-vs-custom-cabinets-boise">stock vs custom cabinets</a> and <a href="/blog/cabinet-cost-per-linear-foot">cost per linear foot</a>.</p>
+<p>Stock and semi-custom prices vary by retailer, so we publish none here. For custom cabinetry, the preliminary instant estimate range for a medium kitchen with about 20 feet of base cabinets, standard uppers and no island is $712 to $2,422 per foot of base cabinets across Essential to Luxury finish (December 2026). Custom costs more up front, but for a home you will keep, the exact fit, maximized storage, and construction that lasts often make it the better long-term value. For a deeper comparison, see <a href="/blog/stock-vs-custom-cabinets-boise">stock vs custom cabinets</a> and <a href="/blog/cabinet-cost-per-linear-foot">cost per linear foot</a>.</p>
 
 <h2 id="whats-included">What is (and isn't) in the cabinet price</h2>
 <p>When you compare quotes, know what the number covers. A complete custom cabinet price generally includes the cabinets themselves, the door style and finish, hardware, delivery, and professional installation. It usually does <em>not</em> include countertops, the sink and faucet, backsplash, appliances, lighting, flooring, or any electrical and plumbing changes - those are separate line items in a kitchen budget. Setting cabinets in one bucket and these related costs in another keeps your planning honest and prevents mid-project surprises. For a full local breakdown of every line, the <a href="/guides/boise-cabinet-cost-guide">Boise cabinet cost guide</a> lays it out.</p>
@@ -825,7 +826,7 @@ const customCabinetCostContent = `
 <p>For a fast, credible ballpark, measure the length of your base-cabinet runs in feet and multiply by a per-foot rate for your tier, then add for an island, tall cabinets, and premium finish or hardware. For more accuracy, our <a href="/instant-estimate">instant estimate</a> turns your room, size, and style into a preliminary price range, accounting for the details a flat rate misses. When you are ready for a firm number, an in-home design visit produces a written scope you can budget around with confidence.</p>
 
 <h2 id="bottom-line">The bottom line</h2>
-<p>Custom kitchen cabinets are an investment - commonly $15,000 to $45,000 or more for a full Treasure Valley kitchen - but they are also one of the most-used, longest-lived parts of your home. The price reflects real choices about size, construction, finish, and storage, which means you have genuine control over where your budget goes. Spend on the bones and the cabinets you touch every day, be intentional about extras, and you will get a kitchen that fits your life perfectly and holds its beauty for decades. When you want to know your specific number, a quick estimate or a free design visit will replace guesswork with a plan.</p>
+<p>Custom kitchen cabinets are an investment, a preliminary $14,253 to $48,430 in our instant estimate for the medium kitchen described above (December 2026), but they are also one of the most-used, longest-lived parts of your home. The price reflects real choices about size, construction, finish, and storage, which means you have genuine control over where your budget goes. Spend on the bones and the cabinets you touch every day, be intentional about extras, and you will get a kitchen that fits your life perfectly and holds its beauty for decades. When you want to know your specific number, a quick estimate or a free design visit will replace guesswork with a plan.</p>
 
 <h2 id="local">Why Treasure Valley costs differ from national averages</h2>
 <p>You will find plenty of national cabinet cost figures online, but the number that matters is the one for your market and your kitchen. Local labor rates, delivery distances, the availability of specific finishes and materials, and the mix of homes a company serves all shift the real range. In the Boise area, a strong local custom shop can often deliver better value than a big-box special order, because you are working directly with the team that designs, builds, and installs your kitchen rather than paying for layers of markup and middlemen. Older Treasure Valley homes with out-of-square walls and newer builds with soaring ceilings both push toward custom, since standard sizes leave gaps and wasted space that custom fills. The upshot is simple: use national averages as a loose sanity check, but trust a real local quote for your actual budget. A company that measures your space and puts a written scope in your hands is giving you a number you can plan around, not a nationwide guess.</p>
@@ -900,10 +901,10 @@ const standardCabinetSizesContent = `
 `;
 
 const bathroomVanityContent = `
-<p class="text-lg">A bathroom vanity combines your sink, storage, and countertop into one piece, and choosing the right one comes down to <strong>size, configuration, style, and quality</strong>. Standard vanity heights are 32 to 36 inches, depths are 21 inches, and widths range from 24 inches for a small powder room up to 72 inches or more for a double-sink master. A custom vanity, built to your exact space and storage needs, typically runs <strong>$1,500 to $6,000+ installed</strong> depending on size, material, and finish. The best vanity fits your room precisely, gives you the storage you actually need, and matches the style of your home.</p>
+<p class="text-lg">A bathroom vanity combines your sink, storage, and countertop into one piece, and choosing the right one comes down to <strong>size, configuration, style, and quality</strong>. Standard vanity heights are 32 to 36 inches, depths are 21 inches, and widths range from 24 inches for a small powder room up to 72 inches or more for a double-sink master. For a custom built vanity 4 feet wide, with the existing vanity removed, our <a href="/instant-estimate">instant estimate</a> gives a preliminary range of <strong>$3,854 to $11,620</strong> across the four finish levels, Essential to Luxury (December 2026). The best vanity fits your room precisely, gives you the storage you actually need, and matches the style of your home.</p>
 
 <div class="summary-block">
-  <p><strong>Key takeaways:</strong> Match the vanity to your space (single vs double, floating vs floor-standing), prioritize drawer storage, and choose quality construction that survives a humid bathroom. Custom vanities run about $1,500–$6,000+ installed. <a href="/cabinets/bathroom">See our bathroom vanities</a> or <a href="/instant-estimate">get an instant estimate</a>.</p>
+  <p><strong>Key takeaways:</strong> Match the vanity to your space (single vs double, floating vs floor-standing), prioritize drawer storage, and choose quality construction that survives a humid bathroom. A custom built vanity 4 feet wide is a preliminary $3,854 to $11,620 in our instant estimate (December 2026, Essential to Luxury finish). <a href="/cabinets/bathroom">See our bathroom vanities</a> or <a href="/instant-estimate">get an instant estimate</a>.</p>
 </div>
 
 <h2 id="sizes">Bathroom vanity sizes and dimensions</h2>
@@ -924,15 +925,17 @@ const bathroomVanityContent = `
 <h2 id="cost">What bathroom vanities cost</h2>
 <table>
   <thead>
-    <tr><th>Type</th><th>Rough cost (installed)</th></tr>
+    <tr><th>Vanity and stated inputs</th><th>Preliminary range, Essential to Luxury finish</th></tr>
   </thead>
   <tbody>
-    <tr><td>Stock / prefab vanity</td><td>$500–$1,500</td></tr>
-    <tr><td>Semi-custom</td><td>$1,500–$3,500</td></tr>
-    <tr><td>Custom (built to your space)</td><td>$2,500–$6,000+</td></tr>
+    <tr><td>Single vanity, 24 to 36 inches, with top</td><td>$2,109 to $9,960</td></tr>
+    <tr><td>Double vanity, 60 to 72 inches, with top</td><td>$4,224 to $16,160</td></tr>
+    <tr><td>Custom built vanity, 4 feet wide</td><td>$3,854 to $11,620</td></tr>
+    <tr><td>Custom floating vanity, 4 feet wide</td><td>$4,221 to $12,460</td></tr>
+    <tr><td>Single vanity with a linen tower</td><td>$3,009 to $13,640</td></tr>
   </tbody>
 </table>
-<p>Cost is driven by size, material, finish, the top and sink you choose, and any plumbing changes. A double vanity naturally costs more than a single, and premium stone or specialty storage adds up. For how vanities fit a broader budget in our market, see the <a href="/guides/boise-cabinet-cost-guide">Boise cabinet cost guide</a>.</p>
+<p>These are preliminary ranges from our instant estimate (December 2026), with the existing vanity removed. Moving plumbing or electrical, flooring, wall repair and painting behind the old vanity, mirrors and lighting are not included. Cost is driven by size, material, finish, the top and sink you choose, and any plumbing changes. A double vanity naturally costs more than a single, and premium stone or specialty storage adds up. For how vanities fit a broader budget in our market, see the <a href="/guides/boise-cabinet-cost-guide">Boise cabinet cost guide</a>.</p>
 
 <h2 id="quality">Judging vanity quality</h2>
 <p>A bathroom is the most demanding environment in the house for cabinetry - humidity, temperature swings, and splashes all test the build. Look for a <strong>plywood box</strong> rather than particleboard, which can swell if water reaches it, <strong>solid-wood dovetailed drawers</strong> on soft-close glides, <strong>adjustable soft-close hinges</strong>, and a durable, well-applied finish. A moisture-resistant, quality-built vanity will still look and function beautifully years later, while a bargain particleboard unit can delaminate and sag surprisingly fast in a bathroom. The same construction standards that make a great kitchen cabinet make a great vanity - see our <a href="/blog/cabinet-construction-quality-guide">cabinet construction quality guide</a>.</p>
@@ -1991,7 +1994,7 @@ export const PREMIUM_POSTS: BlogPostData[] = [
     metaDescription:
       'What cabinet cost per linear foot means, Treasure Valley ranges by tier, why it varies, and how to estimate your kitchen accurately (not just a per-foot guess).',
     excerpt:
-      'Cabinet cost per linear foot is a quick ballpark - roughly $300–$900+ installed for custom in Boise. Here is what it measures, why it varies, and how to estimate accurately.',
+      'Cabinet cost per linear foot is a quick ballpark: a preliminary $712 to $2,422 per foot of base cabinets in our instant estimate for a medium kitchen (December 2026, Essential to Luxury finish). Here is what it measures, why it varies, and how to estimate accurately.',
     content: costPerLinearFootContent,
     author: AUTHOR,
     category: 'Boise Cabinet Costs',
@@ -2000,17 +2003,17 @@ export const PREMIUM_POSTS: BlogPostData[] = [
     publishedAt: '2026-07-11',
     faqs: [
       { question: 'What does cabinet cost per linear foot mean?', answer: 'It is a pricing shorthand: you measure the total horizontal length of your cabinet runs in feet and multiply by a per-foot rate. It gives a quick ballpark for cabinetry cost but does not account for the mix of drawers, specialty cabinets, finish, and hardware that move the real price.' },
-      { question: 'How much do cabinets cost per linear foot in Boise?', answer: 'As a rough guide in the Treasure Valley, stock runs about $150–$300 per foot installed, semi-custom about $300–$550, and custom about $500–$900 or more, depending on construction, finish, and accessories. These are 2026 planning ranges for cabinetry, not quotes; countertops and other trades are separate.' },
+      { question: 'How much do cabinets cost per linear foot in Boise?', answer: 'In our instant estimate (December 2026), new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed, come to a preliminary range per foot of base cabinets of $712 to $757 at Essential finish, $871 to $925 at Signature, $1,657 to $1,758 at Premium and $2,283 to $2,422 at Luxury. The uppers are inside those figures; countertops and other trades are separate. These are preliminary ranges, not quotes.' },
       { question: 'Why does per-linear-foot cost vary so much?', answer: 'Two kitchens of the same length can cost very differently based on how many drawers versus doors you have, tall and specialty cabinets, box construction, finish, door style, hardware, and install complexity. That is why the same rate can hide very different cabinets.' },
       { question: 'Is per-linear-foot a reliable way to compare quotes?', answer: 'Not by itself. One per-foot rate may include plywood boxes and soft-close everything, while another at the same rate includes particleboard and basic hardware. Always compare what is actually in the price, meaning construction, finish, and accessories, not just the headline number.' },
       { question: 'How do I estimate my cabinet cost?', answer: 'Measure your base-cabinet runs in feet, multiply by a per-foot rate for your tier, then add for tall or specialty cabinets, an island, and premium finish or hardware. For an accurate figure, use a guided estimator or an in-home design visit that accounts for the details.' },
       { question: 'What does per-linear-foot pricing leave out?', answer: 'It covers cabinetry only. Countertops, sink and faucet, backsplash, appliances, lighting, and any electrical or plumbing changes are separate. Budget those in their own bucket so nothing surprises you.' },
     ],
     quickAnswer:
-      'Cabinet cost per linear foot is a ballpark: measure the length of your cabinet runs and multiply by a rate - roughly $300 to $900+ per foot installed for custom in the Boise area. It is useful for a first estimate, but drawers, specialty cabinets, finish, and hardware swing the real number, so confirm with a design.',
+      'Cabinet cost per linear foot is a ballpark: measure the length of your cabinet runs and multiply by a rate. For a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, our instant estimate gives a preliminary range of $712 to $2,422 per foot of base cabinets across Essential to Luxury finish (December 2026), installed, with the existing cabinets removed. It is useful for a first estimate, but drawers, specialty cabinets, finish, and hardware swing the real number, so confirm with a design.',
     keyTakeaways: [
       'Per-linear-foot is a ballpark, not a quote.',
-      'Boise custom commonly runs ~$300–$900+ per foot installed.',
+      'A medium kitchen is a preliminary $712 to $2,422 per foot of base cabinets in our instant estimate (December 2026).',
       'Drawers, specialty cabinets, construction, and finish move the real price.',
     ],
     relatedLinks: [
@@ -2071,9 +2074,9 @@ export const PREMIUM_POSTS: BlogPostData[] = [
     title: 'How much do custom kitchen cabinets cost? (2026 guide)',
     seoTitle: 'How Much Do Custom Kitchen Cabinets Cost? (2026)',
     metaDescription:
-      'Custom kitchen cabinets cost about $500–$1,200+ per linear foot, or $15,000–$45,000+ for a kitchen. What drives the price, tier comparison, and how to estimate.',
+      'Custom kitchen cabinets: a preliminary $14,253 to $48,430 for a medium kitchen in our instant estimate (December 2026). What drives the price and how to estimate.',
     excerpt:
-      'Custom kitchen cabinets run about $15,000–$45,000+ installed. Here is what drives the cost, how tiers compare, whether custom is worth it, and how to estimate your project.',
+      'A medium kitchen with about 20 feet of base cabinets comes to a preliminary $14,253 to $48,430 in our instant estimate (December 2026, Essential to Luxury finish). Here is what drives the cost, how tiers compare, whether custom is worth it, and how to estimate your project.',
     content: customCabinetCostContent,
     author: AUTHOR,
     category: 'Boise Cabinet Costs',
@@ -2081,7 +2084,7 @@ export const PREMIUM_POSTS: BlogPostData[] = [
     tags: ['cost', 'custom', 'budget', 'kitchen', 'boise'],
     publishedAt: '2026-07-11',
     faqs: [
-      { question: 'How much do custom kitchen cabinets cost?', answer: 'Custom kitchen cabinets typically cost about $500 to $1,200 or more per linear foot installed, which puts a full custom kitchen in the range of roughly $15,000 to $45,000+ depending on size, materials, finish, and complexity. Countertops, appliances, demolition and other trades are separate.' },
+      { question: 'How much do custom kitchen cabinets cost?', answer: 'For new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed, our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), or $712 to $2,422 per foot of base cabinets. Countertops, plumbing, electrical and appliance changes, backsplash tile, flooring and painting are not included.' },
       { question: 'What drives the cost of custom cabinets?', answer: 'The biggest factors are the size of the kitchen, construction quality (plywood boxes and dovetailed drawers cost more), finish (painted and specialty finishes cost more than basic stain), door style, and the number of drawers and specialty cabinets. Layout complexity and installation also add labor.' },
       { question: 'Are custom kitchen cabinets worth the money?', answer: 'For a home you will keep 10 or more years, custom is usually worth it for the exact fit, maximized storage, finish you love, and construction that lasts. For short-term homes or standard layouts on a tight budget, stock or semi-custom can be the smarter financial choice.' },
       { question: 'What is included in a custom cabinet price?', answer: 'A complete price generally includes the cabinets, door style and finish, hardware, delivery, and professional installation. It usually does not include countertops, sink and faucet, backsplash, appliances, lighting, or electrical and plumbing changes.' },
@@ -2089,9 +2092,9 @@ export const PREMIUM_POSTS: BlogPostData[] = [
       { question: 'How do I get an accurate cabinet estimate?', answer: 'Measure your base-cabinet runs and multiply by a per-foot rate for your tier, then add for an island, tall cabinets, and premium finish or hardware. For accuracy, use a guided online estimator or an in-home design visit that produces a written scope.' },
     ],
     quickAnswer:
-      'Custom kitchen cabinets typically cost $500 to $1,200+ per linear foot installed, or roughly $15,000 to $45,000+ for a full kitchen, depending on size, construction, finish, and specialty cabinets. The most accurate number comes from a design and a written scope.',
+      'For new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed, our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), countertops not included. Size, construction, finish, and specialty cabinets move the number. The most accurate number comes from a design and a written scope.',
     keyTakeaways: [
-      'Custom runs ~$500–$1,200+ per linear foot, ~$15k–$45k+ per kitchen.',
+      'A medium kitchen is a preliminary $14,253 to $48,430 in our instant estimate (December 2026), Essential to Luxury finish.',
       'Size, construction, finish, and specialty cabinets drive the price.',
       'Spend on the bones and daily-use cabinets; be selective on extras.',
     ],
@@ -2165,13 +2168,13 @@ export const PREMIUM_POSTS: BlogPostData[] = [
     faqs: [
       { question: 'What is the standard height of a bathroom vanity?', answer: 'Standard bathroom vanity heights range from 32 to 36 inches. The taller 36-inch "comfort height," matching kitchen counters, is increasingly popular for adults, while 32 inches can suit a kids bathroom.' },
       { question: 'What is the standard depth and width of a vanity?', answer: 'Standard vanity depth is 21 inches, with slim 18-inch options for tight spaces. Widths range from 24 to 30 inches for a small single vanity, 36 to 48 inches for a comfortable single, and 60 to 72 inches or more for a double-sink vanity.' },
-      { question: 'How much does a bathroom vanity cost?', answer: 'A stock or prefab vanity runs about $500 to $1,500, semi-custom about $1,500 to $3,500, and a custom vanity built to your space about $2,500 to $6,000 or more installed. Size, material, finish, the top and sink, and any plumbing changes drive the price.' },
+      { question: 'How much does a bathroom vanity cost?', answer: 'In our instant estimate (December 2026), with the existing vanity removed, the preliminary range across Essential to Luxury finish is $2,109 to $9,960 for a single vanity 24 to 36 inches wide with a top, $4,224 to $16,160 for a double vanity 60 to 72 inches wide with a top, and $3,854 to $11,620 for a custom built vanity 4 feet wide. Size, material, finish and the top drive the price; moving plumbing or electrical is not included.' },
       { question: 'Are floating vanities a good idea?', answer: 'Floating (wall-mounted) vanities look modern, make a small bathroom feel larger by showing floor beneath, and are easy to clean. They need solid blocking in the wall and offer slightly less storage than floor-standing vanities, so weigh storage needs against the look.' },
       { question: 'How do I get more storage in a bathroom vanity?', answer: 'Prioritize drawers over a single open under-sink cabinet, especially U-shaped drawers that wrap around the plumbing. Roll-out trays, a tilt-out tray at the sink, in-drawer outlets for charging, and a hamper pull-out all add usable, organized storage.' },
       { question: 'What makes a quality bathroom vanity?', answer: 'Because bathrooms are humid, look for a plywood box rather than particleboard, solid-wood dovetailed drawers on soft-close glides, adjustable soft-close hinges, and a durable, well-applied moisture-resistant finish. These details keep a vanity looking and working well for years.' },
     ],
     quickAnswer:
-      'Choose a bathroom vanity by size (heights 32–36 inches, 21-inch depth, widths from 24 inches to 72+ for a double), configuration (single or double, floating or floor-standing), storage (prioritize drawers), and quality (moisture-tough construction). Custom vanities run about $1,500 to $6,000+ installed.',
+      'Choose a bathroom vanity by size (heights 32 to 36 inches, 21-inch depth, widths from 24 inches to 72+ for a double), configuration (single or double, floating or floor-standing), storage (prioritize drawers), and quality (moisture-tough construction). A custom built vanity 4 feet wide is a preliminary $3,854 to $11,620 in our instant estimate (December 2026, Essential to Luxury finish), with the existing vanity removed.',
     keyTakeaways: [
       'Match size and configuration to your space and who uses it.',
       'Prioritize drawer storage, including U-shaped drawers around plumbing.',

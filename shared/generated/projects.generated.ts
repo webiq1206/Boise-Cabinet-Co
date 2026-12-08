@@ -3,7 +3,7 @@
 // Run `npm run projects:build` to regenerate.
 import type { SiteProject } from "@/shared/projects/types";
 
-export const PROJECTS_GENERATED_ON = "2026-11-19";
+export const PROJECTS_GENERATED_ON = "2026-12-08";
 
 export const PROJECTS: SiteProject[] = [
   {
@@ -51,8 +51,8 @@ export const PROJECTS: SiteProject[] = [
           "value": "About 9 weeks design to install"
         },
         {
-          "label": "Typical range",
-          "value": "Mid $20,000s installed"
+          "label": "Preliminary range",
+          "value": "See the instant estimate for your kitchen"
         }
       ],
       "links": [

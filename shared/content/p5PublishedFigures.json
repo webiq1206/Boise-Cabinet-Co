@@ -1,0 +1,4833 @@
+{
+  "about": "Preliminary customer ranges from the P5 instant estimator (the tool behind \"Get an instant estimate\"), one estimate per finish tier per case. Written by scripts/pricing/p5-published-figures.mts; do not edit by hand.",
+  "asOf": "December 2026",
+  "generatedOn": "2026-12-08",
+  "p5Commit": "8abe817",
+  "rulesVersion": "P5-BID-2026-11-25",
+  "costBookRelease": "P5-BID-2026-12-06",
+  "inputs": {
+    "brand": "cabinet",
+    "address": "A Boise address, no property record",
+    "finishes": {
+      "builder": "Essential",
+      "mid": "Signature",
+      "high": "Premium",
+      "luxury": "Luxury"
+    }
+  },
+  "cases": {
+    "kitchen-small": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, small kitchen (about 14 ft of base cabinets), standard uppers, no island, cabinets only, existing cabinets removed",
+      "inputs": {
+        "size": "small"
+      },
+      "feet": 14,
+      "feetLabel": "ft of base cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 9769,
+          "high": 10370,
+          "perFoot": {
+            "low": 697,
+            "high": 741
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 11772,
+          "high": 12500,
+          "perFoot": {
+            "low": 840,
+            "high": 893
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 22345,
+          "high": 23700,
+          "perFoot": {
+            "low": 1596,
+            "high": 1693
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 30864,
+          "high": 32730,
+          "perFoot": {
+            "low": 2204,
+            "high": 2338
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 9769,
+          "high": 12500,
+          "perFoot": {
+            "low": 697,
+            "high": 893
+          }
+        },
+        "signatureToPremium": {
+          "low": 11772,
+          "high": 23700,
+          "perFoot": {
+            "low": 840,
+            "high": 1693
+          }
+        },
+        "premiumToLuxury": {
+          "low": 22345,
+          "high": 32730,
+          "perFoot": {
+            "low": 1596,
+            "high": 2338
+          }
+        },
+        "allFinishes": {
+          "low": 9769,
+          "high": 32730,
+          "perFoot": {
+            "low": 697,
+            "high": 2338
+          }
+        }
+      }
+    },
+    "kitchen-medium": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, medium kitchen (about 20 ft of base cabinets), standard uppers, no island, cabinets only, existing cabinets removed",
+      "inputs": {
+        "size": "medium"
+      },
+      "feet": 20,
+      "feetLabel": "ft of base cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 14253,
+          "high": 15130,
+          "perFoot": {
+            "low": 712,
+            "high": 757
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 17429,
+          "high": 18490,
+          "perFoot": {
+            "low": 871,
+            "high": 925
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 33153,
+          "high": 35160,
+          "perFoot": {
+            "low": 1657,
+            "high": 1758
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 45670,
+          "high": 48430,
+          "perFoot": {
+            "low": 2283,
+            "high": 2422
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 14253,
+          "high": 18490,
+          "perFoot": {
+            "low": 712,
+            "high": 925
+          }
+        },
+        "signatureToPremium": {
+          "low": 17429,
+          "high": 35160,
+          "perFoot": {
+            "low": 871,
+            "high": 1758
+          }
+        },
+        "premiumToLuxury": {
+          "low": 33153,
+          "high": 48430,
+          "perFoot": {
+            "low": 1657,
+            "high": 2422
+          }
+        },
+        "allFinishes": {
+          "low": 14253,
+          "high": 48430,
+          "perFoot": {
+            "low": 712,
+            "high": 2422
+          }
+        }
+      }
+    },
+    "kitchen-large": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, large kitchen (about 26 ft of base cabinets), standard uppers, no island, cabinets only, existing cabinets removed",
+      "inputs": {
+        "size": "large"
+      },
+      "feet": 26,
+      "feetLabel": "ft of base cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 17537,
+          "high": 18600,
+          "perFoot": {
+            "low": 674,
+            "high": 716
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 21336,
+          "high": 22630,
+          "perFoot": {
+            "low": 820,
+            "high": 871
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 41062,
+          "high": 43540,
+          "perFoot": {
+            "low": 1579,
+            "high": 1675
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 56476,
+          "high": 59880,
+          "perFoot": {
+            "low": 2172,
+            "high": 2304
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 17537,
+          "high": 22630,
+          "perFoot": {
+            "low": 674,
+            "high": 871
+          }
+        },
+        "signatureToPremium": {
+          "low": 21336,
+          "high": 43540,
+          "perFoot": {
+            "low": 820,
+            "high": 1675
+          }
+        },
+        "premiumToLuxury": {
+          "low": 41062,
+          "high": 59880,
+          "perFoot": {
+            "low": 1579,
+            "high": 2304
+          }
+        },
+        "allFinishes": {
+          "low": 17537,
+          "high": 59880,
+          "perFoot": {
+            "low": 674,
+            "high": 2304
+          }
+        }
+      }
+    },
+    "kitchen-small-ready": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, small kitchen (about 14 ft of base cabinets), standard uppers, no island, cabinets only, space ready (nothing to remove)",
+      "inputs": {
+        "size": "small",
+        "removal": "no"
+      },
+      "feet": 14,
+      "feetLabel": "ft of base cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 8695,
+          "high": 9230,
+          "perFoot": {
+            "low": 621,
+            "high": 660
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 10699,
+          "high": 11350,
+          "perFoot": {
+            "low": 764,
+            "high": 811
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 21272,
+          "high": 22550,
+          "perFoot": {
+            "low": 1519,
+            "high": 1611
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 29791,
+          "high": 31590,
+          "perFoot": {
+            "low": 2127,
+            "high": 2257
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 8695,
+          "high": 11350,
+          "perFoot": {
+            "low": 621,
+            "high": 811
+          }
+        },
+        "signatureToPremium": {
+          "low": 10699,
+          "high": 22550,
+          "perFoot": {
+            "low": 764,
+            "high": 1611
+          }
+        },
+        "premiumToLuxury": {
+          "low": 21272,
+          "high": 31590,
+          "perFoot": {
+            "low": 1519,
+            "high": 2257
+          }
+        },
+        "allFinishes": {
+          "low": 8695,
+          "high": 31590,
+          "perFoot": {
+            "low": 621,
+            "high": 2257
+          }
+        }
+      }
+    },
+    "kitchen-medium-ready": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, medium kitchen (about 20 ft of base cabinets), standard uppers, no island, cabinets only, space ready (nothing to remove)",
+      "inputs": {
+        "size": "medium",
+        "removal": "no"
+      },
+      "feet": 20,
+      "feetLabel": "ft of base cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 12744,
+          "high": 13520,
+          "perFoot": {
+            "low": 637,
+            "high": 676
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 15920,
+          "high": 16890,
+          "perFoot": {
+            "low": 796,
+            "high": 845
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 31645,
+          "high": 33550,
+          "perFoot": {
+            "low": 1582,
+            "high": 1678
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 44161,
+          "high": 46820,
+          "perFoot": {
+            "low": 2208,
+            "high": 2341
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 12744,
+          "high": 16890,
+          "perFoot": {
+            "low": 637,
+            "high": 845
+          }
+        },
+        "signatureToPremium": {
+          "low": 15920,
+          "high": 33550,
+          "perFoot": {
+            "low": 796,
+            "high": 1678
+          }
+        },
+        "premiumToLuxury": {
+          "low": 31645,
+          "high": 46820,
+          "perFoot": {
+            "low": 1582,
+            "high": 2341
+          }
+        },
+        "allFinishes": {
+          "low": 12744,
+          "high": 46820,
+          "perFoot": {
+            "low": 637,
+            "high": 2341
+          }
+        }
+      }
+    },
+    "kitchen-large-ready": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, large kitchen (about 26 ft of base cabinets), standard uppers, no island, cabinets only, space ready (nothing to remove)",
+      "inputs": {
+        "size": "large",
+        "removal": "no"
+      },
+      "feet": 26,
+      "feetLabel": "ft of base cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 15593,
+          "high": 16540,
+          "perFoot": {
+            "low": 599,
+            "high": 637
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 19391,
+          "high": 20570,
+          "perFoot": {
+            "low": 745,
+            "high": 792
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 39117,
+          "high": 41480,
+          "perFoot": {
+            "low": 1504,
+            "high": 1596
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 54532,
+          "high": 57820,
+          "perFoot": {
+            "low": 2097,
+            "high": 2224
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 15593,
+          "high": 20570,
+          "perFoot": {
+            "low": 599,
+            "high": 792
+          }
+        },
+        "signatureToPremium": {
+          "low": 19391,
+          "high": 41480,
+          "perFoot": {
+            "low": 745,
+            "high": 1596
+          }
+        },
+        "premiumToLuxury": {
+          "low": 39117,
+          "high": 57820,
+          "perFoot": {
+            "low": 1504,
+            "high": 2224
+          }
+        },
+        "allFinishes": {
+          "low": 15593,
+          "high": 57820,
+          "perFoot": {
+            "low": 599,
+            "high": 2224
+          }
+        }
+      }
+    },
+    "kitchen-small-stacked": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, small kitchen, uppers to the ceiling, no island, cabinets only, existing cabinets removed",
+      "inputs": {
+        "size": "small",
+        "uppers": "stacked"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 13693,
+          "high": 14530
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 17450,
+          "high": 18510
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 28933,
+          "high": 30690
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 42584,
+          "high": 45160
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 13693,
+          "high": 18510
+        },
+        "signatureToPremium": {
+          "low": 17450,
+          "high": 30690
+        },
+        "premiumToLuxury": {
+          "low": 28933,
+          "high": 45160
+        },
+        "allFinishes": {
+          "low": 13693,
+          "high": 45160
+        }
+      }
+    },
+    "kitchen-medium-stacked": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, medium kitchen, uppers to the ceiling, no island, cabinets only, existing cabinets removed",
+      "inputs": {
+        "size": "medium",
+        "uppers": "stacked"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 19485,
+          "high": 20670
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 25000,
+          "high": 26520
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 41938,
+          "high": 44470
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 61297,
+          "high": 64990
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 19485,
+          "high": 26520
+        },
+        "signatureToPremium": {
+          "low": 25000,
+          "high": 44470
+        },
+        "premiumToLuxury": {
+          "low": 41938,
+          "high": 64990
+        },
+        "allFinishes": {
+          "low": 19485,
+          "high": 64990
+        }
+      }
+    },
+    "kitchen-large-stacked": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, large kitchen, uppers to the ceiling, no island, cabinets only, existing cabinets removed",
+      "inputs": {
+        "size": "large",
+        "uppers": "stacked"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 24077,
+          "high": 25540
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 30799,
+          "high": 32660
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 52042,
+          "high": 55170
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 76009,
+          "high": 80580
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 24077,
+          "high": 32660
+        },
+        "signatureToPremium": {
+          "low": 30799,
+          "high": 55170
+        },
+        "premiumToLuxury": {
+          "low": 52042,
+          "high": 80580
+        },
+        "allFinishes": {
+          "low": 24077,
+          "high": 80580
+        }
+      }
+    },
+    "kitchen-small-island": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, small kitchen, standard uppers, island cabinets (about 8 ft), cabinets only, existing cabinets removed",
+      "inputs": {
+        "size": "small",
+        "island": "yes"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 13014,
+          "high": 13810
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 16552,
+          "high": 17560
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 30665,
+          "high": 32520
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 42504,
+          "high": 45070
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 13014,
+          "high": 17560
+        },
+        "signatureToPremium": {
+          "low": 16552,
+          "high": 32520
+        },
+        "premiumToLuxury": {
+          "low": 30665,
+          "high": 45070
+        },
+        "allFinishes": {
+          "low": 13014,
+          "high": 45070
+        }
+      }
+    },
+    "kitchen-medium-island": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, medium kitchen, standard uppers, island cabinets (about 8 ft), cabinets only, existing cabinets removed",
+      "inputs": {
+        "size": "medium",
+        "island": "yes"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 17498,
+          "high": 18570
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 22209,
+          "high": 23560
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 41473,
+          "high": 43980
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 57310,
+          "high": 60770
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 17498,
+          "high": 23560
+        },
+        "signatureToPremium": {
+          "low": 22209,
+          "high": 43980
+        },
+        "premiumToLuxury": {
+          "low": 41473,
+          "high": 60770
+        },
+        "allFinishes": {
+          "low": 17498,
+          "high": 60770
+        }
+      }
+    },
+    "kitchen-large-island": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, large kitchen, standard uppers, island cabinets (about 8 ft), cabinets only, existing cabinets removed",
+      "inputs": {
+        "size": "large",
+        "island": "yes"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 20782,
+          "high": 22040
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 26116,
+          "high": 27690
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 49382,
+          "high": 52360
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 68116,
+          "high": 72210
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 20782,
+          "high": 27690
+        },
+        "signatureToPremium": {
+          "low": 26116,
+          "high": 52360
+        },
+        "premiumToLuxury": {
+          "low": 49382,
+          "high": 72210
+        },
+        "allFinishes": {
+          "low": 20782,
+          "high": 72210
+        }
+      }
+    },
+    "kitchen-large-island-stacked": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets, large kitchen, uppers to the ceiling, island cabinets (about 8 ft), cabinets only, existing cabinets removed",
+      "inputs": {
+        "size": "large",
+        "island": "yes",
+        "uppers": "stacked"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 27322,
+          "high": 28970
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 35579,
+          "high": 37720
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 60362,
+          "high": 63990
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 87649,
+          "high": 92920
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 27322,
+          "high": 37720
+        },
+        "signatureToPremium": {
+          "low": 35579,
+          "high": 63990
+        },
+        "premiumToLuxury": {
+          "low": 60362,
+          "high": 92920
+        },
+        "allFinishes": {
+          "low": 27322,
+          "high": 92920
+        }
+      }
+    },
+    "kitchen-medium-quartz": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets with quartz countertops, medium kitchen, standard uppers, no island, existing cabinets removed",
+      "inputs": {
+        "size": "medium",
+        "counter": "quartz"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 19263,
+          "high": 20440
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 23671,
+          "high": 25110
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 40628,
+          "high": 43090
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 55378,
+          "high": 58730
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 19263,
+          "high": 25110
+        },
+        "signatureToPremium": {
+          "low": 23671,
+          "high": 43090
+        },
+        "premiumToLuxury": {
+          "low": 40628,
+          "high": 58730
+        },
+        "allFinishes": {
+          "low": 19263,
+          "high": 58730
+        }
+      }
+    },
+    "kitchen-medium-granite": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets with granite countertops, medium kitchen, standard uppers, no island, existing cabinets removed",
+      "inputs": {
+        "size": "medium",
+        "counter": "granite"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 18416,
+          "high": 19550
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 23209,
+          "high": 24630
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 40628,
+          "high": 43090
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 57150,
+          "high": 60600
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 18416,
+          "high": 24630
+        },
+        "signatureToPremium": {
+          "low": 23209,
+          "high": 43090
+        },
+        "premiumToLuxury": {
+          "low": 40628,
+          "high": 60600
+        },
+        "allFinishes": {
+          "low": 18416,
+          "high": 60600
+        }
+      }
+    },
+    "kitchen-medium-butcher": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets with butcher block countertops, medium kitchen, standard uppers, no island, existing cabinets removed",
+      "inputs": {
+        "size": "medium",
+        "counter": "butcher"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 20341,
+          "high": 21590
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 24903,
+          "high": 26420
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 42399,
+          "high": 44970
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 57688,
+          "high": 61170
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 20341,
+          "high": 26420
+        },
+        "signatureToPremium": {
+          "low": 24903,
+          "high": 44970
+        },
+        "premiumToLuxury": {
+          "low": 42399,
+          "high": 61170
+        },
+        "allFinishes": {
+          "low": 20341,
+          "high": 61170
+        }
+      }
+    },
+    "kitchen-medium-laminate": {
+      "project": "kitchen-cabinets",
+      "label": "New kitchen cabinets with laminate countertops, medium kitchen, standard uppers, no island, existing cabinets removed",
+      "inputs": {
+        "size": "medium",
+        "counter": "laminate"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 17069,
+          "high": 18120
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 20938,
+          "high": 22220
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 37317,
+          "high": 39580
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 49911,
+          "high": 52930
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 17069,
+          "high": 22220
+        },
+        "signatureToPremium": {
+          "low": 20938,
+          "high": 39580
+        },
+        "premiumToLuxury": {
+          "low": 37317,
+          "high": 52930
+        },
+        "allFinishes": {
+          "low": 17069,
+          "high": 52930
+        }
+      }
+    },
+    "vanity-single": {
+      "project": "bathroom-vanity",
+      "label": "Single vanity, 24 to 36 inches, with top, existing vanity removed",
+      "inputs": {
+        "type": "single"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 2109,
+          "high": 2240
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 3129,
+          "high": 3300
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 5051,
+          "high": 5320
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 9467,
+          "high": 9960
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 2109,
+          "high": 3300
+        },
+        "signatureToPremium": {
+          "low": 3129,
+          "high": 5320
+        },
+        "premiumToLuxury": {
+          "low": 5051,
+          "high": 9960
+        },
+        "allFinishes": {
+          "low": 2109,
+          "high": 9960
+        }
+      }
+    },
+    "vanity-double": {
+      "project": "bathroom-vanity",
+      "label": "Double vanity, 60 to 72 inches, with top, existing vanity removed",
+      "inputs": {
+        "type": "double"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 4224,
+          "high": 4460
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 5998,
+          "high": 6310
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 9341,
+          "high": 9820
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 15375,
+          "high": 16160
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 4224,
+          "high": 6310
+        },
+        "signatureToPremium": {
+          "low": 5998,
+          "high": 9820
+        },
+        "premiumToLuxury": {
+          "low": 9341,
+          "high": 16160
+        },
+        "allFinishes": {
+          "low": 4224,
+          "high": 16160
+        }
+      }
+    },
+    "vanity-custom-3": {
+      "project": "bathroom-vanity",
+      "label": "Custom built vanity, 3 ft wide, existing vanity removed",
+      "inputs": {
+        "type": "custom",
+        "width": 3
+      },
+      "feet": 3,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 3381,
+          "high": 3600,
+          "perFoot": {
+            "low": 1127,
+            "high": 1200
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 4399,
+          "high": 4670,
+          "perFoot": {
+            "low": 1466,
+            "high": 1557
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 6358,
+          "high": 6750,
+          "perFoot": {
+            "low": 2119,
+            "high": 2250
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 9377,
+          "high": 9960,
+          "perFoot": {
+            "low": 3125,
+            "high": 3320
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 3381,
+          "high": 4670,
+          "perFoot": {
+            "low": 1127,
+            "high": 1557
+          }
+        },
+        "signatureToPremium": {
+          "low": 4399,
+          "high": 6750,
+          "perFoot": {
+            "low": 1466,
+            "high": 2250
+          }
+        },
+        "premiumToLuxury": {
+          "low": 6358,
+          "high": 9960,
+          "perFoot": {
+            "low": 2119,
+            "high": 3320
+          }
+        },
+        "allFinishes": {
+          "low": 3381,
+          "high": 9960,
+          "perFoot": {
+            "low": 1127,
+            "high": 3320
+          }
+        }
+      }
+    },
+    "vanity-custom-4": {
+      "project": "bathroom-vanity",
+      "label": "Custom built vanity, 4 ft wide, existing vanity removed",
+      "inputs": {
+        "type": "custom",
+        "width": 4
+      },
+      "feet": 4,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 3854,
+          "high": 4100,
+          "perFoot": {
+            "low": 963,
+            "high": 1025
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 5101,
+          "high": 5420,
+          "perFoot": {
+            "low": 1275,
+            "high": 1355
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 7469,
+          "high": 7940,
+          "perFoot": {
+            "low": 1867,
+            "high": 1985
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 10944,
+          "high": 11620,
+          "perFoot": {
+            "low": 2736,
+            "high": 2905
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 3854,
+          "high": 5420,
+          "perFoot": {
+            "low": 963,
+            "high": 1355
+          }
+        },
+        "signatureToPremium": {
+          "low": 5101,
+          "high": 7940,
+          "perFoot": {
+            "low": 1275,
+            "high": 1985
+          }
+        },
+        "premiumToLuxury": {
+          "low": 7469,
+          "high": 11620,
+          "perFoot": {
+            "low": 1867,
+            "high": 2905
+          }
+        },
+        "allFinishes": {
+          "low": 3854,
+          "high": 11620,
+          "perFoot": {
+            "low": 963,
+            "high": 2905
+          }
+        }
+      }
+    },
+    "vanity-custom-5": {
+      "project": "bathroom-vanity",
+      "label": "Custom built vanity, 5 ft wide, existing vanity removed",
+      "inputs": {
+        "type": "custom",
+        "width": 5
+      },
+      "feet": 5,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 5929,
+          "high": 6300,
+          "perFoot": {
+            "low": 1185,
+            "high": 1260
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 7737,
+          "high": 8210,
+          "perFoot": {
+            "low": 1547,
+            "high": 1642
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 11247,
+          "high": 11940,
+          "perFoot": {
+            "low": 2249,
+            "high": 2388
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 16828,
+          "high": 17850,
+          "perFoot": {
+            "low": 3365,
+            "high": 3570
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 5929,
+          "high": 8210,
+          "perFoot": {
+            "low": 1185,
+            "high": 1642
+          }
+        },
+        "signatureToPremium": {
+          "low": 7737,
+          "high": 11940,
+          "perFoot": {
+            "low": 1547,
+            "high": 2388
+          }
+        },
+        "premiumToLuxury": {
+          "low": 11247,
+          "high": 17850,
+          "perFoot": {
+            "low": 2249,
+            "high": 3570
+          }
+        },
+        "allFinishes": {
+          "low": 5929,
+          "high": 17850,
+          "perFoot": {
+            "low": 1185,
+            "high": 3570
+          }
+        }
+      }
+    },
+    "vanity-custom-6": {
+      "project": "bathroom-vanity",
+      "label": "Custom built vanity, 6 ft wide, existing vanity removed",
+      "inputs": {
+        "type": "custom",
+        "width": 6
+      },
+      "feet": 6,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 6331,
+          "high": 6730,
+          "perFoot": {
+            "low": 1055,
+            "high": 1122
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 8337,
+          "high": 8850,
+          "perFoot": {
+            "low": 1389,
+            "high": 1475
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 12227,
+          "high": 12970,
+          "perFoot": {
+            "low": 2037,
+            "high": 2162
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 18212,
+          "high": 19320,
+          "perFoot": {
+            "low": 3035,
+            "high": 3220
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 6331,
+          "high": 8850,
+          "perFoot": {
+            "low": 1055,
+            "high": 1475
+          }
+        },
+        "signatureToPremium": {
+          "low": 8337,
+          "high": 12970,
+          "perFoot": {
+            "low": 1389,
+            "high": 2162
+          }
+        },
+        "premiumToLuxury": {
+          "low": 12227,
+          "high": 19320,
+          "perFoot": {
+            "low": 2037,
+            "high": 3220
+          }
+        },
+        "allFinishes": {
+          "low": 6331,
+          "high": 19320,
+          "perFoot": {
+            "low": 1055,
+            "high": 3220
+          }
+        }
+      }
+    },
+    "vanity-floating-4": {
+      "project": "bathroom-vanity",
+      "label": "Custom floating vanity, 4 ft wide, existing vanity removed",
+      "inputs": {
+        "type": "floating",
+        "width": 4
+      },
+      "feet": 4,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 4221,
+          "high": 4490,
+          "perFoot": {
+            "low": 1055,
+            "high": 1123
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 5581,
+          "high": 5930,
+          "perFoot": {
+            "low": 1395,
+            "high": 1483
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 8069,
+          "high": 8570,
+          "perFoot": {
+            "low": 2017,
+            "high": 2143
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 11744,
+          "high": 12460,
+          "perFoot": {
+            "low": 2936,
+            "high": 3115
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 4221,
+          "high": 5930,
+          "perFoot": {
+            "low": 1055,
+            "high": 1483
+          }
+        },
+        "signatureToPremium": {
+          "low": 5581,
+          "high": 8570,
+          "perFoot": {
+            "low": 1395,
+            "high": 2143
+          }
+        },
+        "premiumToLuxury": {
+          "low": 8069,
+          "high": 12460,
+          "perFoot": {
+            "low": 2017,
+            "high": 3115
+          }
+        },
+        "allFinishes": {
+          "low": 4221,
+          "high": 12460,
+          "perFoot": {
+            "low": 1055,
+            "high": 3115
+          }
+        }
+      }
+    },
+    "vanity-floating-5": {
+      "project": "bathroom-vanity",
+      "label": "Custom floating vanity, 5 ft wide, existing vanity removed",
+      "inputs": {
+        "type": "floating",
+        "width": 5
+      },
+      "feet": 5,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 6388,
+          "high": 6780,
+          "perFoot": {
+            "low": 1277,
+            "high": 1356
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 8336,
+          "high": 8850,
+          "perFoot": {
+            "low": 1667,
+            "high": 1770
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 11996,
+          "high": 12730,
+          "perFoot": {
+            "low": 2399,
+            "high": 2546
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 17828,
+          "high": 18920,
+          "perFoot": {
+            "low": 3565,
+            "high": 3784
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 6388,
+          "high": 8850,
+          "perFoot": {
+            "low": 1277,
+            "high": 1770
+          }
+        },
+        "signatureToPremium": {
+          "low": 8336,
+          "high": 12730,
+          "perFoot": {
+            "low": 1667,
+            "high": 2546
+          }
+        },
+        "premiumToLuxury": {
+          "low": 11996,
+          "high": 18920,
+          "perFoot": {
+            "low": 2399,
+            "high": 3784
+          }
+        },
+        "allFinishes": {
+          "low": 6388,
+          "high": 18920,
+          "perFoot": {
+            "low": 1277,
+            "high": 3784
+          }
+        }
+      }
+    },
+    "vanity-floating-6": {
+      "project": "bathroom-vanity",
+      "label": "Custom floating vanity, 6 ft wide, existing vanity removed",
+      "inputs": {
+        "type": "floating",
+        "width": 6
+      },
+      "feet": 6,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 6881,
+          "high": 7310,
+          "perFoot": {
+            "low": 1146,
+            "high": 1219
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 9057,
+          "high": 9610,
+          "perFoot": {
+            "low": 1509,
+            "high": 1602
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 13127,
+          "high": 13920,
+          "perFoot": {
+            "low": 2187,
+            "high": 2320
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 19412,
+          "high": 20590,
+          "perFoot": {
+            "low": 3235,
+            "high": 3432
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 6881,
+          "high": 9610,
+          "perFoot": {
+            "low": 1146,
+            "high": 1602
+          }
+        },
+        "signatureToPremium": {
+          "low": 9057,
+          "high": 13920,
+          "perFoot": {
+            "low": 1509,
+            "high": 2320
+          }
+        },
+        "premiumToLuxury": {
+          "low": 13127,
+          "high": 20590,
+          "perFoot": {
+            "low": 2187,
+            "high": 3432
+          }
+        },
+        "allFinishes": {
+          "low": 6881,
+          "high": 20590,
+          "perFoot": {
+            "low": 1146,
+            "high": 3432
+          }
+        }
+      }
+    },
+    "vanity-single-linen": {
+      "project": "bathroom-vanity",
+      "label": "Single vanity with a linen tower, existing vanity removed",
+      "inputs": {
+        "type": "single",
+        "extras": "linen"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 3009,
+          "high": 3180
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 4629,
+          "high": 4880
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 7551,
+          "high": 7950
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 12967,
+          "high": 13640
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 3009,
+          "high": 4880
+        },
+        "signatureToPremium": {
+          "low": 4629,
+          "high": 7950
+        },
+        "premiumToLuxury": {
+          "low": 7551,
+          "high": 13640
+        },
+        "allFinishes": {
+          "low": 3009,
+          "high": 13640
+        }
+      }
+    },
+    "vanity-single-medicine": {
+      "project": "bathroom-vanity",
+      "label": "Single vanity with a recessed medicine cabinet, existing vanity removed",
+      "inputs": {
+        "type": "single",
+        "extras": "medicine"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 2432,
+          "high": 2570
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 3692,
+          "high": 3900
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 6046,
+          "high": 6370
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 10836,
+          "high": 11400
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 2432,
+          "high": 3900
+        },
+        "signatureToPremium": {
+          "low": 3692,
+          "high": 6370
+        },
+        "premiumToLuxury": {
+          "low": 6046,
+          "high": 11400
+        },
+        "allFinishes": {
+          "low": 2432,
+          "high": 11400
+        }
+      }
+    },
+    "refresh-paint-small": {
+      "project": "cabinet-refresh",
+      "label": "Professional cabinet painting, small kitchen (about 26 ft of cabinets), new pulls and knobs",
+      "inputs": {
+        "method": "paint",
+        "size": "small"
+      },
+      "feet": 26,
+      "feetLabel": "ft of cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 3904,
+          "high": 4150,
+          "perFoot": {
+            "low": 150,
+            "high": 160
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 5403,
+          "high": 5740,
+          "perFoot": {
+            "low": 207,
+            "high": 221
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 7361,
+          "high": 7810,
+          "perFoot": {
+            "low": 283,
+            "high": 301
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 9653,
+          "high": 10240,
+          "perFoot": {
+            "low": 371,
+            "high": 394
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 3904,
+          "high": 5740,
+          "perFoot": {
+            "low": 150,
+            "high": 221
+          }
+        },
+        "signatureToPremium": {
+          "low": 5403,
+          "high": 7810,
+          "perFoot": {
+            "low": 207,
+            "high": 301
+          }
+        },
+        "premiumToLuxury": {
+          "low": 7361,
+          "high": 10240,
+          "perFoot": {
+            "low": 283,
+            "high": 394
+          }
+        },
+        "allFinishes": {
+          "low": 3904,
+          "high": 10240,
+          "perFoot": {
+            "low": 150,
+            "high": 394
+          }
+        }
+      }
+    },
+    "refresh-paint-medium": {
+      "project": "cabinet-refresh",
+      "label": "Professional cabinet painting, medium kitchen (about 36 ft of cabinets), new pulls and knobs",
+      "inputs": {
+        "method": "paint",
+        "size": "medium"
+      },
+      "feet": 36,
+      "feetLabel": "ft of cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 5271,
+          "high": 5600,
+          "perFoot": {
+            "low": 146,
+            "high": 156
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 7229,
+          "high": 7670,
+          "perFoot": {
+            "low": 200,
+            "high": 214
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 9737,
+          "high": 10330,
+          "perFoot": {
+            "low": 270,
+            "high": 287
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 12487,
+          "high": 13250,
+          "perFoot": {
+            "low": 346,
+            "high": 369
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 5271,
+          "high": 7670,
+          "perFoot": {
+            "low": 146,
+            "high": 214
+          }
+        },
+        "signatureToPremium": {
+          "low": 7229,
+          "high": 10330,
+          "perFoot": {
+            "low": 200,
+            "high": 287
+          }
+        },
+        "premiumToLuxury": {
+          "low": 9737,
+          "high": 13250,
+          "perFoot": {
+            "low": 270,
+            "high": 369
+          }
+        },
+        "allFinishes": {
+          "low": 5271,
+          "high": 13250,
+          "perFoot": {
+            "low": 146,
+            "high": 369
+          }
+        }
+      }
+    },
+    "refresh-paint-large": {
+      "project": "cabinet-refresh",
+      "label": "Professional cabinet painting, large kitchen (about 46 ft of cabinets), new pulls and knobs",
+      "inputs": {
+        "method": "paint",
+        "size": "large"
+      },
+      "feet": 46,
+      "feetLabel": "ft of cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 6639,
+          "high": 7050,
+          "perFoot": {
+            "low": 144,
+            "high": 154
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 9055,
+          "high": 9610,
+          "perFoot": {
+            "low": 196,
+            "high": 209
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 12113,
+          "high": 12850,
+          "perFoot": {
+            "low": 263,
+            "high": 280
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 15322,
+          "high": 16250,
+          "perFoot": {
+            "low": 333,
+            "high": 354
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 6639,
+          "high": 9610,
+          "perFoot": {
+            "low": 144,
+            "high": 209
+          }
+        },
+        "signatureToPremium": {
+          "low": 9055,
+          "high": 12850,
+          "perFoot": {
+            "low": 196,
+            "high": 280
+          }
+        },
+        "premiumToLuxury": {
+          "low": 12113,
+          "high": 16250,
+          "perFoot": {
+            "low": 263,
+            "high": 354
+          }
+        },
+        "allFinishes": {
+          "low": 6639,
+          "high": 16250,
+          "perFoot": {
+            "low": 144,
+            "high": 354
+          }
+        }
+      }
+    },
+    "refresh-reface-small": {
+      "project": "cabinet-refresh",
+      "label": "Cabinet refacing, small kitchen (about 26 ft of cabinets), new pulls and knobs",
+      "inputs": {
+        "method": "reface",
+        "size": "small"
+      },
+      "feet": 26,
+      "feetLabel": "ft of cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 7955,
+          "high": 8440,
+          "perFoot": {
+            "low": 305,
+            "high": 325
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 11123,
+          "high": 11800,
+          "perFoot": {
+            "low": 427,
+            "high": 454
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 15226,
+          "high": 16150,
+          "perFoot": {
+            "low": 585,
+            "high": 622
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 20140,
+          "high": 21360,
+          "perFoot": {
+            "low": 774,
+            "high": 822
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 7955,
+          "high": 11800,
+          "perFoot": {
+            "low": 305,
+            "high": 454
+          }
+        },
+        "signatureToPremium": {
+          "low": 11123,
+          "high": 16150,
+          "perFoot": {
+            "low": 427,
+            "high": 622
+          }
+        },
+        "premiumToLuxury": {
+          "low": 15226,
+          "high": 21360,
+          "perFoot": {
+            "low": 585,
+            "high": 822
+          }
+        },
+        "allFinishes": {
+          "low": 7955,
+          "high": 21360,
+          "perFoot": {
+            "low": 305,
+            "high": 822
+          }
+        }
+      }
+    },
+    "refresh-reface-medium": {
+      "project": "cabinet-refresh",
+      "label": "Cabinet refacing, medium kitchen (about 36 ft of cabinets), new pulls and knobs",
+      "inputs": {
+        "method": "reface",
+        "size": "medium"
+      },
+      "feet": 36,
+      "feetLabel": "ft of cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 10881,
+          "high": 11540,
+          "perFoot": {
+            "low": 302,
+            "high": 321
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 15149,
+          "high": 16070,
+          "perFoot": {
+            "low": 420,
+            "high": 447
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 20627,
+          "high": 21880,
+          "perFoot": {
+            "low": 572,
+            "high": 608
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 27007,
+          "high": 28640,
+          "perFoot": {
+            "low": 750,
+            "high": 796
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 10881,
+          "high": 16070,
+          "perFoot": {
+            "low": 302,
+            "high": 447
+          }
+        },
+        "signatureToPremium": {
+          "low": 15149,
+          "high": 21880,
+          "perFoot": {
+            "low": 420,
+            "high": 608
+          }
+        },
+        "premiumToLuxury": {
+          "low": 20627,
+          "high": 28640,
+          "perFoot": {
+            "low": 572,
+            "high": 796
+          }
+        },
+        "allFinishes": {
+          "low": 10881,
+          "high": 28640,
+          "perFoot": {
+            "low": 302,
+            "high": 796
+          }
+        }
+      }
+    },
+    "refresh-reface-large": {
+      "project": "cabinet-refresh",
+      "label": "Cabinet refacing, large kitchen (about 46 ft of cabinets), new pulls and knobs",
+      "inputs": {
+        "method": "reface",
+        "size": "large"
+      },
+      "feet": 46,
+      "feetLabel": "ft of cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 13807,
+          "high": 14640,
+          "perFoot": {
+            "low": 300,
+            "high": 319
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 19175,
+          "high": 20330,
+          "perFoot": {
+            "low": 416,
+            "high": 442
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 26028,
+          "high": 27600,
+          "perFoot": {
+            "low": 565,
+            "high": 600
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 33875,
+          "high": 35910,
+          "perFoot": {
+            "low": 736,
+            "high": 781
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 13807,
+          "high": 20330,
+          "perFoot": {
+            "low": 300,
+            "high": 442
+          }
+        },
+        "signatureToPremium": {
+          "low": 19175,
+          "high": 27600,
+          "perFoot": {
+            "low": 416,
+            "high": 600
+          }
+        },
+        "premiumToLuxury": {
+          "low": 26028,
+          "high": 35910,
+          "perFoot": {
+            "low": 565,
+            "high": 781
+          }
+        },
+        "allFinishes": {
+          "low": 13807,
+          "high": 35910,
+          "perFoot": {
+            "low": 300,
+            "high": 781
+          }
+        }
+      }
+    },
+    "refresh-restain-small": {
+      "project": "cabinet-refresh",
+      "label": "Cabinet restain or refinish, small kitchen (about 26 ft of cabinets), new pulls and knobs",
+      "inputs": {
+        "method": "restain",
+        "size": "small"
+      },
+      "feet": 26,
+      "feetLabel": "ft of cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 2903,
+          "high": 3080,
+          "perFoot": {
+            "low": 111,
+            "high": 119
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 4116,
+          "high": 4370,
+          "perFoot": {
+            "low": 158,
+            "high": 169
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 5598,
+          "high": 5950,
+          "perFoot": {
+            "low": 215,
+            "high": 229
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 7508,
+          "high": 7970,
+          "perFoot": {
+            "low": 288,
+            "high": 307
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 2903,
+          "high": 4370,
+          "perFoot": {
+            "low": 111,
+            "high": 169
+          }
+        },
+        "signatureToPremium": {
+          "low": 4116,
+          "high": 5950,
+          "perFoot": {
+            "low": 158,
+            "high": 229
+          }
+        },
+        "premiumToLuxury": {
+          "low": 5598,
+          "high": 7970,
+          "perFoot": {
+            "low": 215,
+            "high": 307
+          }
+        },
+        "allFinishes": {
+          "low": 2903,
+          "high": 7970,
+          "perFoot": {
+            "low": 111,
+            "high": 307
+          }
+        }
+      }
+    },
+    "refresh-restain-medium": {
+      "project": "cabinet-refresh",
+      "label": "Cabinet restain or refinish, medium kitchen (about 36 ft of cabinets), new pulls and knobs",
+      "inputs": {
+        "method": "restain",
+        "size": "medium"
+      },
+      "feet": 36,
+      "feetLabel": "ft of cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 3885,
+          "high": 4130,
+          "perFoot": {
+            "low": 107,
+            "high": 115
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 5447,
+          "high": 5780,
+          "perFoot": {
+            "low": 151,
+            "high": 161
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 7295,
+          "high": 7750,
+          "perFoot": {
+            "low": 202,
+            "high": 216
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 9517,
+          "high": 10100,
+          "perFoot": {
+            "low": 264,
+            "high": 281
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 3885,
+          "high": 5780,
+          "perFoot": {
+            "low": 107,
+            "high": 161
+          }
+        },
+        "signatureToPremium": {
+          "low": 5447,
+          "high": 7750,
+          "perFoot": {
+            "low": 151,
+            "high": 216
+          }
+        },
+        "premiumToLuxury": {
+          "low": 7295,
+          "high": 10100,
+          "perFoot": {
+            "low": 202,
+            "high": 281
+          }
+        },
+        "allFinishes": {
+          "low": 3885,
+          "high": 10100,
+          "perFoot": {
+            "low": 107,
+            "high": 281
+          }
+        }
+      }
+    },
+    "refresh-restain-large": {
+      "project": "cabinet-refresh",
+      "label": "Cabinet restain or refinish, large kitchen (about 46 ft of cabinets), new pulls and knobs",
+      "inputs": {
+        "method": "restain",
+        "size": "large"
+      },
+      "feet": 46,
+      "feetLabel": "ft of cabinets",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 4868,
+          "high": 5170,
+          "perFoot": {
+            "low": 105,
+            "high": 113
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 6778,
+          "high": 7200,
+          "perFoot": {
+            "low": 147,
+            "high": 157
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 8993,
+          "high": 9540,
+          "perFoot": {
+            "low": 195,
+            "high": 208
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 11527,
+          "high": 12230,
+          "perFoot": {
+            "low": 250,
+            "high": 266
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 4868,
+          "high": 7200,
+          "perFoot": {
+            "low": 105,
+            "high": 157
+          }
+        },
+        "signatureToPremium": {
+          "low": 6778,
+          "high": 9540,
+          "perFoot": {
+            "low": 147,
+            "high": 208
+          }
+        },
+        "premiumToLuxury": {
+          "low": 8993,
+          "high": 12230,
+          "perFoot": {
+            "low": 195,
+            "high": 266
+          }
+        },
+        "allFinishes": {
+          "low": 4868,
+          "high": 12230,
+          "perFoot": {
+            "low": 105,
+            "high": 266
+          }
+        }
+      }
+    },
+    "builtin-mudroom-6": {
+      "project": "built-ins",
+      "label": "Mudroom lockers and bench, 6 ft wall",
+      "inputs": {
+        "type": "mudroom",
+        "width": 6
+      },
+      "feet": 6,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 2661,
+          "high": 2810,
+          "perFoot": {
+            "low": 443,
+            "high": 469
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 3851,
+          "high": 4060,
+          "perFoot": {
+            "low": 641,
+            "high": 677
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 5831,
+          "high": 6130,
+          "perFoot": {
+            "low": 971,
+            "high": 1022
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 8531,
+          "high": 8960,
+          "perFoot": {
+            "low": 1421,
+            "high": 1494
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 2661,
+          "high": 4060,
+          "perFoot": {
+            "low": 443,
+            "high": 677
+          }
+        },
+        "signatureToPremium": {
+          "low": 3851,
+          "high": 6130,
+          "perFoot": {
+            "low": 641,
+            "high": 1022
+          }
+        },
+        "premiumToLuxury": {
+          "low": 5831,
+          "high": 8960,
+          "perFoot": {
+            "low": 971,
+            "high": 1494
+          }
+        },
+        "allFinishes": {
+          "low": 2661,
+          "high": 8960,
+          "perFoot": {
+            "low": 443,
+            "high": 1494
+          }
+        }
+      }
+    },
+    "builtin-mudroom-8": {
+      "project": "built-ins",
+      "label": "Mudroom lockers and bench, 8 ft wall",
+      "inputs": {
+        "type": "mudroom",
+        "width": 8
+      },
+      "feet": 8,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 3504,
+          "high": 3690,
+          "perFoot": {
+            "low": 438,
+            "high": 462
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 5091,
+          "high": 5360,
+          "perFoot": {
+            "low": 636,
+            "high": 670
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 7731,
+          "high": 8130,
+          "perFoot": {
+            "low": 966,
+            "high": 1017
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 11331,
+          "high": 11900,
+          "perFoot": {
+            "low": 1416,
+            "high": 1488
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 3504,
+          "high": 5360,
+          "perFoot": {
+            "low": 438,
+            "high": 670
+          }
+        },
+        "signatureToPremium": {
+          "low": 5091,
+          "high": 8130,
+          "perFoot": {
+            "low": 636,
+            "high": 1017
+          }
+        },
+        "premiumToLuxury": {
+          "low": 7731,
+          "high": 11900,
+          "perFoot": {
+            "low": 966,
+            "high": 1488
+          }
+        },
+        "allFinishes": {
+          "low": 3504,
+          "high": 11900,
+          "perFoot": {
+            "low": 438,
+            "high": 1488
+          }
+        }
+      }
+    },
+    "builtin-mudroom-10": {
+      "project": "built-ins",
+      "label": "Mudroom lockers and bench, 10 ft wall",
+      "inputs": {
+        "type": "mudroom",
+        "width": 10
+      },
+      "feet": 10,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 4347,
+          "high": 4570,
+          "perFoot": {
+            "low": 434,
+            "high": 457
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 6331,
+          "high": 6660,
+          "perFoot": {
+            "low": 633,
+            "high": 666
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 9631,
+          "high": 10130,
+          "perFoot": {
+            "low": 963,
+            "high": 1013
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 14131,
+          "high": 14840,
+          "perFoot": {
+            "low": 1413,
+            "high": 1484
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 4347,
+          "high": 6660,
+          "perFoot": {
+            "low": 434,
+            "high": 666
+          }
+        },
+        "signatureToPremium": {
+          "low": 6331,
+          "high": 10130,
+          "perFoot": {
+            "low": 633,
+            "high": 1013
+          }
+        },
+        "premiumToLuxury": {
+          "low": 9631,
+          "high": 14840,
+          "perFoot": {
+            "low": 963,
+            "high": 1484
+          }
+        },
+        "allFinishes": {
+          "low": 4347,
+          "high": 14840,
+          "perFoot": {
+            "low": 434,
+            "high": 1484
+          }
+        }
+      }
+    },
+    "builtin-mudroom-12": {
+      "project": "built-ins",
+      "label": "Mudroom lockers and bench, 12 ft wall",
+      "inputs": {
+        "type": "mudroom",
+        "width": 12
+      },
+      "feet": 12,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 5191,
+          "high": 5460,
+          "perFoot": {
+            "low": 432,
+            "high": 455
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 7571,
+          "high": 7960,
+          "perFoot": {
+            "low": 630,
+            "high": 664
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 11531,
+          "high": 12120,
+          "perFoot": {
+            "low": 960,
+            "high": 1010
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 16931,
+          "high": 17780,
+          "perFoot": {
+            "low": 1410,
+            "high": 1482
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 5191,
+          "high": 7960,
+          "perFoot": {
+            "low": 432,
+            "high": 664
+          }
+        },
+        "signatureToPremium": {
+          "low": 7571,
+          "high": 12120,
+          "perFoot": {
+            "low": 630,
+            "high": 1010
+          }
+        },
+        "premiumToLuxury": {
+          "low": 11531,
+          "high": 17780,
+          "perFoot": {
+            "low": 960,
+            "high": 1482
+          }
+        },
+        "allFinishes": {
+          "low": 5191,
+          "high": 17780,
+          "perFoot": {
+            "low": 432,
+            "high": 1482
+          }
+        }
+      }
+    },
+    "builtin-laundry-6": {
+      "project": "built-ins",
+      "label": "Laundry room cabinets (uppers and base cabinets with a top), 6 ft wall",
+      "inputs": {
+        "type": "laundry",
+        "width": 6
+      },
+      "feet": 6,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 3749,
+          "high": 3950,
+          "perFoot": {
+            "low": 624,
+            "high": 659
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 5489,
+          "high": 5770,
+          "perFoot": {
+            "low": 914,
+            "high": 962
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 8835,
+          "high": 9290,
+          "perFoot": {
+            "low": 1472,
+            "high": 1549
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 12403,
+          "high": 13040,
+          "perFoot": {
+            "low": 2067,
+            "high": 2174
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 3749,
+          "high": 5770,
+          "perFoot": {
+            "low": 624,
+            "high": 962
+          }
+        },
+        "signatureToPremium": {
+          "low": 5489,
+          "high": 9290,
+          "perFoot": {
+            "low": 914,
+            "high": 1549
+          }
+        },
+        "premiumToLuxury": {
+          "low": 8835,
+          "high": 13040,
+          "perFoot": {
+            "low": 1472,
+            "high": 2174
+          }
+        },
+        "allFinishes": {
+          "low": 3749,
+          "high": 13040,
+          "perFoot": {
+            "low": 624,
+            "high": 2174
+          }
+        }
+      }
+    },
+    "builtin-laundry-8": {
+      "project": "built-ins",
+      "label": "Laundry room cabinets (uppers and base cabinets with a top), 8 ft wall",
+      "inputs": {
+        "type": "laundry",
+        "width": 8
+      },
+      "feet": 8,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 4955,
+          "high": 5210,
+          "perFoot": {
+            "low": 619,
+            "high": 652
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 7275,
+          "high": 7650,
+          "perFoot": {
+            "low": 909,
+            "high": 957
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 11736,
+          "high": 12340,
+          "perFoot": {
+            "low": 1467,
+            "high": 1543
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 16493,
+          "high": 17330,
+          "perFoot": {
+            "low": 2061,
+            "high": 2167
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 4955,
+          "high": 7650,
+          "perFoot": {
+            "low": 619,
+            "high": 957
+          }
+        },
+        "signatureToPremium": {
+          "low": 7275,
+          "high": 12340,
+          "perFoot": {
+            "low": 909,
+            "high": 1543
+          }
+        },
+        "premiumToLuxury": {
+          "low": 11736,
+          "high": 17330,
+          "perFoot": {
+            "low": 1467,
+            "high": 2167
+          }
+        },
+        "allFinishes": {
+          "low": 4955,
+          "high": 17330,
+          "perFoot": {
+            "low": 619,
+            "high": 2167
+          }
+        }
+      }
+    },
+    "builtin-laundry-10": {
+      "project": "built-ins",
+      "label": "Laundry room cabinets (uppers and base cabinets with a top), 10 ft wall",
+      "inputs": {
+        "type": "laundry",
+        "width": 10
+      },
+      "feet": 10,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 6161,
+          "high": 6480,
+          "perFoot": {
+            "low": 616,
+            "high": 648
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 9061,
+          "high": 9520,
+          "perFoot": {
+            "low": 906,
+            "high": 952
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 14637,
+          "high": 15380,
+          "perFoot": {
+            "low": 1463,
+            "high": 1538
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 20584,
+          "high": 21620,
+          "perFoot": {
+            "low": 2058,
+            "high": 2162
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 6161,
+          "high": 9520,
+          "perFoot": {
+            "low": 616,
+            "high": 952
+          }
+        },
+        "signatureToPremium": {
+          "low": 9061,
+          "high": 15380,
+          "perFoot": {
+            "low": 906,
+            "high": 1538
+          }
+        },
+        "premiumToLuxury": {
+          "low": 14637,
+          "high": 21620,
+          "perFoot": {
+            "low": 1463,
+            "high": 2162
+          }
+        },
+        "allFinishes": {
+          "low": 6161,
+          "high": 21620,
+          "perFoot": {
+            "low": 616,
+            "high": 2162
+          }
+        }
+      }
+    },
+    "builtin-laundry-12": {
+      "project": "built-ins",
+      "label": "Laundry room cabinets (uppers and base cabinets with a top), 12 ft wall",
+      "inputs": {
+        "type": "laundry",
+        "width": 12
+      },
+      "feet": 12,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 7367,
+          "high": 7750,
+          "perFoot": {
+            "low": 613,
+            "high": 646
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 10847,
+          "high": 11400,
+          "perFoot": {
+            "low": 903,
+            "high": 950
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 17539,
+          "high": 18430,
+          "perFoot": {
+            "low": 1461,
+            "high": 1536
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 24675,
+          "high": 25920,
+          "perFoot": {
+            "low": 2056,
+            "high": 2160
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 7367,
+          "high": 11400,
+          "perFoot": {
+            "low": 613,
+            "high": 950
+          }
+        },
+        "signatureToPremium": {
+          "low": 10847,
+          "high": 18430,
+          "perFoot": {
+            "low": 903,
+            "high": 1536
+          }
+        },
+        "premiumToLuxury": {
+          "low": 17539,
+          "high": 25920,
+          "perFoot": {
+            "low": 1461,
+            "high": 2160
+          }
+        },
+        "allFinishes": {
+          "low": 7367,
+          "high": 25920,
+          "perFoot": {
+            "low": 613,
+            "high": 2160
+          }
+        }
+      }
+    },
+    "builtin-closet-6": {
+      "project": "built-ins",
+      "label": "Walk-in closet system, 6 ft wall",
+      "inputs": {
+        "type": "closet",
+        "width": 6
+      },
+      "feet": 6,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 967,
+          "high": 1020,
+          "perFoot": {
+            "low": 161,
+            "high": 170
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 1396,
+          "high": 1470,
+          "perFoot": {
+            "low": 232,
+            "high": 245
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 1946,
+          "high": 2050,
+          "perFoot": {
+            "low": 324,
+            "high": 342
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 2496,
+          "high": 2630,
+          "perFoot": {
+            "low": 416,
+            "high": 439
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 967,
+          "high": 1470,
+          "perFoot": {
+            "low": 161,
+            "high": 245
+          }
+        },
+        "signatureToPremium": {
+          "low": 1396,
+          "high": 2050,
+          "perFoot": {
+            "low": 232,
+            "high": 342
+          }
+        },
+        "premiumToLuxury": {
+          "low": 1946,
+          "high": 2630,
+          "perFoot": {
+            "low": 324,
+            "high": 439
+          }
+        },
+        "allFinishes": {
+          "low": 967,
+          "high": 2630,
+          "perFoot": {
+            "low": 161,
+            "high": 439
+          }
+        }
+      }
+    },
+    "builtin-closet-8": {
+      "project": "built-ins",
+      "label": "Walk-in closet system, 8 ft wall",
+      "inputs": {
+        "type": "closet",
+        "width": 8
+      },
+      "feet": 8,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 1245,
+          "high": 1310,
+          "perFoot": {
+            "low": 155,
+            "high": 164
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 1817,
+          "high": 1920,
+          "perFoot": {
+            "low": 227,
+            "high": 240
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 2551,
+          "high": 2690,
+          "perFoot": {
+            "low": 318,
+            "high": 337
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 3284,
+          "high": 3460,
+          "perFoot": {
+            "low": 410,
+            "high": 433
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 1245,
+          "high": 1920,
+          "perFoot": {
+            "low": 155,
+            "high": 240
+          }
+        },
+        "signatureToPremium": {
+          "low": 1817,
+          "high": 2690,
+          "perFoot": {
+            "low": 227,
+            "high": 337
+          }
+        },
+        "premiumToLuxury": {
+          "low": 2551,
+          "high": 3460,
+          "perFoot": {
+            "low": 318,
+            "high": 433
+          }
+        },
+        "allFinishes": {
+          "low": 1245,
+          "high": 3460,
+          "perFoot": {
+            "low": 155,
+            "high": 433
+          }
+        }
+      }
+    },
+    "builtin-closet-10": {
+      "project": "built-ins",
+      "label": "Walk-in closet system, 10 ft wall",
+      "inputs": {
+        "type": "closet",
+        "width": 10
+      },
+      "feet": 10,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 1524,
+          "high": 1610,
+          "perFoot": {
+            "low": 152,
+            "high": 161
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 2239,
+          "high": 2360,
+          "perFoot": {
+            "low": 223,
+            "high": 236
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 3156,
+          "high": 3330,
+          "perFoot": {
+            "low": 315,
+            "high": 333
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 4072,
+          "high": 4290,
+          "perFoot": {
+            "low": 407,
+            "high": 429
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 1524,
+          "high": 2360,
+          "perFoot": {
+            "low": 152,
+            "high": 236
+          }
+        },
+        "signatureToPremium": {
+          "low": 2239,
+          "high": 3330,
+          "perFoot": {
+            "low": 223,
+            "high": 333
+          }
+        },
+        "premiumToLuxury": {
+          "low": 3156,
+          "high": 4290,
+          "perFoot": {
+            "low": 315,
+            "high": 429
+          }
+        },
+        "allFinishes": {
+          "low": 1524,
+          "high": 4290,
+          "perFoot": {
+            "low": 152,
+            "high": 429
+          }
+        }
+      }
+    },
+    "builtin-closet-12": {
+      "project": "built-ins",
+      "label": "Walk-in closet system, 12 ft wall",
+      "inputs": {
+        "type": "closet",
+        "width": 12
+      },
+      "feet": 12,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 1803,
+          "high": 1900,
+          "perFoot": {
+            "low": 150,
+            "high": 159
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 2661,
+          "high": 2810,
+          "perFoot": {
+            "low": 221,
+            "high": 235
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 3761,
+          "high": 3960,
+          "perFoot": {
+            "low": 313,
+            "high": 330
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 4861,
+          "high": 5110,
+          "perFoot": {
+            "low": 405,
+            "high": 426
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 1803,
+          "high": 2810,
+          "perFoot": {
+            "low": 150,
+            "high": 235
+          }
+        },
+        "signatureToPremium": {
+          "low": 2661,
+          "high": 3960,
+          "perFoot": {
+            "low": 221,
+            "high": 330
+          }
+        },
+        "premiumToLuxury": {
+          "low": 3761,
+          "high": 5110,
+          "perFoot": {
+            "low": 313,
+            "high": 426
+          }
+        },
+        "allFinishes": {
+          "low": 1803,
+          "high": 5110,
+          "perFoot": {
+            "low": 150,
+            "high": 426
+          }
+        }
+      }
+    },
+    "builtin-office-6": {
+      "project": "built-ins",
+      "label": "Home office desk and uppers, 6 ft wall",
+      "inputs": {
+        "type": "office",
+        "width": 6
+      },
+      "feet": 6,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 2831,
+          "high": 2990,
+          "perFoot": {
+            "low": 471,
+            "high": 499
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 4031,
+          "high": 4250,
+          "perFoot": {
+            "low": 671,
+            "high": 709
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 5831,
+          "high": 6130,
+          "perFoot": {
+            "low": 971,
+            "high": 1022
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 7931,
+          "high": 8340,
+          "perFoot": {
+            "low": 1321,
+            "high": 1390
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 2831,
+          "high": 4250,
+          "perFoot": {
+            "low": 471,
+            "high": 709
+          }
+        },
+        "signatureToPremium": {
+          "low": 4031,
+          "high": 6130,
+          "perFoot": {
+            "low": 671,
+            "high": 1022
+          }
+        },
+        "premiumToLuxury": {
+          "low": 5831,
+          "high": 8340,
+          "perFoot": {
+            "low": 971,
+            "high": 1390
+          }
+        },
+        "allFinishes": {
+          "low": 2831,
+          "high": 8340,
+          "perFoot": {
+            "low": 471,
+            "high": 1390
+          }
+        }
+      }
+    },
+    "builtin-office-8": {
+      "project": "built-ins",
+      "label": "Home office desk and uppers, 8 ft wall",
+      "inputs": {
+        "type": "office",
+        "width": 8
+      },
+      "feet": 8,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 3731,
+          "high": 3930,
+          "perFoot": {
+            "low": 466,
+            "high": 492
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 5331,
+          "high": 5610,
+          "perFoot": {
+            "low": 666,
+            "high": 702
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 7731,
+          "high": 8130,
+          "perFoot": {
+            "low": 966,
+            "high": 1017
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 10531,
+          "high": 11070,
+          "perFoot": {
+            "low": 1316,
+            "high": 1384
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 3731,
+          "high": 5610,
+          "perFoot": {
+            "low": 466,
+            "high": 702
+          }
+        },
+        "signatureToPremium": {
+          "low": 5331,
+          "high": 8130,
+          "perFoot": {
+            "low": 666,
+            "high": 1017
+          }
+        },
+        "premiumToLuxury": {
+          "low": 7731,
+          "high": 11070,
+          "perFoot": {
+            "low": 966,
+            "high": 1384
+          }
+        },
+        "allFinishes": {
+          "low": 3731,
+          "high": 11070,
+          "perFoot": {
+            "low": 466,
+            "high": 1384
+          }
+        }
+      }
+    },
+    "builtin-office-10": {
+      "project": "built-ins",
+      "label": "Home office desk and uppers, 10 ft wall",
+      "inputs": {
+        "type": "office",
+        "width": 10
+      },
+      "feet": 10,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 4631,
+          "high": 4870,
+          "perFoot": {
+            "low": 463,
+            "high": 487
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 6631,
+          "high": 6970,
+          "perFoot": {
+            "low": 663,
+            "high": 697
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 9631,
+          "high": 10130,
+          "perFoot": {
+            "low": 963,
+            "high": 1013
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 13131,
+          "high": 13800,
+          "perFoot": {
+            "low": 1313,
+            "high": 1380
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 4631,
+          "high": 6970,
+          "perFoot": {
+            "low": 463,
+            "high": 697
+          }
+        },
+        "signatureToPremium": {
+          "low": 6631,
+          "high": 10130,
+          "perFoot": {
+            "low": 663,
+            "high": 1013
+          }
+        },
+        "premiumToLuxury": {
+          "low": 9631,
+          "high": 13800,
+          "perFoot": {
+            "low": 963,
+            "high": 1380
+          }
+        },
+        "allFinishes": {
+          "low": 4631,
+          "high": 13800,
+          "perFoot": {
+            "low": 463,
+            "high": 1380
+          }
+        }
+      }
+    },
+    "builtin-office-12": {
+      "project": "built-ins",
+      "label": "Home office desk and uppers, 12 ft wall",
+      "inputs": {
+        "type": "office",
+        "width": 12
+      },
+      "feet": 12,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 5531,
+          "high": 5820,
+          "perFoot": {
+            "low": 460,
+            "high": 485
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 7931,
+          "high": 8340,
+          "perFoot": {
+            "low": 660,
+            "high": 695
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 11531,
+          "high": 12120,
+          "perFoot": {
+            "low": 960,
+            "high": 1010
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 15731,
+          "high": 16530,
+          "perFoot": {
+            "low": 1310,
+            "high": 1378
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 5531,
+          "high": 8340,
+          "perFoot": {
+            "low": 460,
+            "high": 695
+          }
+        },
+        "signatureToPremium": {
+          "low": 7931,
+          "high": 12120,
+          "perFoot": {
+            "low": 660,
+            "high": 1010
+          }
+        },
+        "premiumToLuxury": {
+          "low": 11531,
+          "high": 16530,
+          "perFoot": {
+            "low": 960,
+            "high": 1378
+          }
+        },
+        "allFinishes": {
+          "low": 5531,
+          "high": 16530,
+          "perFoot": {
+            "low": 460,
+            "high": 1378
+          }
+        }
+      }
+    },
+    "builtin-bookshelves-6": {
+      "project": "built-ins",
+      "label": "Built-in bookshelves with lower doors, 6 ft wall",
+      "inputs": {
+        "type": "bookshelves",
+        "width": 6
+      },
+      "feet": 6,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 2831,
+          "high": 2990,
+          "perFoot": {
+            "low": 471,
+            "high": 499
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 4031,
+          "high": 4250,
+          "perFoot": {
+            "low": 671,
+            "high": 709
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 5831,
+          "high": 6130,
+          "perFoot": {
+            "low": 971,
+            "high": 1022
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 7931,
+          "high": 8340,
+          "perFoot": {
+            "low": 1321,
+            "high": 1390
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 2831,
+          "high": 4250,
+          "perFoot": {
+            "low": 471,
+            "high": 709
+          }
+        },
+        "signatureToPremium": {
+          "low": 4031,
+          "high": 6130,
+          "perFoot": {
+            "low": 671,
+            "high": 1022
+          }
+        },
+        "premiumToLuxury": {
+          "low": 5831,
+          "high": 8340,
+          "perFoot": {
+            "low": 971,
+            "high": 1390
+          }
+        },
+        "allFinishes": {
+          "low": 2831,
+          "high": 8340,
+          "perFoot": {
+            "low": 471,
+            "high": 1390
+          }
+        }
+      }
+    },
+    "builtin-bookshelves-8": {
+      "project": "built-ins",
+      "label": "Built-in bookshelves with lower doors, 8 ft wall",
+      "inputs": {
+        "type": "bookshelves",
+        "width": 8
+      },
+      "feet": 8,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 3731,
+          "high": 3930,
+          "perFoot": {
+            "low": 466,
+            "high": 492
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 5331,
+          "high": 5610,
+          "perFoot": {
+            "low": 666,
+            "high": 702
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 7731,
+          "high": 8130,
+          "perFoot": {
+            "low": 966,
+            "high": 1017
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 10531,
+          "high": 11070,
+          "perFoot": {
+            "low": 1316,
+            "high": 1384
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 3731,
+          "high": 5610,
+          "perFoot": {
+            "low": 466,
+            "high": 702
+          }
+        },
+        "signatureToPremium": {
+          "low": 5331,
+          "high": 8130,
+          "perFoot": {
+            "low": 666,
+            "high": 1017
+          }
+        },
+        "premiumToLuxury": {
+          "low": 7731,
+          "high": 11070,
+          "perFoot": {
+            "low": 966,
+            "high": 1384
+          }
+        },
+        "allFinishes": {
+          "low": 3731,
+          "high": 11070,
+          "perFoot": {
+            "low": 466,
+            "high": 1384
+          }
+        }
+      }
+    },
+    "builtin-bookshelves-10": {
+      "project": "built-ins",
+      "label": "Built-in bookshelves with lower doors, 10 ft wall",
+      "inputs": {
+        "type": "bookshelves",
+        "width": 10
+      },
+      "feet": 10,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 4631,
+          "high": 4870,
+          "perFoot": {
+            "low": 463,
+            "high": 487
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 6631,
+          "high": 6970,
+          "perFoot": {
+            "low": 663,
+            "high": 697
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 9631,
+          "high": 10130,
+          "perFoot": {
+            "low": 963,
+            "high": 1013
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 13131,
+          "high": 13800,
+          "perFoot": {
+            "low": 1313,
+            "high": 1380
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 4631,
+          "high": 6970,
+          "perFoot": {
+            "low": 463,
+            "high": 697
+          }
+        },
+        "signatureToPremium": {
+          "low": 6631,
+          "high": 10130,
+          "perFoot": {
+            "low": 663,
+            "high": 1013
+          }
+        },
+        "premiumToLuxury": {
+          "low": 9631,
+          "high": 13800,
+          "perFoot": {
+            "low": 963,
+            "high": 1380
+          }
+        },
+        "allFinishes": {
+          "low": 4631,
+          "high": 13800,
+          "perFoot": {
+            "low": 463,
+            "high": 1380
+          }
+        }
+      }
+    },
+    "builtin-bookshelves-12": {
+      "project": "built-ins",
+      "label": "Built-in bookshelves with lower doors, 12 ft wall",
+      "inputs": {
+        "type": "bookshelves",
+        "width": 12
+      },
+      "feet": 12,
+      "feetLabel": "ft wide",
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 5531,
+          "high": 5820,
+          "perFoot": {
+            "low": 460,
+            "high": 485
+          }
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 7931,
+          "high": 8340,
+          "perFoot": {
+            "low": 660,
+            "high": 695
+          }
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 11531,
+          "high": 12120,
+          "perFoot": {
+            "low": 960,
+            "high": 1010
+          }
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 15731,
+          "high": 16530,
+          "perFoot": {
+            "low": 1310,
+            "high": 1378
+          }
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 5531,
+          "high": 8340,
+          "perFoot": {
+            "low": 460,
+            "high": 695
+          }
+        },
+        "signatureToPremium": {
+          "low": 7931,
+          "high": 12120,
+          "perFoot": {
+            "low": 660,
+            "high": 1010
+          }
+        },
+        "premiumToLuxury": {
+          "low": 11531,
+          "high": 16530,
+          "perFoot": {
+            "low": 960,
+            "high": 1378
+          }
+        },
+        "allFinishes": {
+          "low": 5531,
+          "high": 16530,
+          "perFoot": {
+            "low": 460,
+            "high": 1378
+          }
+        }
+      }
+    },
+    "builtin-media": {
+      "project": "built-ins",
+      "label": "Media wall (full entertainment wall)",
+      "inputs": {
+        "type": "media"
+      },
+      "tiers": {
+        "builder": {
+          "finish": "Essential",
+          "low": 5631,
+          "high": 5930
+        },
+        "mid": {
+          "finish": "Signature",
+          "low": 9131,
+          "high": 9600
+        },
+        "high": {
+          "finish": "Premium",
+          "low": 14131,
+          "high": 14840
+        },
+        "luxury": {
+          "finish": "Luxury",
+          "low": 22131,
+          "high": 23250
+        }
+      },
+      "spans": {
+        "essentialToSignature": {
+          "low": 5631,
+          "high": 9600
+        },
+        "signatureToPremium": {
+          "low": 9131,
+          "high": 14840
+        },
+        "premiumToLuxury": {
+          "low": 14131,
+          "high": 23250
+        },
+        "allFinishes": {
+          "low": 5631,
+          "high": 23250
+        }
+      }
+    }
+  },
+  "said": {
+    "kitchen-small": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-medium": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-large": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-small-ready": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-medium-ready": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-large-ready": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-small-stacked": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-medium-stacked": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-large-stacked": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-small-island": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-medium-island": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-large-island": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-large-island-stacked": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting",
+        "Countertops and reconnecting the sink"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-medium-quartz": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-medium-granite": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-medium-butcher": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "kitchen-medium-laminate": {
+      "rangeNotes": [],
+      "excluded": [
+        "Plumbing, electrical and appliance changes",
+        "Backsplash tile, flooring and painting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-single": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-double": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-custom-3": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-custom-4": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-custom-5": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-custom-6": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-floating-4": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-floating-5": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-floating-6": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-single-linen": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "vanity-single-medicine": {
+      "rangeNotes": [],
+      "excluded": [
+        "Moving plumbing or electrical",
+        "Flooring, wall repair and painting behind the old vanity",
+        "Mirrors and lighting"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "refresh-paint-small": {
+      "rangeNotes": [],
+      "excluded": [
+        "Repairing damaged cabinet boxes",
+        "Countertops, plumbing and appliances"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "refresh-paint-medium": {
+      "rangeNotes": [],
+      "excluded": [
+        "Repairing damaged cabinet boxes",
+        "Countertops, plumbing and appliances"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "refresh-paint-large": {
+      "rangeNotes": [],
+      "excluded": [
+        "Repairing damaged cabinet boxes",
+        "Countertops, plumbing and appliances"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "refresh-reface-small": {
+      "rangeNotes": [],
+      "excluded": [
+        "Repairing damaged cabinet boxes",
+        "Countertops, plumbing and appliances"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "refresh-reface-medium": {
+      "rangeNotes": [],
+      "excluded": [
+        "Repairing damaged cabinet boxes",
+        "Countertops, plumbing and appliances"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "refresh-reface-large": {
+      "rangeNotes": [],
+      "excluded": [
+        "Repairing damaged cabinet boxes",
+        "Countertops, plumbing and appliances"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "refresh-restain-small": {
+      "rangeNotes": [],
+      "excluded": [
+        "Repairing damaged cabinet boxes",
+        "Countertops, plumbing and appliances"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "refresh-restain-medium": {
+      "rangeNotes": [],
+      "excluded": [
+        "Repairing damaged cabinet boxes",
+        "Countertops, plumbing and appliances"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "refresh-restain-large": {
+      "rangeNotes": [],
+      "excluded": [
+        "Repairing damaged cabinet boxes",
+        "Countertops, plumbing and appliances"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-mudroom-6": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-mudroom-8": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-mudroom-10": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-mudroom-12": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-laundry-6": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-laundry-8": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-laundry-10": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-laundry-12": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-closet-6": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-closet-8": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-closet-10": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-closet-12": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-office-6": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-office-8": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-office-10": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-office-12": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-bookshelves-6": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-bookshelves-8": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-bookshelves-10": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-bookshelves-12": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    },
+    "builtin-media": {
+      "rangeNotes": [],
+      "excluded": [
+        "Electrical, lighting and plumbing",
+        "Wall repair and painting around the new built-in"
+      ],
+      "undetermined": [
+        "Permits, if your jurisdiction requires one for this work."
+      ]
+    }
+  }
+}

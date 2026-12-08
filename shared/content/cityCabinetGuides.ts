@@ -80,7 +80,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         h2: 'Meridian cabinet costs and planning',
         paragraphs: [
-          `Being local doesn't change Meridian material or labor rates; they're the same across the valley. Kitchen packages here commonly plan from about $15,000 to $45,000 and up, with linear footage, door style and accessories deciding where you land, which works out to roughly $450 to $900 per linear foot of base and wall run on our 2026 planning figures. Every band is in the <a href="${PILLAR_COST}">Boise Cabinet Cost Guide</a>. Looking through door styles and finishes in the <a href="/catalog">catalog</a> before the consultation makes selections go faster.`,
+          `Being local doesn't change Meridian material or labor rates; they're the same across the valley. Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. That works out to $712 to $2,422 per foot of base cabinets, with the uppers inside that figure and countertops not included. More stated examples are in the <a href="${PILLAR_COST}">Boise Cabinet Cost Guide</a>. Looking through door styles and finishes in the <a href="/catalog">catalog</a> before the consultation makes selections go faster.`,
         ],
       },
       {
@@ -99,7 +99,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Meridian?',
         answer:
-          'Meridian prices are Treasure Valley prices. Most kitchen cabinet packages here fall somewhere from about $15,000 to $45,000+, and the spread comes from linear footage, door style and accessories.',
+          'Meridian prices are Treasure Valley prices. Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops are not included, and size, finish level and options such as an island or uppers to the ceiling move the range.',
       },
       {
         question: 'Can you upgrade builder-grade cabinets in Paramount or Tuscany?',
@@ -214,7 +214,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do luxury kitchen cabinets cost in Eagle?',
         answer:
-          'Eagle kitchens often exceed the valley-typical $15,000 to $45,000 band because of scale and finish tier. Paneled appliances, stacked uppers, and premium finishes drive the difference more than location.',
+          'Eagle kitchens often sit at the Premium and Luxury finish levels because of scale. Our instant estimate gives a preliminary range of $49,382 to $72,210 at Premium to Luxury finish (December 2026) for new cabinets installed in a large kitchen with standard uppers and island cabinets of about 8 feet, with the existing cabinets removed and countertops not included. Paneled appliances, stacked uppers, and premium finishes drive the difference more than location.',
       },
       {
         question: 'Do Eagle HOAs review cabinet projects?',
@@ -317,7 +317,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Nampa?',
         answer:
-          'Nampa pays Treasure Valley rates. A typical kitchen package plans at about $15,000 to $45,000+, and what sets it is linear footage, door style and accessories, not zip code.',
+          'Nampa pays Treasure Valley rates. Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops are not included. What sets your range is size, finish level and options, not zip code.',
       },
       {
         question: 'Can you fit cabinets in an older Nampa bungalow kitchen?',
@@ -425,7 +425,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Kuna?',
         answer:
-          'The same as anywhere in the valley. For most Kuna kitchens, a cabinet package plans in the $15,000 to $45,000+ range, set by linear footage, door style and accessories.',
+          'The same as anywhere in the valley. Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops are not included, and size, finish level and options such as an island or uppers to the ceiling move the range.',
       },
       {
         question: 'Can you upgrade builder-grade cabinets in a newer Kuna home?',
@@ -533,7 +533,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Star?',
         answer:
-          'Close to the valley norm. Most Star kitchen packages plan around $15,000 to $45,000+; size, door style and accessories make the difference.',
+          'Close to the valley norm. Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops are not included, and size, finish level and options such as an island or uppers to the ceiling move the range.',
       },
       {
         question: 'Can you build a large walk-in pantry for an acreage home?',
@@ -631,7 +631,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Caldwell?',
         answer:
-          'Treasure Valley rates apply here too. A typical Caldwell kitchen package plans from roughly $15,000 to $45,000+, and linear footage, door style and accessories set the figure.',
+          'Treasure Valley rates apply here too. Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops are not included, and size, finish level and options such as an island or uppers to the ceiling move the range.',
       },
       {
         question: 'Can you work in older Caldwell homes with plaster walls?',
@@ -739,7 +739,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How much do kitchen cabinets cost in Middleton?',
         answer:
-          'About what it costs elsewhere in the Treasure Valley. Most Middleton kitchen packages plan at roughly $15,000 to $45,000+, driven by size, door style and accessories.',
+          'About what it costs elsewhere in the Treasure Valley. Our instant estimate gives a preliminary range of $14,253 to $48,430 across the four finish levels, Essential to Luxury (December 2026), for new cabinets installed in a medium kitchen with about 20 feet of base cabinets, standard uppers and no island, with the existing cabinets removed. Countertops are not included, and size, finish level and options such as an island or uppers to the ceiling move the range.',
       },
       {
         question: 'Do you install shop and outbuilding cabinets in Middleton?',

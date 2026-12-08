@@ -93,7 +93,7 @@ export const SHORT_POST_REWRITES: Record<string, ShortPostRewrite> = {
       {
         question: 'How much should I spend on kitchen cabinets for resale?',
         answer:
-          'Match the spend to your street. A $30,000 kitchen makes sense in Harris Ranch or Eagle; the same spend in an entry-level Kuna starter may exceed what comps return.',
+          'Match the spend to your street. A Premium finish kitchen makes sense in Harris Ranch or Eagle; the same spend in an entry-level Kuna starter may exceed what comps return.',
       },
     ],
   },
@@ -102,7 +102,7 @@ export const SHORT_POST_REWRITES: Record<string, ShortPostRewrite> = {
     excerpt:
       'Outdoor cabinets in the Treasure Valley face dry 100 degree summers and freeze-thaw winters, so the box, door and hardware spec matters more than the color.',
     quickAnswer:
-      'Outdoor kitchen cabinets in Boise need outdoor-rated construction from day one: standard interior boxes fail outdoors within seasons. Most Treasure Valley outdoor cabinet programs plan from roughly $8,000 to $30,000+ installed in 2026, depending on linear footage, appliance cutouts and whether the run is covered or exposed.',
+      'Outdoor kitchen cabinets in Boise need outdoor-rated construction from day one: standard interior boxes fail outdoors within seasons. Outdoor cabinets are not in our instant estimate, so the price comes from a request for a quote: linear footage, appliance cutouts and whether the run is covered or exposed set it.',
     keyTakeaways: [
       'Placement, covered or exposed, is the first design decision.',
       'Gas and electrical trigger Ada or Canyon County permits, and some communities add HOA review.',
@@ -117,7 +117,7 @@ export const SHORT_POST_REWRITES: Record<string, ShortPostRewrite> = {
       {
         question: 'How much do outdoor kitchen cabinets cost in Boise?',
         answer:
-          'Most Treasure Valley outdoor kitchen cabinet programs plan from roughly $8,000 to $30,000+ installed in 2026, depending on linear footage, appliance cutouts and whether the run is covered or exposed.',
+          'Outdoor kitchen cabinets are not in our instant estimate, so we publish no range for them. Linear footage, appliance cutouts and whether the run is covered or exposed set the price; request a quote with your patio dimensions and appliance list.',
       },
       {
         question: 'Does an outdoor kitchen need a permit in the Treasure Valley?',
@@ -130,12 +130,12 @@ export const SHORT_POST_REWRITES: Record<string, ShortPostRewrite> = {
   'bathroom-vanity-cost-boise': {
     title: 'Bathroom vanity cost in Boise: guest vs primary',
     excerpt:
-      'Guest bath vanities in the Treasure Valley often plan $3,500 to $12,000 installed, while primary suite vanities with double sinks and custom storage commonly reach $8,000 to $25,000+ (2026).',
+      'Our instant estimate gives a preliminary range (December 2026, Essential to Luxury finish) of $2,109 to $9,960 for a single vanity 24 to 36 inches wide with a top and $4,224 to $16,160 for a double vanity 60 to 72 inches wide with a top, with the existing vanity removed.',
     faqs: [
       {
         question: 'How much does a bathroom vanity cost in Boise?',
         answer:
-          'Guest bath vanity cabinets often plan $3,500 to $12,000 installed; primary suite vanities with double sinks and custom storage commonly reach $8,000 to $25,000+ in Idaho (2026, plumbing separate).',
+          'Our instant estimate gives a preliminary range of $2,109 to $9,960 across the four finish levels, Essential to Luxury (December 2026), for a single vanity 24 to 36 inches wide with a top, with the existing vanity removed. A double vanity 60 to 72 inches wide with a top is $4,224 to $16,160 on the same basis. Moving plumbing or electrical, flooring, wall repair and painting behind the old vanity, mirrors and lighting are not included.',
       },
     ],
   },
@@ -349,7 +349,7 @@ export const SHORT_POST_REWRITES: Record<string, ShortPostRewrite> = {
       {
         question: 'Why can two cabinet quotes look so far apart?',
         answer:
-          'Mismatched scope. A $22,000 bid with particleboard boxes, partial-extension slides and no installation and a $31,000 bid with plywood, soft-close hardware, delivery and installation look 40 percent apart; normalized, bids like these are often within 10 to 15 percent.',
+          'Mismatched scope. A bid with particleboard boxes, partial-extension slides and no installation and a bid with plywood, soft-close hardware, delivery and installation can look 40 percent apart; normalized, bids like these are often within 10 to 15 percent.',
       },
       {
         question: 'Should a cabinet quote be fixed price or cost plus?',
