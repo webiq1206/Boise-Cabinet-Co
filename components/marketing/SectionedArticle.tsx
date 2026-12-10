@@ -1,3 +1,4 @@
+import { ExpandDetailsOnAnchor } from './ExpandDetailsOnAnchor';
 import { publicHtml } from '@/shared/claims';
 import { labelTableCells } from '@/lib/tableLabels';
 import {
@@ -33,6 +34,7 @@ export function SectionedArticle({
 
   return (
     <article className="prose-measure space-y-0" data-testid={testId}>
+      <ExpandDetailsOnAnchor />
       {sections.map((section, index) => {
         const isOpen = index < defaultOpenCount;
         const label = section.headingText || 'Overview';

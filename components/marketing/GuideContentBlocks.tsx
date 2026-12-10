@@ -1,5 +1,4 @@
 import { publicText } from '@/shared/claims';
-import Link from 'next/link';
 import type { TocHeading } from '@/lib/content-utils';
 
 interface GuideContentBlocksProps {
@@ -62,7 +61,7 @@ export function GuideJumpChips({ headings }: GuideJumpChipsProps) {
         <ol>
           {h2s.map((h) => (
             <li key={h.id}>
-              <Link href={`#${h.id}`}>{h.text}</Link>
+              <a href={`#${h.id}`}>{h.text}</a>
             </li>
           ))}
         </ol>
