@@ -676,7 +676,14 @@ export function QuoteRequestForm({
   }
 
   useEffect(() => {
-    if (done) successRef.current?.focus({ preventScroll: false });
+    const receipt = successRef.current;
+    if (!done || !receipt) return;
+    receipt.focus({ preventScroll: true });
+    // Finish any scroll to the old submit button before it can hide the receipt.
+    const frame = window.requestAnimationFrame(() => {
+      receipt.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, [done]);
 
   useEffect(() => {
