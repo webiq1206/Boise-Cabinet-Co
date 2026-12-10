@@ -189,7 +189,7 @@ export const FAMILY_BRAND: FamilyBrand = {
     text: FOOTER_REGISTERED_CONTRACTOR,
     href: DOPL_LICENSE_SEARCH,
     title: 'Idaho contractor registration 8381215',
-    ariaLabel: 'Idaho contractor registration 8381215 (opens in a new tab)',
+    ariaLabel: `${FOOTER_REGISTERED_CONTRACTOR} (opens in a new tab)`,
     rel: 'noopener noreferrer',
   },
   parentFacebook: { href: P5_FACEBOOK_URL, label: 'P5 Home Co on Facebook' },
