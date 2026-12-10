@@ -767,3 +767,14 @@ Owner: "ProCraft Cabinetry will be our standard pricing source for all cabinetry
 * SKUs, dealer costs and the supplier's name are internal. They never reach a customer view, email, PDF or saved link.
 * This site computes no cabinet price of its own and must not start. Nothing here logs in to the ProCraft portal.
 * Guard: the shared `tests/p5-cabinet-source.test.ts`.
+
+## Google reviews carousel (owner, 10 December 2026)
+
+The homepage shows the two Google reviews of P5 Home Co, the parent company,
+under the instant estimate band (`.parent-reviews`), labelled as the parent's.
+This site has no Google profile of its own. Verbatim from
+`shared/googleReviews.ts`, in `components/ReviewsCarousel.tsx`, the same file
+as p5homeco.com and the other brand sites: one continuous row of same-size
+cards, a card opens the whole review in a dialog, the row stops on hover,
+focus, an open review or Pause, and does not move with reduced motion. No
+stars, rating, count or review schema.
