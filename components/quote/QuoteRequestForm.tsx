@@ -679,14 +679,9 @@ export function QuoteRequestForm({
     const receipt = successRef.current;
     if (!done || !receipt) return;
     receipt.focus({ preventScroll: true });
-    // A shorter confirmation can replace a long form above the current scroll position.
-    // Keep a visible receipt still. Reposition only when it would be obscured.
+    // Finish any scroll to the old submit button before it can hide the receipt.
     const frame = window.requestAnimationFrame(() => {
-      const bounds = receipt.getBoundingClientRect();
-      const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-      if (bounds.top < Math.max(0, headerBottom) + 8 || bounds.bottom > window.innerHeight - 8) {
-        receipt.scrollIntoView({ block: "center", behavior: "instant" });
-      }
+      receipt.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [done]);
