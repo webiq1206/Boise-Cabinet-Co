@@ -8,6 +8,8 @@ import {Tabs,TabsList,TabsTrigger,TabsContent} from '@/components/ui/tabs';
 import {Accordion,AccordionItem,AccordionTrigger,AccordionContent} from '@/components/ui/accordion';
 import {FAQSection} from '@/components/FAQSection';
 import { P5_GOOGLE_BUSINESS_PROFILE_URL } from '@/shared/parentProfiles';
+import { GOOGLE_REVIEWS } from '@/shared/googleReviews';
+import { ReviewsCarousel } from '@/components/ReviewsCarousel';
 import {DOOR_STYLES} from '@/shared/catalog/generated/doorStyles';
 import { CABINET_WORKMANSHIP_WARRANTY, IDAHO_REGISTERED_CONTRACTOR, MANUFACTURER_WARRANTY_PASS_THROUGH } from '@/shared/claims';
 import { CTA_INSTANT_ESTIMATE, CTA_QUOTE_HREF, CTA_REQUEST_QUOTE, INSTANT_ESTIMATE_HREF } from '@/shared/ctaCopy';
@@ -76,10 +78,15 @@ export function ApprovedHome({reviews=null,homePicker={finishes:[],styles:[]}}:{
     <ul>{ESTIMATE_BENEFITS.map((benefit)=><li key={benefit}><Check size={16} aria-hidden="true"/><span>{benefit}</span></li>)}</ul>
     <FamilyButton href={INSTANT_ESTIMATE_HREF} data-cta="instant-estimate" variant="primary" size="lg">{CTA_INSTANT_ESTIMATE}</FamilyButton>
     <a className="text-link estimate-secondary" href={CTA_QUOTE_HREF}>{CTA_REQUEST_QUOTE} <ArrowUpRight size={18}/></a>
-    {/* Owner answers, 20 November 2026: Boise Cabinet Co has no Google profile of its own; the
-        family's reviews are on P5 Home Co's. No review is quoted here (neither is about cabinets). */}
-    <p className="estimate-reviews"><a href={P5_GOOGLE_BUSINESS_PROFILE_URL} target="_blank" rel="noopener" data-testid="link-parent-reviews">Reviews of our parent company, P5 Home Co, on Google</a></p>
    </div>
+  </section>
+  {/* Boise Cabinet Co has no Google profile of its own; the family's reviews are on P5 Home
+      Co's (owner answers, 20 November 2026). The two reviews of the parent company slide as one
+      row of same-size cards that open the whole review (owner, 10 December 2026), labelled as the
+      parent's, verbatim (shared/googleReviews.ts), with no rating, count or review schema. */}
+  <section className="parent-reviews wrap" aria-labelledby="parent-reviews-heading">
+   <p className="eyebrow" id="parent-reviews-heading">GOOGLE REVIEWS OF P5 HOME CO, OUR PARENT COMPANY</p>
+   <ReviewsCarousel reviews={GOOGLE_REVIEWS} profileUrl={P5_GOOGLE_BUSINESS_PROFILE_URL} source="Google review" label="Google reviews of P5 Home Co, our parent company"/>
   </section>
   <section id="cabinetry" className="section wrap room-editorial">
  <div className="section-heading"><div><p className="eyebrow">CABINETRY, CONSIDERED</p><h2>Every room.<br/><em>Considered.</em></h2></div><p>Custom kitchen cabinets, bathroom vanities, and built-in storage. Choose your door style, finish, and hardware. We bring the layout and installation together, with installation by our team or a qualified installation partner we manage. Free in-home design consultation.</p></div>
