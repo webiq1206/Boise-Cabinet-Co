@@ -379,4 +379,4 @@
 }
 
 /* Keep the accent readable on its section background. */
-html .ed-on-gradient .ed-split .ed-eyebrow-accent { color: #acdcd9 !important; }
+html .ed-on-gradient .ed-split .ed-eyebrow-accent { color: var(--color-paper) !important; }
