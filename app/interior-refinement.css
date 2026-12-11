@@ -377,3 +377,6 @@
 @media (max-width: 1023px), (pointer: coarse) {
   .lx-link-row a { display: inline-flex; align-items: center; min-height: var(--touch-min, 44px); }
 }
+
+/* Keep the accent readable on its section background. */
+html .ed-on-gradient .ed-split .ed-eyebrow-accent { color: var(--color-paper) !important; }

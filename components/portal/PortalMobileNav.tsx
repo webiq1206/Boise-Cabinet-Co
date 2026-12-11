@@ -101,10 +101,19 @@ function BottomTab({
     "flex flex-col items-center justify-center gap-0.5 min-h-[52px] py-2 text-[12px] leading-tight transition-colors touch-manipulation",
     active && "text-primary font-semibold",
     !active && !disabled && "text-muted-foreground active:text-foreground",
-    disabled && "text-muted-foreground/40 pointer-events-none",
+    disabled && "text-foreground/80 cursor-not-allowed",
   );
 
   const ariaLabel = badge && badge > 0 ? `${label}, ${badge} pending` : label;
+
+  if (disabled) {
+    return (
+      <button disabled type="button" className={className} aria-label={ariaLabel}>
+        <TabIcon Icon={Icon} badge={badge} />
+        <span>{label}</span>
+      </button>
+    );
+  }
 
   if (onClick) {
     return (

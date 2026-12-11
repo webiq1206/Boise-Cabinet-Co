@@ -44,7 +44,7 @@ export function PortalAuthGate({
         <div className="max-w-md mx-auto pt-8">
           <Card>
             <CardContent className="pt-6 text-center space-y-4">
-              <p className="text-muted-foreground text-sm">
+              <p className="text-card-foreground text-sm">
                 Sign in to access your {role === "customer" ? "project portal" : "dashboard"}.
               </p>
               <Button
