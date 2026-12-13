@@ -1,4 +1,6 @@
 'use client';
+import ProjectStudio from "@/components/studio/ProjectStudio";
+import planningPage from "@/components/studio/cabinetry.json";
 import ProjectCover, { ProjectPlanner } from "@/components/ProjectCover";
 
 import { localAlt } from '@/shared/localAlt';
@@ -51,6 +53,9 @@ const IDENTITY =
 
 export function ApprovedHome({reviews=null,homePicker={finishes:[],styles:[]}}:{reviews?: ReactNode;homePicker?: {finishes: readonly VisualizerFinish[]; styles: readonly VisualizerStyle[]}}){return <div className="cabinet-approved">
   <ProjectCover brand="cabinet" />
+  <ProjectStudio page={planningPage} />
+  <details className="p5-extra">
+    <summary>Browse cabinet styles, finishes and installation details</summary>
   <ProofStrip label="The Boise Cabinet Co difference" items={PROOF}/>
   <ProjectPlanner brand="cabinet" />
   {/* The instant estimate band (owner decision, 13 November 2026): the family's central estimator,
@@ -115,5 +120,6 @@ export function ApprovedHome({reviews=null,homePicker={finishes:[],styles:[]}}:{
   {reviews}
   <section className="builder-band wrap"><div><p className="eyebrow">FOR BUILDERS, REMODELERS & DESIGNERS</p><h2>Your plans.<br/><em>Our cabinet expertise.</em></h2></div><div><p>One home or a full project pipeline. Let&apos;s coordinate the cabinet package, selections, and installation scope around your plans.</p><FamilyButton href="/estimate" data-cta="primary" variant="primary" size="lg">{CTA_REQUEST_QUOTE}</FamilyButton><button className="text-link estimate-secondary" onClick={()=>window.location.assign("/builders")}>Let&apos;s work together <ArrowUpRight size={18}/></button></div></section>
   <HomeInstantEstimateProjects />
+  </details>
   <FAQSection/>
  </div>;}

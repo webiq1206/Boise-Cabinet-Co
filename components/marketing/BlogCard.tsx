@@ -31,7 +31,7 @@ export function BlogCard({ post, featured = false, formatDate }: BlogCardProps) 
   if (featured) {
     return (
       <article className="marketing-card overflow-hidden brc-lift group relative">
-        <Link href={href} className="absolute inset-0 z-0" aria-label={post.title} />
+        <Link href={href} className="absolute inset-0 z-10" aria-label={post.title} />
         <div className="relative aspect-[21/9] md:aspect-[2.4/1] overflow-hidden">
           <Image
             src={thumbnail}
@@ -66,7 +66,7 @@ export function BlogCard({ post, featured = false, formatDate }: BlogCardProps) 
 
   return (
     <MarketingCard padding="none" className="lx-blog-card h-full flex flex-col overflow-hidden brc-lift group relative">
-      <Link href={href} className="absolute inset-0 z-0" aria-label={post.title} />
+      <Link href={href} className="absolute inset-0 z-10" aria-label={post.title} />
       <div className="lx-blog-photo relative aspect-[16/10] overflow-hidden">
         <Image
           src={thumbnail}
