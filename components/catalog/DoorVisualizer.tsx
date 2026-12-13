@@ -84,7 +84,12 @@ export function DoorVisualizer({
   useEffect(() => {
     if (!mounted) return;
     const href = visualizerHref({ finish: finish.slug, style, family: family === finish.family ? undefined : family });
-    if (`${window.location.pathname}${window.location.search}` !== href) window.history.replaceState(null, "", href);
+    // Coalesce rapid swatch taps to stay within mobile browser history limits.
+    if (`${window.location.pathname}${window.location.search}` === href) return;
+    const timer = window.setTimeout(() => {
+      window.history.replaceState(null, "", href);
+    }, 180);
+    return () => window.clearTimeout(timer);
   }, [mounted, finish.slug, finish.family, style, family]);
 
   function chooseFinish(next: VisualizerFinishView) {
