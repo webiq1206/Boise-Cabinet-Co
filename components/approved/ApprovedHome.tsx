@@ -1,4 +1,6 @@
 'use client';
+import ProjectCover, { ProjectPlanner } from "@/components/ProjectCover";
+
 import { localAlt } from '@/shared/localAlt';
 import {type ReactNode} from 'react';
 import { FinishPicker } from './FinishPicker';
@@ -13,12 +15,9 @@ import { ReviewsCarousel } from '@/components/ReviewsCarousel';
 import {DOOR_STYLES} from '@/shared/catalog/generated/doorStyles';
 import { CABINET_WORKMANSHIP_WARRANTY, IDAHO_REGISTERED_CONTRACTOR, MANUFACTURER_WARRANTY_PASS_THROUGH } from '@/shared/claims';
 import { CTA_INSTANT_ESTIMATE, CTA_QUOTE_HREF, CTA_REQUEST_QUOTE, INSTANT_ESTIMATE_HREF } from '@/shared/ctaCopy';
-import { SITE_CONFIG } from '@/shared/siteConfig';
 import { FamilyButton } from '@/components/family/Button';
-import { brandStyle } from '@/components/family/brandStyle';
-import { CabinetHeroVideo } from './CabinetHeroVideo';
 import { ProofStrip, type ProofItem } from '@/components/family/ProofStrip';
-import { DOPL_LICENSE_SEARCH, FAMILY_BRAND } from '@/lib/familyBrand';
+import { DOPL_LICENSE_SEARCH } from '@/lib/familyBrand';
 import {steps,differentiators,additionalRooms} from './cabinet-content';
 import { versionedSrc } from '@/lib/images/imageVersion';
 // The planning range slider (KitchenPlanningRange) was retired on 21 November
@@ -51,23 +50,9 @@ const IDENTITY =
   'Boise Cabinet Co designs custom cabinets to your measurements and layout, built to order and installed by our team or a qualified installation partner we manage.';
 
 export function ApprovedHome({reviews=null,homePicker={finishes:[],styles:[]}}:{reviews?: ReactNode;homePicker?: {finishes: readonly VisualizerFinish[]; styles: readonly VisualizerStyle[]}}){return <div className="cabinet-approved">
-  <section className="fam-hero" data-family-hero="" data-video-hero="" data-fit="viewport"
-   data-desktop-from={FAMILY_BRAND.header.desktopFrom} data-scrim="standard"
-   style={brandStyle()} aria-labelledby="family-hero-title">
-   <CabinetHeroVideo />
-   <div className="fam-hero-scrim" aria-hidden="true" />
-   <div className="fam-hero-inner"><div className="fam-hero-copy">
-    <p className="fam-hero-eyebrow">Custom cabinets · Treasure Valley, Idaho</p>
-    <h1 className="fam-hero-title" id="family-hero-title">Custom cabinets in Boise,{' '}<span className="fam-hero-accent">Idaho</span></h1>
-    <p className="fam-hero-support">Kitchen cabinets, vanities, and built-ins.</p>
-    <div className="fam-hero-actions">
-     <FamilyButton href={INSTANT_ESTIMATE_HREF} variant="hero" size="lg" data-hero-cta="primary" data-cta="primary">{CTA_INSTANT_ESTIMATE}</FamilyButton>
-     <a href={SITE_CONFIG.phoneHref} className="fam-hero-link">Call or text {SITE_CONFIG.phone}</a>
-    </div>
-    <p className="fam-hero-micro">Written price before work.</p>
-   </div></div>
-  </section>
+  <ProjectCover brand="cabinet" />
   <ProofStrip label="The Boise Cabinet Co difference" items={PROOF}/>
+  <ProjectPlanner brand="cabinet" />
   {/* The instant estimate band (owner decision, 13 November 2026): the family's central estimator,
       framed at /instant-estimate, is the primary pricing action. It gives a preliminary price range,
       never a quote; "Request a quote" beside it stays the path to a person. */}
