@@ -200,6 +200,7 @@ export function generateWebSiteSchema(): SchemaContext {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${baseUrl}/#website`,
     name: BUSINESS_INFO.name,
     url: baseUrl,
     description:
@@ -380,6 +381,10 @@ export function generateArticleSchema(article: {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': canonicalPath + '#article',
+    url: canonicalPath,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${baseUrl}/#website` },
     headline: article.title,
     description: article.description,
     image: {
@@ -394,6 +399,7 @@ export function generateArticleSchema(article: {
     author: { ...founderPerson(), url: ARTICLE_AUTHOR_URL },
     publisher: {
       '@type': 'Organization',
+      '@id': `${baseUrl}/#organization`,
       name: BUSINESS_INFO.name,
     },
     mainEntityOfPage: {
@@ -412,6 +418,9 @@ export function generateCollectionPageSchema(page: {
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
+    '@id': `${baseUrl}${page.url}`,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${baseUrl}/#website` },
     name: page.title,
     description: page.description,
     url: `${baseUrl}${page.url}`,
@@ -474,16 +483,20 @@ export function generateWebPageSchema(page: {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
+    '@id': `${baseUrl}${page.url}`,
+    inLanguage: 'en-US',
     name: page.title,
     description: page.description,
     url: `${baseUrl}${page.url}`,
     isPartOf: {
       '@type': 'WebSite',
+      '@id': `${baseUrl}/#website`,
       name: BUSINESS_INFO.name,
       url: baseUrl,
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${baseUrl}/#organization`,
       name: BUSINESS_INFO.name,
     },
   };
@@ -501,6 +514,9 @@ export function generateSpeakableSchema(page: {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
+    '@id': `${baseUrl}${pagePath.startsWith('/') ? pagePath : `/${pagePath}`}`,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${baseUrl}/#website` },
     name: page.name,
     speakable: {
       '@type': 'SpeakableSpecification',
