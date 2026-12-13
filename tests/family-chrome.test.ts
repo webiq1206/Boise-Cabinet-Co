@@ -154,17 +154,31 @@ test('the footer renders the family row, NAP, hours, both parent profiles and on
   }
 });
 
-test('the homepage video preserves no-script poster, first-response content and sourced proof', () => {
+test('the gallery preserves a first-response photo, local headline, estimate and sourced proof', () => {
   const html = renderToStaticMarkup(React.createElement(ApprovedHome));
+  const hero = html.split('</section>')[0];
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  assert.match(html, /<h1 class="fam-hero-title" id="family-hero-title">Custom cabinets in Boise, <span class="fam-hero-accent">Idaho<\/span><\/h1>/);
-  assert.match(html, /Custom cabinets · Treasure Valley, Idaho/);
-  const cta = html.match(/<a [^>]*data-hero-cta="primary"[^>]*>([^<]+)<\/a>/);
+  assert.ok(hero.includes('Kitchen Cabinets &amp; Built-Ins <em>in Boise, Idaho</em>'));
+  const cta = hero.match(/<a [^>]*data-hero-cta="primary"[^>]*>([^<]+)<\/a>/);
   assert.ok(cta, 'hero primary CTA');
-  // Owner decision, 13 November 2026: the hero's primary is the instant estimate.
+  // Owner decision, 13 November 2026: the hero action is the central estimator.
   assert.match(cta[0], /href="\/instant-estimate"/);
-  assert.match(cta[0], /fam-btn--hero fam-btn--lg/);
   assert.equal(cta[1], 'Get an instant estimate');
+  assert.equal((hero.match(/data-hero-cta="primary"/g) ?? []).length, 1);
+  assert.match(hero,/data-fit="viewport"/);
+  assert.match(hero,/aria-roledescription="carousel"/);
+  const slides = hero.match(/<img [^>]+>/g) ?? [];
+  assert.equal(slides.length,4);
+  assert.ok(slides[0].includes('/p5-collection/kitchen.webp'));
+  assert.match(slides[0],/fetchPriority="high"/i);
+  assert.match(slides[0],/data-active="true"/);
+  assert.match(slides[0],/loading="eager"/);
+  for(const img of slides.slice(1)) assert.match(img,/loading="lazy"/);
+  for(const img of slides) assert.match(img,/alt="[^"]+"/);
+  for(const label of ['Previous image','Play slideshow','Next image']) assert.ok(hero.includes('aria-label="'+label+'"'));
+  assert.doesNotMatch(hero, /<video\b|Concept design imagery|Representative imag/);
+  const support = hero.match(/<p class="p5-intro">([^<]+)<\/p>/)?.[1] ?? '';
+  assert.ok(support && support.split(/\s+/).length <= 14, support);
   // The band under the proof strip sells it, with the quote request form beside it as the path to a person.
   const band = html.match(/<section id="instant-estimate"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.match(band, /<a [^>]*href="\/instant-estimate"[^>]*>Get an instant estimate<\/a>/);
@@ -173,21 +187,6 @@ test('the homepage video preserves no-script poster, first-response content and 
   // Outside that one link, the band never calls the estimate a quote, a bid or a final price.
   const bandCopy = band.replace(/<a class="text-link estimate-secondary"[\s\S]*?<\/a>/, '');
   assert.doesNotMatch(bandCopy, /\bquotes?\b|\bbids?\b|final price|firm price|guaranteed/i);
-  assert.match(html, /<a href="tel:\+12084771169" class="fam-hero-link">Call or text \(208\) 477-1169<\/a>/);
-  assert.match(html, /<img [^>]*fetchPriority="high"[^>]*class="fam-hero-img"/);
-  assert.match(html, /src="\/media\/cabinet\/boise-cabinet-co-poster\.jpg"/);
-  assert.doesNotMatch(html, /<video\b|<source\b/, 'no-script fallback cannot acquire browser-forced video controls');
-  const videoSource = readFileSync('components/approved/CabinetHeroVideo.tsx', 'utf8');
-  assert.match(videoSource, /autoPlay muted loop playsInline/);
-  assert.doesNotMatch(videoSource, /\scontrols(?:=|\s|>)/);
-  assert.match(videoSource, /background-1080p\.mp4/);
-  assert.match(videoSource, /background-720p\.mp4/);
-  const hero = html.split('</section>')[0];
-  assert.doesNotMatch(hero, /<button\b|Pause background video|Play background video|Stop video/);
-  assert.doesNotMatch(videoSource, /prefers-reduced-motion|saveData|navigator\.connection/);
-  const support = html.match(/<p class="fam-hero-support">([^<]+)<\/p>/)?.[1] ?? '';
-  assert.ok(support.split(/\s+/).length <= 14, support);
-  assert.match(html, /<p class="fam-hero-micro">Written price before work\.<\/p>/);
   // Proof: the four facts the homepage already published under its hero.
   assert.match(html, /299 finish options/);
   assert.match(html, /6 door styles/);

@@ -101,7 +101,9 @@ test('the central call to action leads to the instant estimate', () => {
   assert.match(read('app/estimate/page.tsx'), /INSTANT_ESTIMATE_HREF/);
   // The homepage hero and its band lead there too.
   const home = read('components/approved/ApprovedHome.tsx');
-  assert.match(home, /<FamilyButton href=\{INSTANT_ESTIMATE_HREF\} variant="hero" size="lg" data-hero-cta="primary" data-cta="primary">\{CTA_INSTANT_ESTIMATE\}<\/FamilyButton>/);
+  assert.match(home, /<ProjectCover brand="cabinet"/);
+  assert.ok(read('components/projectCollection.ts').includes('"estimate": "/instant-estimate"'));
+  assert.ok(read('components/ProjectCover.tsx').includes('data-hero-cta="primary" data-cta="primary" href={brief.estimate}'));
   assert.match(home, /<section id="instant-estimate" className="builder-band estimate-band wrap"/);
   // The homepage planning slider was retired on 21 November 2026 (one source
   // of prices): the instant estimate by project sits where it was, and the
