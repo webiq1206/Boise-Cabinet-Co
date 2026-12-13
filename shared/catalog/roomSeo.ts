@@ -30,7 +30,7 @@ export const ROOM_SEO: Record<string, RoomSeo> = {
     phrase: "kitchen cabinets",
     label: "kitchen",
     description:
-      "Plan custom kitchen cabinets in Boise, Idaho. Compare door styles and finishes, explore island and pantry storage, and book a free in-home design consult.",
+      "Kitchen cabinets in Boise, Idaho: built to your layout in 299 finishes and six door styles, with managed installation. Book a free in-home design consult.",
   },
   bathroom: {
     title: "Bathroom Vanities in Boise | Built to Fit",

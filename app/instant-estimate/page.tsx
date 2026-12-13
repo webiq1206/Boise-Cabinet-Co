@@ -149,7 +149,7 @@ export default async function InstantEstimatePage(props: {
                     before anyone has measured the room.
                   </p>
                   <p className="ed-body mt-4">
-                    A firm written proposal follows a site visit, measurements and your selections. When comparing Boise cabinet quotes, check that both cover the same boxes, finished panels, trim, delivery and installation.
+                    A firm written proposal follows a site visit, measurements and your selections. When comparing Boise cabinet estimates, check that both cover the same boxes, finished panels, trim, delivery and installation.
                   </p>
                 </div>
               </div>
