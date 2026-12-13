@@ -208,8 +208,11 @@ test("home title and H1 preserve current custom-cabinet identity and quote entry
     "Custom cabinets Boise: kitchen cabinets, bathroom vanities, built-in storage for Boise and the Treasure Valley. Review finishes, design options, installation.",
   );
   const hero = readFileSync("components/approved/ApprovedHome.tsx", "utf8");
-  // The site-owned video hero preserves the same H1 and exact accent line.
-  assert.match(hero, /id="family-hero-title">Custom cabinets in Boise,[\s\S]*?className="fam-hero-accent">Idaho<\/span><\/h1>/);
+  // The gallery provides the local heading and links to the central estimator.
+  assert.match(hero, /<ProjectCover brand="cabinet"/);
+  const gallery = readFileSync("components/projectCollection.ts", "utf8");
+  assert.ok(gallery.includes('"title": "Kitchen Cabinets & Built-Ins"'));
+  assert.ok(gallery.includes('"place": "in Boise, Idaho"'));
   assert.equal(hero.includes("designs custom cabinets to your measurements"), true);
   assert.equal(hero.includes("Written price before work"), true);
   assert.equal(hero.includes("IDAHO_REGISTERED_CONTRACTOR"), true);

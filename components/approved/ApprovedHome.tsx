@@ -1,4 +1,6 @@
 'use client';
+import ProjectCover, { ProjectPlanner } from "@/components/ProjectCover";
+
 import { localAlt } from '@/shared/localAlt';
 import {type ReactNode} from 'react';
 import { FinishPicker } from './FinishPicker';
@@ -13,12 +15,9 @@ import { ReviewsCarousel } from '@/components/ReviewsCarousel';
 import {DOOR_STYLES} from '@/shared/catalog/generated/doorStyles';
 import { CABINET_WORKMANSHIP_WARRANTY, IDAHO_REGISTERED_CONTRACTOR, MANUFACTURER_WARRANTY_PASS_THROUGH } from '@/shared/claims';
 import { CTA_INSTANT_ESTIMATE, CTA_QUOTE_HREF, CTA_REQUEST_QUOTE, INSTANT_ESTIMATE_HREF } from '@/shared/ctaCopy';
-import { SITE_CONFIG } from '@/shared/siteConfig';
 import { FamilyButton } from '@/components/family/Button';
-import { brandStyle } from '@/components/family/brandStyle';
-import { CabinetHeroVideo } from './CabinetHeroVideo';
 import { ProofStrip, type ProofItem } from '@/components/family/ProofStrip';
-import { DOPL_LICENSE_SEARCH, FAMILY_BRAND } from '@/lib/familyBrand';
+import { DOPL_LICENSE_SEARCH } from '@/lib/familyBrand';
 import {steps,differentiators,additionalRooms} from './cabinet-content';
 import { versionedSrc } from '@/lib/images/imageVersion';
 // The planning range slider (KitchenPlanningRange) was retired on 21 November
@@ -51,23 +50,9 @@ const IDENTITY =
   'Boise Cabinet Co designs custom cabinets to your measurements and layout, built to order and installed by our team or a qualified installation partner we manage.';
 
 export function ApprovedHome({reviews=null,homePicker={finishes:[],styles:[]}}:{reviews?: ReactNode;homePicker?: {finishes: readonly VisualizerFinish[]; styles: readonly VisualizerStyle[]}}){return <div className="cabinet-approved">
-  <section className="fam-hero" data-family-hero="" data-video-hero="" data-fit="viewport"
-   data-desktop-from={FAMILY_BRAND.header.desktopFrom} data-scrim="standard"
-   style={brandStyle()} aria-labelledby="family-hero-title">
-   <CabinetHeroVideo />
-   <div className="fam-hero-scrim" aria-hidden="true" />
-   <div className="fam-hero-inner"><div className="fam-hero-copy">
-    <p className="fam-hero-eyebrow">Custom cabinets · Treasure Valley, Idaho</p>
-    <h1 className="fam-hero-title" id="family-hero-title">Custom cabinets in Boise,{' '}<span className="fam-hero-accent">Idaho</span></h1>
-    <p className="fam-hero-support">Kitchen cabinets, vanities, and built-ins.</p>
-    <div className="fam-hero-actions">
-     <FamilyButton href={INSTANT_ESTIMATE_HREF} variant="hero" size="lg" data-hero-cta="primary" data-cta="primary">{CTA_INSTANT_ESTIMATE}</FamilyButton>
-     <a href={SITE_CONFIG.phoneHref} className="fam-hero-link">Call or text {SITE_CONFIG.phone}</a>
-    </div>
-    <p className="fam-hero-micro">Written price before work.</p>
-   </div></div>
-  </section>
+  <ProjectCover brand="cabinet" />
   <ProofStrip label="The Boise Cabinet Co difference" items={PROOF}/>
+  <ProjectPlanner brand="cabinet" />
   {/* The instant estimate band (owner decision, 13 November 2026): the family's central estimator,
       framed at /instant-estimate, is the primary pricing action. It gives a preliminary price range,
       never a quote; "Request a quote" beside it stays the path to a person. */}
@@ -89,7 +74,7 @@ export function ApprovedHome({reviews=null,homePicker={finishes:[],styles:[]}}:{
    <ReviewsCarousel reviews={GOOGLE_REVIEWS} profileUrl={P5_GOOGLE_BUSINESS_PROFILE_URL} source="Google review" label="Google reviews of P5 Home Co, our parent company"/>
   </section>
   <section id="cabinetry" className="section wrap room-editorial">
- <div className="section-heading"><div><p className="eyebrow">CABINETRY, CONSIDERED</p><h2>Every room.<br/><em>Considered.</em></h2></div><p>Custom kitchen cabinets, bathroom vanities, and built-in storage. Choose your door style, finish, and hardware. We bring the layout and installation together, with installation by our team or a qualified installation partner we manage. Free in-home design consultation.</p></div>
+ <div className="section-heading"><div><p className="eyebrow">CABINETRY, CONSIDERED</p><h2>Every room.<br/><em>Considered.</em></h2></div><p>Custom kitchen cabinets, bathroom vanities, and built-in storage. Written price before work. Choose your door style, finish, and hardware. We bring the layout and installation together, with installation by our team or a qualified installation partner we manage. Free in-home design consultation.</p></div>
  <Tabs defaultValue="kitchen" className="room-explorer"><TabsList className="room-tabs"><TabsTrigger value="kitchen">Kitchens</TabsTrigger><TabsTrigger value="bathroom">Bathrooms</TabsTrigger><TabsTrigger value="storage">Built-ins</TabsTrigger><TabsTrigger value="more">More rooms</TabsTrigger></TabsList>
  {rooms.map((r,i)=><TabsContent key={r.name} value={['kitchen','bathroom','storage'][i]}><div className="room-scene"><button className="room-scene-image" onClick={()=>window.location.assign(["/cabinets/kitchen","/cabinets/bathroom","/cabinets/mudroom"][i])} aria-label={'Explore this space, '+r.name.toLowerCase()+' cabinetry'}><img src={versionedSrc(r.image)} alt={localAlt(r.alt)} loading="lazy" width="1200" height="628"/><span className="scene-explore">Explore this space <ArrowUpRight size={18}/></span></button><div className="room-scene-copy"><span className="eyebrow">0{i+1} / {r.name}</span><h3>{r.title}</h3><p>{r.desc}</p><button className="text-link" onClick={()=>window.location.assign(["/cabinets/kitchen","/cabinets/bathroom","/cabinets/mudroom"][i])}>Explore {r.name.toLowerCase()} <ArrowUpRight size={18}/></button></div></div></TabsContent>)}
  <TabsContent value="more"><div className="room-scene"><div className="room-scene-image"><img src={versionedSrc('/family/drive/square-2-pantry-cabinet-with-open-shelves.webp')} alt={localAlt('Tall cream pantry cabinets on each side of white oak open shelves with glass jars, above drawers with brass cup pulls')} loading="lazy" width="1200" height="1200"/></div><div className="room-scene-copy"><span className="eyebrow">THINK BEYOND THE KITCHEN</span><h3>Every inch.<br/>Put to good use.</h3><Accordion type="single" collapsible className="other-room-list">{additionalRooms.map(([name,desc,url])=><AccordionItem value={name} key={name}><AccordionTrigger>{name}</AccordionTrigger><AccordionContent><p>{desc}</p><a className="text-link" href={''+url}>Explore {name.toLowerCase()} <ArrowUpRight size={16}/></a></AccordionContent></AccordionItem>)}</Accordion></div></div></TabsContent>
