@@ -26,6 +26,12 @@ const COPY:Record<string,Record<string,Copy>>={
   '/about':{title:'About Our Boise Handyman Team',description:'Learn how Boise Handyman Co handles Treasure Valley home repairs and installations, with clear project scopes, scheduling and attention to small jobs.'},
   '/contact':{title:'Contact a Boise Handyman',description:'Contact Boise Handyman Co about your repair list, installation or maintenance project. Call our team or send your scope for a Treasure Valley estimate.'}},
  cabinet:{
+  "/locations/boise":{title:"Custom Cabinets in Boise, Idaho",description:"Plan kitchen cabinets, vanities and built-ins for your Boise home. Compare storage layouts, door styles and finishes, then request a design consultation."},
+  "/locations/middleton":{title:"Custom Cabinets in Middleton, ID",description:"Explore kitchen cabinets, pantry storage and bathroom vanities in Middleton. Bring your room dimensions and appliance list to a design meeting."},
+  "/locations/kuna":{title:"Kitchen & Bathroom Cabinets in Kuna",description:"Compare kitchen storage, bathroom vanities and custom cabinetry in Kuna, Idaho. Get help with room layouts, cabinet finishes and installation."},
+  "/cabinets":{title:"Cabinets by Room in Boise, Idaho",description:"Browse cabinets for kitchens, bathrooms, laundry rooms, offices and more. Compare storage ideas by room and plan a custom layout in the Treasure Valley."},
+  "/catalog":{title:"Cabinet Door Styles & Finishes",description:"Explore cabinet door styles and finishes for your Boise project. Compare colors and profiles before choosing samples for your kitchen or bathroom."},
+  "/builders":{title:"Cabinet Packages for Idaho Builders",description:"Planning cabinets for a Treasure Valley build? Share your floor plans, room list and finish specifications to discuss a cabinet package for your project."},
   // Room pages (/cabinets/[room]) take their titles and descriptions from
   // shared/catalog/roomSeo.ts, so they are no longer overridden here.
   "/guides/boise-cabinet-cost-guide":{title:"Boise Cabinet Costs (2026)",description:"Compare Boise kitchen cabinet, vanity and built-in storage budgets. Review materials, finishes, hardware, installation and the details that change your price."},

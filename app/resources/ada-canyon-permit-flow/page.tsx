@@ -73,6 +73,7 @@ export default function AdaCanyonPermitFlowPage() {
           <p className="text-xs font-medium uppercase tracking-wider text-foreground mb-3">
             Visual guide
           </p>
+          <p className="text-sm text-muted-foreground mb-4">By Nick Perkins · Published <time dateTime="2025-01-01">January 1, 2025</time></p>
 
           <p className="text-lg text-muted-foreground mb-8 max-w-2xl">
             Most cabinet installs need no permit: cabinets alone are interior work. A permit comes in when

@@ -8,7 +8,7 @@ import { ProjectGallerySection } from '@/components/sections/ProjectGallerySecti
 import { JsonLd } from '@/components/seo/JsonLd';
 import { withBrandPageMetadata } from '@/lib/brand-page-metadata';
 import { buildPageMetadata } from '@/lib/page-metadata';
-import { generateImageGallerySchema,generateLocalBusinessSchema } from '@/lib/schema';
+import { generateImageGallerySchema, generateLocalBusinessSchema, generateBreadcrumbSchema } from '@/lib/schema';
 import { CTA_ESTIMATE } from '@/shared/ctaCopy';
 import { PROJECTS } from '@/shared/galleryData';
 import { MARKETING_IMAGES } from '@/shared/siteImages';
@@ -35,7 +35,10 @@ export default function DesignIdeasPage() {
     })),
   });
 
-  const schemas = [gallerySchema, generateLocalBusinessSchema()];
+  const schemas = [gallerySchema, generateLocalBusinessSchema(), generateBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Design ideas', url: '/design-ideas' },
+  ])];
 
   return (
     <InteriorPage kind="testimonials"><>

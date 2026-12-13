@@ -100,6 +100,22 @@ export async function generateMetadata(props: { params: Promise<{ room: string }
   )), "/cabinets/[room]");
 }
 
+const planningQuestions: Record<string, { question: string; answer: string }> = {
+  "kitchen": {"question": "How do I compare two kitchen cabinet estimates?", "answer": "Match the plans cabinet by cabinet. Check drawer banks, island panels, fillers, trim, hardware, delivery and installation. A linear-foot total alone can hide differences in storage and finish work."},
+  "bathroom": {"question": "How do I know whether vanity drawers will fit around the sink?", "answer": "Mark the drain, supply lines and sink depth on the vanity drawing. Ask to see the usable drawer depth and check that open drawers clear the bathroom door."},
+  "laundry": {"question": "What measurements matter for cabinets above a washer and dryer?", "answer": "Measure the appliances with lids or doors open and include any pedestals. Check the manufacturer’s clearance instructions and leave access to hoses, valves and the dryer connection."},
+  "mudroom": {"question": "How wide should a mudroom cubby be?", "answer": "Measure the widest backpack, coat and boot tray you plan to store. Lay out a full-size test space and check that the entry door clears the bench and hanging items."},
+  "home-office": {"question": "How do I plan storage around a home office desk?", "answer": "Measure the chair, monitor, printer and largest files. Reserve knee space and a cable route, then check that drawers open without trapping the chair."},
+  "entertainment": {"question": "What should I measure for a built-in media cabinet?", "answer": "Use the actual screen width and stand dimensions. Allow space for cable bends, device ventilation and access to outlets, and check the viewing height from your seat."},
+  "built-ins": {"question": "How do I plan built-ins for a wall that is not square?", "answer": "Record the width at the top, middle and bottom and flag baseboards or uneven corners. Ask how the installer will fit the end panels and trim to the wall."},
+  "pantry": {"question": "Should I choose pullouts or fixed shelves for a pantry?", "answer": "Use pullouts where groceries get lost behind the front row. Fixed shelves work well for shallow storage and bulky items. Check door clearance with a pullout fully extended."},
+  "closet": {"question": "How should I divide a closet between hanging space and drawers?", "answer": "Measure your longest garments and the rail space used by shorter clothes. Reserve those sections first, then size drawers and shelves for the folded items and shoes you own."},
+  "garage": {"question": "How do I check garage cabinet depth before ordering?", "answer": "Park your vehicle and mark the proposed cabinet fronts with tape. Check walking space, vehicle doors and fully extended drawers before agreeing on depth."},
+  "outdoor": {"question": "How do I compare outdoor cabinet materials?", "answer": "Describe exposure to rain, sun and freezing temperatures. Ask for the exterior-use specifications and warranty for the cabinet box, doors, finish and hardware separately."},
+  "wet-bar": {"question": "What information does a wet bar cabinet designer need?", "answer": "Bring the sink dimensions and appliance model numbers. Check door swings, ventilation clearances and plumbing access before deciding how much space remains for glasses and bottles."},
+  "bedroom": {"question": "How do I plan bedroom cabinets around a bed?", "answer": "Mark the bed frame and nightstands on the floor. Test the walking path with drawers extended and confirm the design leaves outlets, windows and switches accessible."},
+};
+
 export default async function RoomCabinetPage(props: { params: Promise<{ room: string }> }) {
   const params = await props.params;
   const room = getRoomBySlug(params.room);
@@ -120,7 +136,8 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
   const roomCopy = bot05Room(room.slug);
   const seo = roomSeo(room);
   const phaseAnswer = roomCopy ? undefined : phase1RoomAnswer(room.slug);
-  const roomFaqs = roomCopy?.faqs ?? getRoomFaqs(room);
+  const planning = planningQuestions[room.slug];
+  const roomFaqs = [...(planning ? [planning] : []), ...(roomCopy?.faqs ?? getRoomFaqs(room))];
   const faqs = [...roomFaqs, ...(phaseAnswer?.faqs ?? [])];
   const pillarGuide = ROOM_PILLAR_GUIDES[room.slug];
   // The hero keeps the first sentence; the rest of its copy, the BOT-05 subhead
