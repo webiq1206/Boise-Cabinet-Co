@@ -1390,3 +1390,6 @@ html body main .interior-hero:not(.interior-hero-cabinets-hub):is(.interior-hero
 .dv .dv-style.is-unavailable span { color:#4d534c; }
 main .craft-photo .craft-caption { background:linear-gradient(to top,rgba(16,20,18,.9),rgba(16,20,18,.76) calc(100% - 48px),transparent); }
 main .absolute.bottom-0:has(>p.ed-eyebrow + p.text-inverse-foreground) { background:linear-gradient(to top,rgba(18,22,18,.91),rgba(18,22,18,.78) 90%,transparent); }
+/* The search and finish controls draw their borders on wrappers. */
+.dv :is(.dv-search,.dv-style,.dv-chip) { --dv-line:#71756e; }
+.cabinet-approved .fp .fp-tabs { box-shadow:0 0 0 1px #bbbdb7; }
