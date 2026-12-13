@@ -84,7 +84,12 @@ export function DoorVisualizer({
   useEffect(() => {
     if (!mounted) return;
     const href = visualizerHref({ finish: finish.slug, style, family: family === finish.family ? undefined : family });
-    if (`${window.location.pathname}${window.location.search}` !== href) window.history.replaceState(null, "", href);
+    // Coalesce rapid swatch taps to stay within mobile browser history limits.
+    if (`${window.location.pathname}${window.location.search}` === href) return;
+    const timer = window.setTimeout(() => {
+      window.history.replaceState(null, "", href);
+    }, 180);
+    return () => window.clearTimeout(timer);
   }, [mounted, finish.slug, finish.family, style, family]);
 
   function chooseFinish(next: VisualizerFinishView) {
@@ -119,7 +124,7 @@ export function DoorVisualizer({
   const unavailable = styles.filter((item) => !finish.styles.includes(item.slug));
 
   return (
-    <div className="dv">
+    <div className="dv" data-family-bar-yield="">
       <div className="dv-stage">
         <figure className={`dv-figure${finish.family === "gloss" ? " fp-gloss" : ""}`}>
           <DoorFront profile={style} style={{ "--fp-tex": `url("${finish.imageUrl}")` } as CSSProperties} />

@@ -306,7 +306,7 @@ export function CatalogFlipbook({ pdfUrl, downloadUrl }: CatalogFlipbookProps) {
   /* ---- navigation helpers ---- */
   const goToPage = useCallback(
     (target: number) => {
-      const clamped = Math.max(1, Math.min(numPages || 1, target));
+      const clamped = Math.max(1, Math.min(numPages || 1, Math.trunc(target)));
       setPage(clamped);
       if (mode === "flip" && flipRef.current) {
         try {
@@ -348,7 +348,7 @@ export function CatalogFlipbook({ pdfUrl, downloadUrl }: CatalogFlipbookProps) {
   // Keyboard navigation.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (searchOpen) return;
+      if (searchOpen || (e.target instanceof HTMLElement && e.target.matches('input,textarea,select,[contenteditable=true]'))) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") {
         e.preventDefault();
         nextPage();
@@ -363,27 +363,41 @@ export function CatalogFlipbook({ pdfUrl, downloadUrl }: CatalogFlipbookProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [nextPage, prevPage, searchOpen, thumbsOpen]);
 
-  // Track current page while scrolling.
+  // A threshold notification can describe only the next partially visible
+  // sheet. Measure the page at the reading edge instead, including on resize.
   useEffect(() => {
-    if (mode !== "scroll") return;
+    if (mode !== "scroll" || !numPages) return;
     const root = scrollRef.current;
     if (!root) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        let best: { n: number; ratio: number } | null = null;
-        for (const e of entries) {
-          const n = Number((e.target as HTMLElement).dataset.page);
-          if (e.isIntersecting && (!best || e.intersectionRatio > best.ratio)) {
-            best = { n, ratio: e.intersectionRatio };
-          }
-        }
-        if (best) setPage(best.n);
-      },
-      { root, threshold: [0.25, 0.5, 0.75] },
-    );
-    Object.values(pageRefs.current).forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, [mode, numPages]);
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const edge = root.getBoundingClientRect().top + 24;
+      let lo = 1, hi = numPages;
+      while (lo < hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        const sheet = pageRefs.current[mid];
+        if (!sheet) return;
+        if (sheet.getBoundingClientRect().bottom <= edge) lo = mid + 1;
+        else hi = mid;
+      }
+      // On a tall phone the last sheet cannot always reach the top.
+      const end = root.scrollTop > 0 && root.scrollTop + root.clientHeight >= root.scrollHeight - 1;
+      setPage(end ? numPages : lo);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    root.addEventListener("scroll", schedule, { passive: true });
+    const resize = new ResizeObserver(schedule);
+    resize.observe(root);
+    schedule();
+    return () => {
+      root.removeEventListener("scroll", schedule);
+      resize.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [mode, numPages, zoom]);
 
   /* ---- zoom ---- */
   const clampZoom = (z: number) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(z.toFixed(2))));
@@ -515,7 +529,7 @@ export function CatalogFlipbook({ pdfUrl, downloadUrl }: CatalogFlipbookProps) {
   const pageNumbers = Array.from({ length: numPages }, (_, i) => i + 1);
 
   return (
-    <div className="catalog-viewer overflow-hidden rounded-sm border border-border bg-catalog-canvas">
+    <div data-family-bar-yield="" className="catalog-viewer overflow-hidden rounded-sm border border-border bg-catalog-canvas">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 bg-catalog-chrome px-2 py-2 text-inverse-foreground sm:gap-2 sm:px-3">
         {/* View mode toggle */}
