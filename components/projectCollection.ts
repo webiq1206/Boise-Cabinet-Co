@@ -8,7 +8,7 @@ export const collection = {
     "accent": "#659b9a",
     "ink": "#356463",
     "tool": "Cabinet design",
-    "question": "Where do you need storage?",
+    "question": "Which room?",
     "images": [
       {
         "src": "/p5-collection/kitchen.webp",
