@@ -124,7 +124,7 @@ export function DoorVisualizer({
   const unavailable = styles.filter((item) => !finish.styles.includes(item.slug));
 
   return (
-    <div className="dv">
+    <div className="dv" data-family-bar-yield="">
       <div className="dv-stage">
         <figure className={`dv-figure${finish.family === "gloss" ? " fp-gloss" : ""}`}>
           <DoorFront profile={style} style={{ "--fp-tex": `url("${finish.imageUrl}")` } as CSSProperties} />

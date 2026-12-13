@@ -529,7 +529,7 @@ export function CatalogFlipbook({ pdfUrl, downloadUrl }: CatalogFlipbookProps) {
   const pageNumbers = Array.from({ length: numPages }, (_, i) => i + 1);
 
   return (
-    <div className="catalog-viewer overflow-hidden rounded-sm border border-border bg-catalog-canvas">
+    <div data-family-bar-yield="" className="catalog-viewer overflow-hidden rounded-sm border border-border bg-catalog-canvas">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 bg-catalog-chrome px-2 py-2 text-inverse-foreground sm:gap-2 sm:px-3">
         {/* View mode toggle */}
