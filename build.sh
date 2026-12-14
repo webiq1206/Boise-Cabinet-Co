@@ -1,6 +1,13 @@
 #!/bin/bash
 set -e
-npm install
+# Install the reviewed dependency graph. Isolate generated downloads from
+# tracked public assets so build timestamps do not dirty the source tree.
+node scripts/review-dependencies.mjs
+npm ci --include=dev --no-audit --no-fund
+P5_BUILD_DOWNLOADS="$(mktemp -d)"
+export P5_BUILD_DOWNLOADS
+test -d "$P5_BUILD_DOWNLOADS"
+trap 'rm -rf "$P5_BUILD_DOWNLOADS"' EXIT
 # Keep the pdf.js worker served from /public in sync with the installed
 # pdfjs-dist version. IMPORTANT: this must be the LEGACY build — the modern
 # worker/library require features like Promise.withResolvers (iOS 17.4+) and
@@ -28,17 +35,17 @@ rm -rf .next/standalone/.next/static
 mkdir -p .next/standalone/.next
 cp -r .next/static .next/standalone/.next/static
 #
-# public/ is large (~290 MB) and is committed to git, so the repo's own public/
-# always ships with the deployment. Duplicating it into the standalone bundle
-# doubles that payload in the deploy image; previously every public/ asset 404'd
-# in production (while the small _next/static copy served fine) — consistent with
-# the large duplicate copy being dropped during image assembly. Symlink instead:
-# Next's startup public-folder scan (recursiveReadDir) and serveStatic (send with
-# an absolute path, no root) both follow symlinks, so this serves identically
-# without shipping a second 290 MB copy. The link is relative (../../public,
-# resolved from .next/standalone) so it stays valid wherever the deploy runs.
-rm -rf .next/standalone/public
-ln -sfn ../../public .next/standalone/public
+# Link the large public assets individually so downloads can live inside
+# the standalone bundle without duplicating the full catalog image library.
+mkdir -p .next/standalone/public
+for item in public/* public/.[!.]*; do
+  [ -e "$item" ] || continue
+  [ "$item" != public/downloads ] || continue
+  ln -sfn "../../../$item" ".next/standalone/$item"
+done
+mkdir -p .next/standalone/public/downloads
+cp -a public/downloads/. .next/standalone/public/downloads/
+node scripts/package-downloads.mjs
 # Include a verified runtime in the deployment artifact, not just the workspace.
 bash scripts/package-node-runtime.sh
 # Submit sitemap URLs to IndexNow for search engine indexing.
