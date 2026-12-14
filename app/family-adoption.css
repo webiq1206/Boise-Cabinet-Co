@@ -129,28 +129,13 @@
   letter-spacing: 0;
 }
 
-/* Preserve the thin serif with a light neutral context on paper and bone.
-   White already appears on the site's form cards. Dark compositions retain
-   their charcoal context; neither treatment changes the exact teal fill. */
-:is(.approved-shell,.cabinet-design-studio) {
-  --cabinet-heading-context: #fff;
-}
-.approved-shell :is(.f-hero,.f-value,.f-contact,.interior-hero-contact,.ed-on-gradient,.bg-inverse,.finish-copy,.fr-band),
-.cabinet-approved .value-panel,
-.cabinet-approved .fam-hero[data-family-hero] {
-  --cabinet-heading-context: var(--color-charcoal);
-}
-/* The owner removed the H1 glyph surround. Keep the existing H2 treatment. */
+/* Use readable teal ink on light backgrounds without outlining the letters. */
 :is(.approved-shell,.cabinet-design-studio) h2 :is(em,.brc-accent,.text-accent:not(svg)) {
-  text-shadow:
-    -1px -1px 0 var(--cabinet-heading-context),
-     0 -1px 0 var(--cabinet-heading-context),
-     1px -1px 0 var(--cabinet-heading-context),
-     1px  0 0 var(--cabinet-heading-context),
-     1px  1px 0 var(--cabinet-heading-context),
-     0  1px 0 var(--cabinet-heading-context),
-    -1px  1px 0 var(--cabinet-heading-context),
-    -1px  0 0 var(--cabinet-heading-context);
+  text-shadow: none;
+}
+.site-cabinet .cabinet-approved .p5-study h2 em,
+.site-cabinet .approved-interior :is(.bg-paper,.bg-bone,.bg-white) h2 em {
+  color: #356463;
 }
 
 /* Exact teal needs a dark reading surface after the H1 surround is removed.

@@ -62,7 +62,23 @@ export function HomeDoorPicker({
   const shown = useMemo(() => finishes.filter((item) => item.family === family), [finishes, family]);
   const total = finishes.length;
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    try {
+      const last = JSON.parse(sessionStorage.getItem('boise-door-v1') || 'null');
+      const sample = finishes.find(f => f.slug === last?.slug);
+      if (sample && sample.styles.includes(last?.style)) {
+        setFinishSlug(sample.slug);
+        setFamily(sample.family);
+        setStyle(last.style);
+      }
+    } catch { /* The picker works without storage. */ }
+    setMounted(true);
+  }, [finishes]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    try { sessionStorage.setItem('boise-door-v1', JSON.stringify({slug:finish.slug,style})); } catch { /* Private browsing. */ }
+  }, [mounted,finish.slug,style]);
 
   // The tray follows the choice, without moving the page.
   useEffect(() => {
@@ -70,19 +86,21 @@ export function HomeDoorPicker({
     const chip = row?.querySelector<HTMLElement>(`[data-slug="${finish.slug}"]`);
     if (!row || !chip) return;
     const pad = 24;
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
     const left = chip.offsetLeft - row.offsetLeft;
     const top = chip.offsetTop - row.offsetTop;
     if (row.scrollWidth > row.clientWidth) {
-      if (left - pad < row.scrollLeft) row.scrollTo({ left: Math.max(0, left - pad), behavior: 'smooth' });
-      else if (left + chip.offsetWidth + pad > row.scrollLeft + row.clientWidth) row.scrollTo({ left: left + chip.offsetWidth + pad - row.clientWidth, behavior: 'smooth' });
+      if (left - pad < row.scrollLeft) row.scrollTo({ left: Math.max(0, left - pad), behavior });
+      else if (left + chip.offsetWidth + pad > row.scrollLeft + row.clientWidth) row.scrollTo({ left: left + chip.offsetWidth + pad - row.clientWidth, behavior });
     } else if (row.scrollHeight > row.clientHeight) {
-      if (top - 8 < row.scrollTop) row.scrollTo({ top: Math.max(0, top - 8), behavior: 'smooth' });
-      else if (top + chip.offsetHeight + 8 > row.scrollTop + row.clientHeight) row.scrollTo({ top: top + chip.offsetHeight + 8 - row.clientHeight, behavior: 'smooth' });
+      if (top - 8 < row.scrollTop) row.scrollTo({ top: Math.max(0, top - 8), behavior });
+      else if (top + chip.offsetHeight + 8 > row.scrollTop + row.clientHeight) row.scrollTo({ top: top + chip.offsetHeight + 8 - row.clientHeight, behavior });
     }
   }, [finish.slug, family]);
 
   function choose(next: VisualizerFinish) {
     setFinishSlug(next.slug);
+    setFamily(next.family);
     // A style the catalog does not offer on this finish falls back to the shaker every finish has.
     if (!next.styles.includes(style)) setStyle(DEFAULT_VISUALIZER_STYLE);
   }
@@ -110,7 +128,7 @@ export function HomeDoorPicker({
   }
 
   return (
-    <section id="finishes" className="finish-section fp">
+    <section id="finishes" className="finish-section fp" aria-label="Cabinet door selector">
       <div className="fp-view">
         <div className="finish-photo fp-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           <figure className={`fp-sample fp-${finish.family}${finish.family === 'gloss' ? ' fp-gloss' : ''}`} aria-hidden="true">
@@ -133,11 +151,10 @@ export function HomeDoorPicker({
         ) : null}
       </div>
       <div className="finish-copy">
-        <p className="eyebrow">FIND YOUR POINT OF VIEW</p>
-        <h2>A little texture.<br />A little contrast.<br /><em>All you.</em></h2>
+        <p className="eyebrow">CABINET DOOR STUDIO</p>
+        <h2>Choose a door. <em>Try a finish.</em></h2>
         <p className="fp-intro">
-          {total} finishes on {styles.length} door styles. Matte solids, high-gloss colors, and woodgrain textures.
-          Choose one to see it on a door.
+          Explore {total} finishes and {styles.length} door styles. Pick a swatch or swipe the door to see the next finish.
         </p>
         <form className="fp-form" method="get" action={DOOR_VISUALIZER_PATH} onSubmit={(event) => event.preventDefault()}>
           <nav className="fp-tabs" aria-label="Finish family">
@@ -148,7 +165,10 @@ export function HomeDoorPicker({
                 aria-current={family === item.id ? 'true' : undefined}
                 onClick={(event) => {
                   event.preventDefault();
-                  setFamily(item.id);
+                  if (item.id === family) return;
+                  const available = finishes.filter(f => f.family === item.id);
+                  const next = available.find(f => f.styles.includes(style)) ?? available[0];
+                  if (next) choose(next);
                 }}
               >
                 {item.label} <span>{counts[item.id]}</span>
@@ -180,6 +200,17 @@ export function HomeDoorPicker({
             {/* Keeps the door on screen when the form is sent from another family's tab. */}
             {shown.some((item) => item.slug === finish.slug) ? null : <input type="hidden" name="finish" value={finish.slug} data-clarity-mask="True" />}
           </fieldset>
+          <label className="fp-list">
+            <span className="sr-only">Choose any of {total} finishes</span>
+            <select aria-label="Browse all finishes" value={finish.slug} onChange={event => {
+              const item=finishes.find(f=>f.slug===event.target.value);
+              if (item) choose(item);
+            }}>
+              {VISUALIZER_FAMILIES.map(group=><optgroup key={group.id} label={group.label}>
+                {finishes.filter(f=>f.family===group.id).map(f=><option key={f.slug} value={f.slug}>{f.name}</option>)}
+              </optgroup>)}
+            </select>
+          </label>
           <fieldset className="fp-styles">
             <legend className="sr-only">Door style</legend>
             <div className="fp-styles-row">
@@ -211,6 +242,7 @@ export function HomeDoorPicker({
             <b>{finish.name}</b>
             <span>{familyLabel(finish.family)} finish, {activeStyle.name} door</span>
           </p>
+          <a className="fp-compare-link" href={visualizerHref({ finish: finish.slug, style }) + '#door-board'}>Compare &amp; request samples <ArrowUpRight size={16} aria-hidden="true" /></a>
           <p className="fp-actions">
             <a className="text-link light" href={searchHref(finish)}>See this finish <ArrowUpRight size={16} aria-hidden="true" /></a>
             <a className="text-link light" href={visualizerHref({ finish: finish.slug, style })}>Full door visualizer <ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -218,6 +250,7 @@ export function HomeDoorPicker({
         </div>
         <p className="sample-note">Catalog samples shown on screen. Confirm your finish with a physical sample.</p>
         <div className="finish-links">
+          <a className="text-link light" href="#studio">Try an island color <ArrowUpRight size={18} aria-hidden="true" /></a>
           <a className="text-link light" href="/catalog">Explore the full catalog <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </div>

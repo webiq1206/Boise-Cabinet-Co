@@ -108,6 +108,19 @@ export function DoorVisualizer({
       if(Array.isArray(saved))setPicks(saved.filter((v:Favorite)=>finishes.some(f=>f.slug===v?.slug&&f.styles.includes(v.profile))&&typeof v.hardware==="string"&&typeof v.counter==="string").slice(0,3));
     }catch{ /* Session-only is fine. */ }
   },[finishes]);
+  useEffect(() => {
+    const reveal = () => {
+      if (window.location.hash !== "#door-board") return;
+      const board = document.getElementById("door-board");
+      if (board instanceof HTMLDetailsElement) {
+        board.open = true;
+        board.scrollIntoView({block:"start", behavior:"instant"});
+      }
+    };
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
   function keep(items:Favorite[]){
     setPicks(items);N("");
     try{localStorage.setItem(favoriteKey,JSON.stringify(items))}catch{N("Keep this tab open. Saving is unavailable.")}
@@ -306,9 +319,9 @@ export function DoorVisualizer({
               </button>
             ) : null}
           </div>
-          <details className="door-board">
+          <details className="door-board" id="door-board" style={{ scrollMarginTop: "96px" }}>
             <summary>My design board ({picks.length}/3)</summary>
-            <p>Pair this door with hardware and a countertop. Save up to three looks on this device.</p>
+            <p><strong>{finish.name} · {activeStyle.name}</strong><br/>Choose hardware and a countertop. Save up to three looks to compare or request samples.</p>
             <label>Pulls<select value={hardware} onChange={e=>H(e.target.value)}>{["Brass","Nickel","Black"].map(v=><option key={v}>{v}</option>)}</select></label>
             <label>Counter<select value={counter} onChange={e=>C(e.target.value)}>{["Quartz","Granite","Butcher block","Laminate"].map(v=><option key={v}>{v}</option>)}</select></label>
             <button type="button" className="dv-link" disabled={picks.length===3} onClick={()=>{
