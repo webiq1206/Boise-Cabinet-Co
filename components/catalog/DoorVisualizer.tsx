@@ -336,7 +336,7 @@ export function DoorVisualizer({
           .door-board label,.door-board select,.door-board .dv-link{display:block;width:100%;min-height:48px;margin:8px 0;text-align:left}
           .door-board select{font:inherit;border:1px solid currentColor;padding:8px;border-radius:8px;background:white;color:#383837}
           .door-picks{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,80px),1fr));overflow-wrap:anywhere;font-size:14px}
-          .door-picks>div{min-width:0}.door-board .dv-link:disabled{opacity:.65}
+          .door-picks .fp-pull{display:none}.door-picks>div{min-width:0}.door-board .dv-link:disabled{opacity:.65}
           @media print{body *{visibility:hidden}.door-board,.door-board *{visibility:visible;print-color-adjust:exact}.door-board{position:absolute;inset:0;max-width:100%}.door-board button,.door-board a,.door-board label{display:none!important}}
           `}</style>
           <p className="dv-sample-note">Catalog samples shown on screen. Confirm your finish with a physical sample.</p>
