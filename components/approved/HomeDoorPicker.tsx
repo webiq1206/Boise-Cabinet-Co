@@ -129,7 +129,7 @@ export function HomeDoorPicker({
 
   return (
     <section id="finishes" className="finish-section fp" aria-label="Cabinet door selector">
-      <div className="fp-view">
+      <div className="fp-view" id="door-preview" role="group" aria-label="Live door preview" tabIndex={-1}>
         <div className="finish-photo fp-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           <figure className={`fp-sample fp-${finish.family}${finish.family === 'gloss' ? ' fp-gloss' : ''}`} aria-hidden="true">
             <DoorFront profile={style} style={{ '--fp-tex': `url("${finish.imageUrl}")` } as CSSProperties} />
