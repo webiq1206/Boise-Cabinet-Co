@@ -341,11 +341,11 @@ export function DoorVisualizer({
             <div className="door-picks">{picks.map((p,i)=>{
               const f=finishes.find(f=>f.slug===p.slug);if(!f)return null;
               return <div key={i}>
-               <div style={{position:"relative",aspectRatio:"3/4",backgroundImage:'url("'+f.imageUrl+'")',backgroundSize:"cover"}}>
+               <div data-pull={p.hardware} style={{position:"relative",aspectRatio:"3/4",backgroundImage:'url("'+f.imageUrl+'")',backgroundSize:"cover"}}>
                <DoorFront profile={p.profile} style={{"--fp-tex":'url("'+f.imageUrl+'")',width:"100%",height:"100%"} as CSSProperties}/>
-               <span style={{position:"absolute",right:"12%",top:"38%",height:"25%",width:5,background:p.hardware==="Brass"?"#c49758":p.hardware==="Nickel"?"#d4d2cd":"#242424",borderRadius:4,boxShadow:"0 1px 4px #333"}}/></div>
-               <b>{f.name}</b><br/>{styles.find(x=>x.slug===p.profile)?.name}<br/>{p.hardware} · {p.counter}
-               <button className="dv-link" type="button" onClick={()=>keep(picks.filter((_,j)=>j!==i))}>Remove</button>
+               </div>
+               <div><b>{f.name}</b><br/>{styles.find(x=>x.slug===p.profile)?.name}<br/>{p.hardware} · {p.counter}</div>
+               <button className="dv-link" type="button" aria-label={"Remove design "+(i+1)} onClick={()=>keep(picks.filter((_,j)=>j!==i))}>Remove</button>
               </div>})}</div>
             {!!picks.length&&<><a className="dv-link" href="/estimate#estimate-request" onClick={samples}>Request samples</a>
             <button className="dv-link" type="button" onClick={()=>window.print()}>Print or save as PDF</button>
@@ -359,7 +359,12 @@ export function DoorVisualizer({
           .door-board label,.door-board select,.door-board .dv-link{display:block;width:100%;min-height:48px;margin:8px 0;text-align:left}
           .door-board select{font:inherit;border:1px solid currentColor;padding:8px;border-radius:8px;background:white;color:#383837}
           .door-picks{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,80px),1fr));overflow-wrap:anywhere;font-size:14px}
-          .door-picks .fp-pull{display:none}.door-picks>div{min-width:0}.door-board .dv-link:disabled{opacity:.65}
+          .dv .door-picks [data-pull] .fp-pull{width:5px;right:9%}
+          .dv .door-picks [data-pull="Nickel"] .fp-pull{background:linear-gradient(90deg,#928e89,#f9f7ed,#918d85)}
+          .dv .door-picks [data-pull="Brass"] .fp-pull{background:linear-gradient(90deg,#946731,#efc785,#996831)}
+          .door-picks>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+          .door-board .door-picks button.dv-link{margin-top:auto}
+          .door-board .dv-link:disabled{opacity:.65}
           @media print{body *{visibility:hidden}.door-board,.door-board *{visibility:visible;print-color-adjust:exact}.door-board{position:absolute;inset:0;max-width:100%}.door-board button,.door-board a,.door-board label{display:none!important}}
           `}</style>
           <p className="dv-sample-note">Catalog samples shown on screen. Confirm your finish with a physical sample.</p>
