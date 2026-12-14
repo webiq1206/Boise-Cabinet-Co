@@ -15,19 +15,3 @@ export function doorLink(items: PickedDoor[], action: "estimate" | "plan") {
   return action === "plan" ? "https://p5homeco.com/my-project#team=3&cabinet="+payload
     : "/instant-estimate?project=kitchen-cabinets#cabinet="+payload;
 }
-export function estimatorHash(hash: string) {
-  const input=new URLSearchParams(hash.slice(1));
-  const saved=input.get("cabinet");
-  let code="";
-  if (saved && saved.length<=650) {
-    code=encodeDoors(saved.split("|").map(row=>{
-      const [slug,profile,hardware,counter]=row.split("~");return {slug,profile,hardware,counter};
-    }));
-  } else if(hash!=="#from-studio"){
-    try {
-      const picks=JSON.parse(localStorage.getItem("cabinet-comparisons-v1")||"[]");
-      if(Array.isArray(picks))code=encodeDoors(picks);
-    } catch { /* Direct links also work when storage is blocked. */ }
-  }
-  return code ? "#cabinet="+encodeURIComponent(code) : hash==="#from-studio"?"#newPlan":"";
-}

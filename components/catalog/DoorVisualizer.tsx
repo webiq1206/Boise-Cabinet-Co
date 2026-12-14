@@ -76,7 +76,12 @@ export function DoorVisualizer({
     ? [...visible.slice(0, CHIP_PAGE), ...visible.slice(CHIP_PAGE).filter((item) => item.slug === finish.slug)]
     : visible;
   const selectedIsVisible = shown.some((item) => item.slug === finish.slug);
-  const shareHref = visualizerHref({ finish: finish.slug, style });
+
+  type Favorite = {slug:string;profile:DrawnDoorStyle;hardware:string;counter:string};
+  const [picks,setPicks]=useState<Favorite[]>([]);
+  const [hardware,H]=useState("Brass"),[counter,C]=useState("Quartz"),[notice,N]=useState("");
+  const accents="&pulls="+encodeURIComponent(hardware)+"&counter="+encodeURIComponent(counter);
+  const shareHref=visualizerHref({finish:finish.slug,style})+accents+"#door-board";
 
   useEffect(() => setMounted(true), []);
   useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
@@ -84,14 +89,14 @@ export function DoorVisualizer({
   // The address always names the door on screen, so it can be copied or reloaded.
   useEffect(() => {
     if (!mounted) return;
-    const href = visualizerHref({ finish: finish.slug, style, family: family === finish.family ? undefined : family });
+    const href = visualizerHref({ finish: finish.slug, style, family: family === finish.family ? undefined : family }) + accents + (location.hash==="#door-board" ? "#door-board" : "");
     // Coalesce rapid swatch taps to stay within mobile browser history limits.
-    if (`${window.location.pathname}${window.location.search}` === href) return;
+    if (`${window.location.pathname}${window.location.search}${window.location.hash}` === href) return;
     const timer = window.setTimeout(() => {
       window.history.replaceState(null, "", href);
     }, 180);
     return () => window.clearTimeout(timer);
-  }, [mounted, finish.slug, finish.family, style, family]);
+  }, [mounted, finish.slug, finish.family, style, family, accents]);
 
   function chooseFinish(next: VisualizerFinishView) {
     setFinishSlug(next.slug);
@@ -99,9 +104,6 @@ export function DoorVisualizer({
     if (!next.styles.includes(style)) setStyle("modern-shaker");
   }
 
-  type Favorite = {slug:string;profile:DrawnDoorStyle;hardware:string;counter:string};
-  const [picks,setPicks]=useState<Favorite[]>([]);
-  const [hardware,H]=useState("Brass"),[counter,C]=useState("Quartz"),[notice,N]=useState("");
   const designs=picks.length ? picks : [{slug:finish.slug,profile:style,hardware,counter}];
   const favoriteKey="cabinet-comparisons-v1";
   useEffect(()=>{
@@ -146,7 +148,7 @@ export function DoorVisualizer({
       const line = visualizerQuoteLine(finish, activeStyle) + " " + hardware + " pulls, " + counter + " counter.";
       const raw = sessionStorage.getItem(QUOTE_DRAFT_KEY);
       const draft = (raw ? JSON.parse(raw) : {}) as { project?: string };
-      const kept = (draft.project ?? "").replace(/Door style: [^.]+\. Finish: [^.]+\.\s*/g, "").trim();
+      const kept = (draft.project ?? "").replace(/Door style: [^.]+\. Finish: [^.]+\.(?: (?:Brass|Nickel|Black) pulls, (?:Quartz|Granite|Butcher block|Laminate) counter\.)?\s*/g, "").trim();
       sessionStorage.setItem(QUOTE_DRAFT_KEY, JSON.stringify({ ...draft, project: kept ? `${line} ${kept}` : line }));
     } catch {
       /* storage unavailable: the form simply opens empty */
