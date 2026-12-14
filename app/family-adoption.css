@@ -129,13 +129,20 @@
   letter-spacing: 0;
 }
 
-/* Use readable teal ink on light backgrounds without outlining the letters. */
+/* Preserve the unoutlined teal emphasis on both light and dark surfaces. */
+:is(.approved-shell,.cabinet-design-studio) {
+  --cabinet-emphasis: #356463;
+}
+.approved-shell :is(.f-hero,.f-value,.f-contact,.interior-hero-contact,.ed-on-gradient,.bg-inverse,.finish-copy,.fr-band,.contact-copy,.planner-aside,.bg-charcoal,.bg-primary),
+.cabinet-approved :is(.value-panel,.fam-hero[data-family-hero],.finish-section) {
+  --cabinet-emphasis: #659b9a;
+}
+:is(.approved-shell,.cabinet-design-studio) :is(.bg-paper,.bg-bone,.bg-white,.p5-study) {
+  --cabinet-emphasis: #356463;
+}
 :is(.approved-shell,.cabinet-design-studio) h2 :is(em,.brc-accent,.text-accent:not(svg)) {
   text-shadow: none;
-}
-.site-cabinet .cabinet-approved .p5-study h2 em,
-.site-cabinet .approved-interior :is(.bg-paper,.bg-bone,.bg-white) h2 em {
-  color: #356463;
+  color: var(--cabinet-emphasis);
 }
 
 /* Exact teal needs a dark reading surface after the H1 surround is removed.

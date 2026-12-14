@@ -200,7 +200,7 @@ export function HomeDoorPicker({
             {/* Keeps the door on screen when the form is sent from another family's tab. */}
             {shown.some((item) => item.slug === finish.slug) ? null : <input type="hidden" name="finish" value={finish.slug} data-clarity-mask="True" />}
           </fieldset>
-          <label className="fp-list">
+          {mounted && <label className="fp-list">
             <span className="sr-only">Choose any of {total} finishes</span>
             <select aria-label="Browse all finishes" value={finish.slug} onChange={event => {
               const item=finishes.find(f=>f.slug===event.target.value);
@@ -210,7 +210,7 @@ export function HomeDoorPicker({
                 {finishes.filter(f=>f.family===group.id).map(f=><option key={f.slug} value={f.slug}>{f.name}</option>)}
               </optgroup>)}
             </select>
-          </label>
+          </label>}
           <fieldset className="fp-styles">
             <legend className="sr-only">Door style</legend>
             <div className="fp-styles-row">
