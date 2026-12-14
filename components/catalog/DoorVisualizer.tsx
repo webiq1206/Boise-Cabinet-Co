@@ -98,6 +98,30 @@ export function DoorVisualizer({
     if (!next.styles.includes(style)) setStyle("modern-shaker");
   }
 
+  type Favorite = {slug:string;profile:DrawnDoorStyle;hardware:string;counter:string};
+  const [picks,setPicks]=useState<Favorite[]>([]);
+  const [hardware,H]=useState("Brass"),[counter,C]=useState("Quartz"),[notice,N]=useState("");
+  const favoriteKey="cabinet-comparisons-v1";
+  useEffect(()=>{
+    try{
+      const saved=JSON.parse(localStorage.getItem(favoriteKey)||"[]");
+      if(Array.isArray(saved))setPicks(saved.filter((v:Favorite)=>finishes.some(f=>f.slug===v?.slug&&f.styles.includes(v.profile))&&typeof v.hardware==="string"&&typeof v.counter==="string").slice(0,3));
+    }catch{ /* Session-only is fine. */ }
+  },[finishes]);
+  function keep(items:Favorite[]){
+    setPicks(items);N("");
+    try{localStorage.setItem(favoriteKey,JSON.stringify(items))}catch{N("Keep this tab open. Saving is unavailable.")}
+  }
+  function samples(e:React.MouseEvent){
+    try{
+      const draft=JSON.parse(sessionStorage.getItem(QUOTE_DRAFT_KEY)||"{}");
+      const line="Please confirm sample availability for "+picks.map(p=>finishes.find(f=>f.slug===p.slug)?.name+" ("+p.slug+"), "+p.profile+" with "+p.hardware+" pulls and "+p.counter).join("; ")+".";
+      const text=String(draft.project||"");
+      const project=text.includes(line)?text:[text,line].filter(Boolean).join(" ");
+      if(project.length>1000)throw Error();
+      sessionStorage.setItem(QUOTE_DRAFT_KEY,JSON.stringify({...draft,project}));
+    }catch{e.preventDefault();N("Keep your saved board and copy your sample choices into the quote form. Your existing text was preserved.")}
+  }
   function carryIntoQuote() {
     try {
       const line = visualizerQuoteLine(finish, activeStyle);
@@ -282,6 +306,39 @@ export function DoorVisualizer({
               </button>
             ) : null}
           </div>
+          <details className="door-board">
+            <summary>My design board ({picks.length}/3)</summary>
+            <p>Pair this door with hardware and a countertop. Save up to three looks on this device.</p>
+            <label>Pulls<select value={hardware} onChange={e=>H(e.target.value)}>{["Brass","Nickel","Black"].map(v=><option key={v}>{v}</option>)}</select></label>
+            <label>Counter<select value={counter} onChange={e=>C(e.target.value)}>{["Quartz","Granite","Butcher block","Laminate"].map(v=><option key={v}>{v}</option>)}</select></label>
+            <button type="button" className="dv-link" disabled={picks.length===3} onClick={()=>{
+              const item={slug:finish.slug,profile:style,hardware,counter};
+              if(picks.some(p=>JSON.stringify(p)===JSON.stringify(item)))return N("Already saved.");
+              keep([...picks,item])
+            }}>Save this look</button>
+            <p role="status">{notice}</p>
+            <div className="door-picks">{picks.map((p,i)=>{
+              const f=finishes.find(f=>f.slug===p.slug);if(!f)return null;
+              return <div key={i}>
+               <div style={{position:"relative",aspectRatio:"3/4",backgroundImage:'url("'+f.imageUrl+'")',backgroundSize:"cover"}}>
+               <DoorFront profile={p.profile} style={{"--fp-tex":'url("'+f.imageUrl+'")',width:"100%",height:"100%"} as CSSProperties}/>
+               <span style={{position:"absolute",right:"12%",top:"38%",height:"25%",width:5,background:p.hardware==="Brass"?"#c49758":p.hardware==="Nickel"?"#d4d2cd":"#242424",borderRadius:4,boxShadow:"0 1px 4px #333"}}/></div>
+               <b>{f.name}</b><br/>{styles.find(x=>x.slug===p.profile)?.name}<br/>{p.hardware} · {p.counter}
+               <button className="dv-link" type="button" onClick={()=>keep(picks.filter((_,j)=>j!==i))}>Remove</button>
+              </div>})}</div>
+            {!!picks.length&&<><a className="dv-link" href="/estimate#estimate-request" onClick={samples}>Request samples</a>
+            <button className="dv-link" type="button" onClick={()=>window.print()}>Print or save as PDF</button>
+            <p>Sample availability and colors must be confirmed. Your request is sent only after submitting the form.</p></>}
+            <a className="dv-link" href="https://p5homeco.com/my-project#team=3">Plan the room at P5</a>
+          </details>
+          <style>{`
+          .door-board{width:100%;margin:16px 0;text-align:left}.door-board summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:650}
+          .door-board label,.door-board select,.door-board .dv-link{display:block;width:100%;min-height:48px;margin:8px 0;text-align:left}
+          .door-board select{font:inherit;border:1px solid currentColor;padding:8px;border-radius:8px;background:white;color:#383837}
+          .door-picks{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,80px),1fr));overflow-wrap:anywhere;font-size:14px}
+          .door-picks .fp-pull{display:none}.door-picks>div{min-width:0}.door-board .dv-link:disabled{opacity:.65}
+          @media print{body *{visibility:hidden}.door-board,.door-board *{visibility:visible;print-color-adjust:exact}.door-board{position:absolute;inset:0;max-width:100%}.door-board button,.door-board a,.door-board label{display:none!important}}
+          `}</style>
           <p className="dv-sample-note">Catalog samples shown on screen. Confirm your finish with a physical sample.</p>
         </div>
       </div>
