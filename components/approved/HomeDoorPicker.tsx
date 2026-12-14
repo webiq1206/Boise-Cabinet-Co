@@ -1,5 +1,6 @@
 'use client';
 
+import { doorLink } from "@/shared/cabinetHandoff";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type TouchEvent } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { DoorFront } from '@/components/catalog/DoorFront';
@@ -243,16 +244,21 @@ export function HomeDoorPicker({
             <span>{familyLabel(finish.family)} finish, {activeStyle.name} door</span>
           </p>
           <a className="fp-compare-link" href={visualizerHref({ finish: finish.slug, style }) + '#door-board'}>Compare &amp; request samples <ArrowUpRight size={16} aria-hidden="true" /></a>
-          <p className="fp-actions">
-            <a className="text-link light" href={searchHref(finish)}>See this finish <ArrowUpRight size={16} aria-hidden="true" /></a>
-            <a className="text-link light" href={visualizerHref({ finish: finish.slug, style })}>Full door visualizer <ArrowUpRight size={16} aria-hidden="true" /></a>
-          </p>
+          <div className="fp-actions fp-next">
+            <a className="text-link light" href={doorLink([{slug:finish.slug,profile:style}], "plan")}>Plan with this door <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a className="text-link light" href={doorLink([{slug:finish.slug,profile:style}], "estimate")}>Estimate with this door <ArrowUpRight size={16} aria-hidden="true" /></a>
+          </div>
+          <details className="fp-more">
+            <summary>More ways to explore</summary>
+            <div className="fp-actions">
+              <a className="text-link light" href={searchHref(finish)}>See this finish <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a className="text-link light" href={visualizerHref({ finish: finish.slug, style })}>Full door visualizer <ArrowUpRight size={16} aria-hidden="true" /></a>
+              <a className="text-link light" href="#studio">Try an island color <ArrowUpRight size={18} aria-hidden="true" /></a>
+              <a className="text-link light" href="/catalog">Explore the full catalog <ArrowUpRight size={18} aria-hidden="true" /></a>
+            </div>
+          </details>
         </div>
         <p className="sample-note">Catalog samples shown on screen. Confirm your finish with a physical sample.</p>
-        <div className="finish-links">
-          <a className="text-link light" href="#studio">Try an island color <ArrowUpRight size={18} aria-hidden="true" /></a>
-          <a className="text-link light" href="/catalog">Explore the full catalog <ArrowUpRight size={18} aria-hidden="true" /></a>
-        </div>
       </div>
     </section>
   );
