@@ -250,7 +250,10 @@ export const PROJECTS_GENERATED_ON = ${JSON.stringify(generatedOn)};
 export const PROJECTS: SiteProject[] = ${JSON.stringify(normalized, null, 2)};
 `;
 
-  fs.writeFileSync(OUT_PATH, body);
+  // Preserve the date of the last content change on otherwise identical builds.
+  const prior = fs.existsSync(OUT_PATH) ? fs.readFileSync(OUT_PATH, "utf8") : "";
+  const content = text => text.replace(/^export const PROJECTS_GENERATED_ON = "[0-9-]+";$/m, "");
+  if (content(prior) !== content(body)) fs.writeFileSync(OUT_PATH, body);
   const concepts = normalized.filter((p) => p.kind === "concept").length;
   const verified = normalized.filter((p) => p.kind === "verified").length;
   const sliders = normalized.filter((p) => p.showBeforeAfter).length;

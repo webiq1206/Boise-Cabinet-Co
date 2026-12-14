@@ -19,7 +19,7 @@ import {
 } from "../../shared/catalog/catalogPdfContent";
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
-const OUT_DIR = path.join(PUBLIC_DIR, "downloads");
+const OUT_DIR = process.env.P5_BUILD_DOWNLOADS || path.join(PUBLIC_DIR, "downloads");
 const OUT_FILE = path.join(OUT_DIR, "boise-cabinet-catalog.pdf");
 const FONT_DIR = path.join(process.cwd(), "lib", "pdf", "fonts");
 
@@ -74,6 +74,7 @@ const resolveImage: CatalogImageResolver = (publicPath) => {
 async function main() {
   const blocks = await buildCatalogPdfBlocks(resolveImage);
   const fonts = await loadBrandFonts();
+  if (missing) throw new Error("Catalog has " + missing + " missing or unreadable images");
   const bytes = await buildResourcePdf(blocks, CATALOG_PDF_FOOTER, { theme: "dark", fonts });
 
   await mkdir(OUT_DIR, { recursive: true });
