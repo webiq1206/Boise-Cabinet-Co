@@ -239,5 +239,4 @@
 
 @media(min-width:540px) and (max-width:1000px) and (max-height:344px){
  .cabinet-approved #finishes:has(.fp-list) .fp-tabs{display:none}
- .cabinet-approved #finishes:has(.fp-list) .fp-view{grid-row:5/7}
 }
