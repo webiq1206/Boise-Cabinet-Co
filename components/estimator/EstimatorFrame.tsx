@@ -24,6 +24,7 @@
  * props.
  */
 
+import { estimatorHash } from "@/shared/cabinetHandoff";
 import { useEffect, useRef, useState } from "react";
 
 const ESTIMATOR_ORIGIN = "https://p5homeco.com";
@@ -94,7 +95,7 @@ export default function EstimatorFrame({ brand, project = null, title, headerOff
         if (/^https?:$/.test(source.protocol) && source.origin !== window.location.origin) query.set("referrer", source.origin);
       } catch { /* Ignore invalid referrers. */ }
     }
-    setSrc(`${ESTIMATOR_ORIGIN}/estimator/embed?${query.toString()}${window.location.hash==="#from-studio"?"#newPlan":""}`);
+    setSrc(`${ESTIMATOR_ORIGIN}/estimator/embed?${query.toString()}${estimatorHash(window.location.hash)}`);
   }, [brand, project]);
 
   useEffect(() => {

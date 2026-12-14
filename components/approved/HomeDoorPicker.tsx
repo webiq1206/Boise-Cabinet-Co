@@ -1,5 +1,6 @@
 'use client';
 
+import { doorLink } from "@/shared/cabinetHandoff";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type TouchEvent } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { DoorFront } from '@/components/catalog/DoorFront';
@@ -247,6 +248,10 @@ export function HomeDoorPicker({
             <a className="text-link light" href={searchHref(finish)}>See this finish <ArrowUpRight size={16} aria-hidden="true" /></a>
             <a className="text-link light" href={visualizerHref({ finish: finish.slug, style })}>Full door visualizer <ArrowUpRight size={16} aria-hidden="true" /></a>
           </p>
+        </div>
+        <div className="finish-links">
+          <a className="text-link light" href={doorLink([{slug:finish.slug,profile:style}], "plan")}>Plan with this door <ArrowUpRight size={18} aria-hidden="true" /></a>
+          <a className="text-link light" href={doorLink([{slug:finish.slug,profile:style}], "estimate")}>Estimate with this door <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
         <p className="sample-note">Catalog samples shown on screen. Confirm your finish with a physical sample.</p>
         <div className="finish-links">

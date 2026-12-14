@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Check, Link2, Search } from "lucide-react";
+import { doorLink, pulls, surfaces } from "@/shared/cabinetHandoff";
 import { DoorFront } from "@/components/catalog/DoorFront";
 import { familyButtonClass } from "@/components/family/Button";
 import { localAlt } from "@/shared/localAlt";
@@ -101,11 +102,16 @@ export function DoorVisualizer({
   type Favorite = {slug:string;profile:DrawnDoorStyle;hardware:string;counter:string};
   const [picks,setPicks]=useState<Favorite[]>([]);
   const [hardware,H]=useState("Brass"),[counter,C]=useState("Quartz"),[notice,N]=useState("");
+  const designs=picks.length ? picks : [{slug:finish.slug,profile:style,hardware,counter}];
   const favoriteKey="cabinet-comparisons-v1";
   useEffect(()=>{
     try{
+      const incoming=new URLSearchParams(location.search);
+      const pull=incoming.get("pulls"),surface=incoming.get("counter");
+      if(pull && pulls.includes(pull))H(pull);
+      if(surface && surfaces.includes(surface))C(surface);
       const saved=JSON.parse(localStorage.getItem(favoriteKey)||"[]");
-      if(Array.isArray(saved))setPicks(saved.filter((v:Favorite)=>finishes.some(f=>f.slug===v?.slug&&f.styles.includes(v.profile))&&typeof v.hardware==="string"&&typeof v.counter==="string").slice(0,3));
+      if(Array.isArray(saved))setPicks(saved.filter((v:Favorite)=>finishes.some(f=>f.slug===v?.slug&&f.styles.includes(v.profile))&&pulls.includes(v.hardware)&&surfaces.includes(v.counter)).slice(0,3));
     }catch{ /* Session-only is fine. */ }
   },[finishes]);
   useEffect(() => {
@@ -137,7 +143,7 @@ export function DoorVisualizer({
   }
   function carryIntoQuote() {
     try {
-      const line = visualizerQuoteLine(finish, activeStyle);
+      const line = visualizerQuoteLine(finish, activeStyle) + " " + hardware + " pulls, " + counter + " counter.";
       const raw = sessionStorage.getItem(QUOTE_DRAFT_KEY);
       const draft = (raw ? JSON.parse(raw) : {}) as { project?: string };
       const kept = (draft.project ?? "").replace(/Door style: [^.]+\. Finish: [^.]+\.\s*/g, "").trim();
@@ -322,8 +328,8 @@ export function DoorVisualizer({
           <details className="door-board" id="door-board" style={{ scrollMarginTop: "96px" }}>
             <summary>My design board ({picks.length}/3)</summary>
             <p><strong>{finish.name} · {activeStyle.name}</strong><br/>Choose hardware and a countertop. Save up to three looks to compare or request samples.</p>
-            <label>Pulls<select value={hardware} onChange={e=>H(e.target.value)}>{["Brass","Nickel","Black"].map(v=><option key={v}>{v}</option>)}</select></label>
-            <label>Counter<select value={counter} onChange={e=>C(e.target.value)}>{["Quartz","Granite","Butcher block","Laminate"].map(v=><option key={v}>{v}</option>)}</select></label>
+            <label>Pulls<select value={hardware} onChange={e=>H(e.target.value)}>{pulls.map(v=><option key={v}>{v}</option>)}</select></label>
+            <label>Counter<select value={counter} onChange={e=>C(e.target.value)}>{surfaces.map(v=><option key={v}>{v}</option>)}</select></label>
             <button type="button" className="dv-link" disabled={picks.length===3} onClick={()=>{
               const item={slug:finish.slug,profile:style,hardware,counter};
               if(picks.some(p=>JSON.stringify(p)===JSON.stringify(item)))return N("Already saved.");
@@ -342,7 +348,9 @@ export function DoorVisualizer({
             {!!picks.length&&<><a className="dv-link" href="/estimate#estimate-request" onClick={samples}>Request samples</a>
             <button className="dv-link" type="button" onClick={()=>window.print()}>Print or save as PDF</button>
             <p>Sample availability and colors must be confirmed. Your request is sent only after submitting the form.</p></>}
-            <a className="dv-link" href="https://p5homeco.com/my-project#team=3">Plan the room at P5</a>
+            <p>{picks.length ? (picks.length===1?"Your saved design goes":"Your "+picks.length+" saved designs go") : "This design goes"} with your plan or estimate. We’ll confirm materials before quoting.</p>
+            <a className="dv-link" href={doorLink(designs,"plan")}>Plan the room at P5</a>
+            <a className="dv-link" href={doorLink(designs,"estimate")}>Estimate kitchen cabinets</a>
           </details>
           <style>{`
           .door-board{width:100%;margin:16px 0;text-align:left}.door-board summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:650}
