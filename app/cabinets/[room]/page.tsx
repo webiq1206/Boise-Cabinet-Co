@@ -391,6 +391,32 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
           </div>
         </Section>
 
+        {room.slug === "kitchen" && (
+          <Section divider>
+            <div className="ed-shell" data-kitchen-measure="" id="measure" style={{scrollMarginTop:112}}>
+              <div className="ed-split ed-split-narrow">
+                <div>
+                  <p className="ed-eyebrow">Measuring a cabinet run</p>
+                  <h2 className="ed-h2-sm">What counts toward cabinet length?</h2>
+                  <p className="ed-body mt-4">On a 120-inch wall, a 30-inch range opening leaves 90 inches for cabinets, fillers and finished panels. Measure each run separately. List island cabinets on their own.</p>
+                </div>
+                <figure className="m-0">
+                  <svg viewBox="0 0 320 138" width="100%" role="img" aria-label="A 120-inch wall with two 45-inch runs and a 30-inch range opening in between" style={{color:"#343934",maxWidth:540}}>
+                    <path fill="none" stroke="currentColor" d="M10 23v10m0-5h300m0-5v10" />
+                    <path fill="#ebe6da" stroke="currentColor" d="M10 40h112.5v75H10zM197.5 40H310v75H197.5z" />
+                    <path fill="none" stroke="currentColor" d="M10 63h112.5M197.5 63H310M116 74v14M204 74v14" />
+                    <g fill="currentColor" fontSize="15" textAnchor="middle">
+                      <text x="160" y="18">120 in</text><text x="66" y="90">45 in</text><text x="254" y="90">45 in</text>
+                      <text x="160" y="74">Range</text><text x="160" y="94">30 in</text>
+                    </g>
+                  </svg>
+                  <figcaption className="ed-body">For supply only, confirm fillers, panels, hardware and delivery. For installation, also check removal, fitting and trim. Compare the same layout in the <a className="underline underline-offset-2" href="/guides/boise-cabinet-cost-guide">cabinet cost guide</a>.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </Section>
+        )}
+
         {/* Options / scope levels */}
         <Section divider>
           <div className="ed-shell">
