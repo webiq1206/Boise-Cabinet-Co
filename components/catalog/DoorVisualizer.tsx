@@ -80,6 +80,7 @@ export function DoorVisualizer({
   type Favorite = {slug:string;profile:DrawnDoorStyle;hardware:string;counter:string};
   const [picks,setPicks]=useState<Favorite[]>([]);
   const [hardware,H]=useState("Brass"),[counter,C]=useState("Quartz"),[notice,N]=useState("");
+  const [manualSamples,setManualSamples]=useState(false);
   const [showSaved,setShowSaved]=useState(false);
   const comparing = picks.length === 3 || (showSaved && picks.length > 0);
   const boardRef = useRef<HTMLDetailsElement>(null);
@@ -142,8 +143,8 @@ export function DoorVisualizer({
     return () => window.removeEventListener("hashchange", reveal);
   }, []);
   function keep(items:Favorite[]){
-    setPicks(items);N("");
-    try{localStorage.setItem(favoriteKey,JSON.stringify(items))}catch{N("Keep this tab open. Saving is unavailable.")}
+    setPicks(items);N("");setManualSamples(false);
+    try{localStorage.setItem(favoriteKey,JSON.stringify(items))}catch{N("Saved in this tab only.")}
   }
   function samples(e:React.MouseEvent){
     try{
@@ -153,7 +154,7 @@ export function DoorVisualizer({
       const project=text.includes(line)?text:[text,line].filter(Boolean).join(" ");
       if(project.length>1000)throw Error();
       sessionStorage.setItem(QUOTE_DRAFT_KEY,JSON.stringify({...draft,project}));
-    }catch{e.preventDefault();N("Keep your saved board and copy your sample choices into the quote form. Your existing text was preserved.")}
+    }catch{e.preventDefault();setManualSamples(true)}
   }
   function carryIntoQuote() {
     try {
@@ -339,7 +340,9 @@ export function DoorVisualizer({
               </button>
             ) : null}
           </div>
-          <details className="door-board" id="door-board" ref={boardRef}>
+          <details className="door-board" id="door-board" ref={boardRef} onToggle={e=>{
+            if(e.currentTarget.open) e.currentTarget.scrollIntoView({block:"start",behavior:"instant"});
+          }}>
             <summary>My design board ({picks.length}/3)</summary>
             {!comparing && <div className="door-setup">
               <p><strong>{finish.name} · {activeStyle.name}</strong><br/>Choose your hardware and counter. Save up to three designs.</p>
@@ -357,7 +360,7 @@ export function DoorVisualizer({
                 {!!picks.length && <button type="button" className="dv-link" onClick={()=>showBoard(true)}>Compare saved ({picks.length})</button>}
               </div>
             </div>}
-            <p role="status">{notice}</p>
+            {!comparing && <p role="status">{notice}</p>}
             {comparing && <>
             <div className="door-picks">{picks.map((p,i)=>{
               const f=finishes.find(f=>f.slug===p.slug);if(!f)return null;
@@ -369,7 +372,7 @@ export function DoorVisualizer({
                <button className="dv-link" type="button" aria-label={"Remove design "+(i+1)} onClick={()=>{showBoard(false);keep(picks.filter((_,j)=>j!==i))}}>Remove</button>
               </div>})}</div>
             <div className="door-links">
-              <a className="dv-link door-primary" href="/estimate#estimate-request" onClick={samples}>Request samples</a>
+              <a className="dv-link door-primary" href="/estimate#estimate-request" onClick={manualSamples ? undefined : samples}>{manualSamples ? "Open quote form" : "Request samples"}</a>
               <button className="dv-link" type="button" onClick={()=>window.print()}>Print or save PDF</button>
               {picks.length<3 && <button className="dv-link" type="button" onClick={()=>showBoard(false)}>Add a design</button>}
             </div>
@@ -378,7 +381,9 @@ export function DoorVisualizer({
               <a className="dv-link" href={doorLink(designs,"plan")}>Plan the room at P5</a>
               <a className="dv-link" href={doorLink(designs,"estimate")}>Estimate kitchen cabinets</a>
             </div>
-            <p className="door-note">{comparing ? "Submit the form to check sample availability." : picks.length ? "Only saved designs go with your plan or estimate." : "This design goes with your plan or estimate."}</p>
+            <p className="door-note" role="status">{comparing
+              ? (manualSamples ? "Add samples manually on the form." : notice || "Submit the form to check sample availability.")
+              : picks.length ? "Only saved designs go with your plan or estimate." : "This design goes with your plan or estimate."}</p>
           </details>
           <style>{`
           #door-board{width:100%;margin:16px 0;text-align:left;scroll-margin-top:12px;line-height:1.35}

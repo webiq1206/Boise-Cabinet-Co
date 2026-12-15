@@ -70,6 +70,12 @@ try{
  await page.goto(base+'/catalog/door-visualizer?finish=matte-beige-arizona&style=slab#door-board',{waitUntil:'domcontentloaded'});
  const board=page.locator('#door-board[open]');
  await board.waitFor();
+ const summary=page.locator('#door-board summary');
+ await summary.click();
+ await board.waitFor({state:'detached'});
+ await summary.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+ await summary.click();
+ await page.waitForFunction(()=>document.querySelector('#door-board')?.getBoundingClientRect().top<140);
  const save=board.getByRole('button',{name:'Save this look'});
  await save.click();
  await save.click();
@@ -102,6 +108,11 @@ try{
  await board.getByRole('button',{name:/Compare saved/}).click();
  assert.equal(await board.locator('.door-picks button').count(),2);
  assert.doesNotMatch(await board.innerText(),/Butcher block/);
+ const draft=JSON.stringify({project:'a'.repeat(999)});
+ await page.evaluate(raw=>sessionStorage.setItem('brc_estimate_quote_v1',raw),draft);
+ await board.getByRole('link',{name:'Request samples'}).click();
+ assert.equal(await board.getByRole('link',{name:'Open quote form'}).getAttribute('href'),'/estimate#estimate-request');
+ assert.equal(await page.evaluate(()=>sessionStorage.getItem('brc_estimate_quote_v1')),draft);
  const requested=new Set();async function sitemap(url){if(requested.has(url))return [];requested.add(url);const r=await page.request.get(url);if(!r.ok())return [];const body=await r.text();const urls=[...body.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1].replaceAll('&amp;','&'));if(body.includes('<sitemapindex'))return (await Promise.all(urls.map(u=>sitemap(base+new URL(u).pathname)))).flat();return urls;}
  const paths=[...new Set(['/',...(await sitemap(base+'/sitemap.xml')).map(u=>new URL(u).pathname)].map(p=>p.replace(/\/$/,'')||'/'))];
  for(const route of paths){
