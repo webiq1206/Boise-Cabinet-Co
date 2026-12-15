@@ -326,7 +326,7 @@ export default async function LocationPage(props: { params: Promise<{ city: stri
                       </ul>
                     </div>
                   ) : null}
-                  <SectionedArticle html={guide.content} defaultOpenCount={99} />
+                  <SectionedArticle html={guide.content} />
                 </div>
               </div>
             </div>
