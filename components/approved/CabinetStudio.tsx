@@ -34,6 +34,11 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
  const [large,showLarge]=useState(false);
  const [magnified,magnify]=useState(false);
  const lens=useRef<HTMLDivElement>(null);
+ const [look,set]=useState(initial),[undo,historyOf]=useState<Look[]>([]),[saved,keep]=useState<Look[]>([]);
+ const [tab,panel]=useState(0),[view,see]=useState(0),[query,search]=useState(''),[family,filter]=useState(''),[limit,more]=useState(24);
+ const [run,size]=useState(''),[message,note]=useState(''),[link,showLink]=useState(''),[ready,enable]=useState(false);
+ const [manual,showManual]=useState(''),[compare,show]=useState(false);
+ const swipe=useRef<number|null>(null),stage=useRef<HTMLDivElement>(null),board=useRef<HTMLDivElement>(null);
  useEffect(()=>{
   const frame=lens.current;
   if(!large||!frame)return;
@@ -43,11 +48,6 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
   });
   return ()=>cancelAnimationFrame(id);
  },[large,magnified,view]);
- const [look,set]=useState(initial),[undo,historyOf]=useState<Look[]>([]),[saved,keep]=useState<Look[]>([]);
- const [tab,panel]=useState(0),[view,see]=useState(0),[query,search]=useState(''),[family,filter]=useState(''),[limit,more]=useState(24);
- const [run,size]=useState(''),[message,note]=useState(''),[link,showLink]=useState(''),[ready,enable]=useState(false);
- const [manual,showManual]=useState(''),[compare,show]=useState(false);
- const swipe=useRef<number|null>(null),stage=useRef<HTMLDivElement>(null),board=useRef<HTMLDivElement>(null);
  const bySlug=(slug:string)=>finishes.find(f=>f.slug===slug)!;
  function sampleName(f:HomePickerFinish){
   const matches=finishes.filter(a=>a.family===f.family&&a.name===f.name);
