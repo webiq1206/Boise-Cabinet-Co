@@ -35,6 +35,84 @@ try{
    results.mobile.push({width,visibleOverHero:true,visibleAfterHero:true,callLabeled:true});
   }
  }
+
+ await page.route('**/api/assistant/chat',r=>r.request().method()==='GET'?r.fulfill({json:{available:true}}):r.abort());
+ // The call bar and help launcher must never intercept slideshow controls.
+ for (const [width,height] of [[320,568],[360,640],[1280,720],[1440,900]]) {
+  await page.setViewportSize({width,height});
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  const buttons=page.locator('.p5-rotation button');
+  await buttons.first().waitFor();
+  await page.evaluate(()=>document.fonts.ready.then(()=>true));
+  await delay(600);
+  if(width>=1180) await page.getByTestId('button-assistant-open').waitFor();
+  assert.equal(await buttons.count(),3);
+  for(const control of await buttons.all()) {
+   assert.ok(await control.evaluate(el=>{
+    const r=el.getBoundingClientRect();
+    return r.width>=44 && r.height>=44 && [[.25,.25],[.5,.5],[.75,.75]].every(([x,y])=>
+     el.contains(document.elementFromPoint(r.left+x*r.width,r.top+y*r.height)));
+   }), 'Slideshow button blocked at '+width+'x'+height);
+  }
+  const active=page.locator('.p5-slides [data-active="true"]');
+  const start=await active.getAttribute('src');
+  await buttons.last().click();
+  await page.waitForFunction(src=>document.querySelector('.p5-slides [data-active="true"]')?.getAttribute('src')!==src,start);
+  await buttons.first().click();
+  await page.waitForFunction(src=>document.querySelector('.p5-slides [data-active="true"]')?.getAttribute('src')===src,start);
+  await buttons.nth(1).click();
+  await page.getByRole('button',{name:'Pause slideshow',exact:true}).first().waitFor();
+  await buttons.nth(1).click();
+  await page.getByRole('button',{name:'Play slideshow',exact:true}).first().waitFor();
+ }
+ // Saved doors stay usable on short screens, including after a reload.
+ await page.setViewportSize({width:320,height:568});
+ await page.goto(base+'/catalog/door-visualizer?finish=matte-beige-arizona&style=slab#door-board',{waitUntil:'domcontentloaded'});
+ const board=page.locator('#door-board[open]');
+ await board.waitFor();
+ const summary=page.locator('#door-board summary');
+ await summary.click();
+ await board.waitFor({state:'detached'});
+ await summary.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+ await summary.click();
+ await page.waitForFunction(()=>document.querySelector('#door-board')?.getBoundingClientRect().top<140);
+ const save=board.getByRole('button',{name:'Save this look'});
+ await save.click();
+ await save.click();
+ await board.getByText('Already saved.').waitFor();
+ await board.getByRole('button',{name:/Compare saved/}).click();
+ await board.getByRole('button',{name:'Add a design'}).click();
+ for(const [pull,material] of [['Black','Butcher block'],['Nickel','Granite']]){
+  await board.locator('select').first().selectOption(pull);
+  await board.locator('select').last().selectOption(material);
+  await save.click();
+ }
+ await board.getByRole('link',{name:'Request samples'}).waitFor();
+ for(const [width,height] of [[320,568],[360,640],[1440,900]]){
+  await page.setViewportSize({width,height});
+  await page.evaluate(()=>document.fonts.ready.then(()=>true));
+  await board.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+  await delay(550);
+  assert.ok(await board.evaluate(el=>[...el.querySelectorAll('summary,a,button')].every(control=>{
+   const r=control.getBoundingClientRect();
+   return r.width>=44 && r.height>=44 && control.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+  })),'Saved board actions must be reachable at '+width);
+ }
+ for(const name of ['Plan the room at P5','Estimate kitchen cabinets']){
+  const link=decodeURIComponent(await board.getByRole('link',{name}).getAttribute('href'));
+  for(const choice of ['Brass','Quartz','Black','Butcher block','Nickel','Granite'])assert.ok(link.includes(choice));
+ }
+ await page.reload({waitUntil:'domcontentloaded'});
+ await board.getByRole('button',{name:'Remove design 3'}).waitFor();
+ await board.getByRole('button',{name:'Remove design 2'}).click();
+ await board.getByRole('button',{name:/Compare saved/}).click();
+ assert.equal(await board.locator('.door-picks button').count(),2);
+ assert.doesNotMatch(await board.innerText(),/Butcher block/);
+ const draft=JSON.stringify({project:'a'.repeat(999)});
+ await page.evaluate(raw=>sessionStorage.setItem('brc_estimate_quote_v1',raw),draft);
+ await board.getByRole('link',{name:'Request samples'}).click();
+ assert.equal(await board.getByRole('link',{name:'Open quote form'}).getAttribute('href'),'/estimate#estimate-request');
+ assert.equal(await page.evaluate(()=>sessionStorage.getItem('brc_estimate_quote_v1')),draft);
  const requested=new Set();async function sitemap(url){if(requested.has(url))return [];requested.add(url);const r=await page.request.get(url);if(!r.ok())return [];const body=await r.text();const urls=[...body.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1].replaceAll('&amp;','&'));if(body.includes('<sitemapindex'))return (await Promise.all(urls.map(u=>sitemap(base+new URL(u).pathname)))).flat();return urls;}
  const paths=[...new Set(['/',...(await sitemap(base+'/sitemap.xml')).map(u=>new URL(u).pathname)].map(p=>p.replace(/\/$/,'')||'/'))];
  for(const route of paths){
