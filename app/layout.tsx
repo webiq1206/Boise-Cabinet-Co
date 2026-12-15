@@ -40,6 +40,7 @@ import './door-visualizer.css';
 import './gloss-sheen.css';
 import "./project-cover.css";
 import "@/components/studio/project-studio.css";
+import "@/components/approved/cabinetStudio.css";
 
 // P5 family typefaces, self-hosted from the same two OFL variable files P5 Home Co serves.
 const manrope = localFont({

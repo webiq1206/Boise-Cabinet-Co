@@ -1,7 +1,7 @@
 'use client';
 import ProjectStudio from "@/components/studio/ProjectStudio";
 import planningPage from "@/components/studio/cabinetry.json";
-import ProjectCover, { ProjectPlanner } from "@/components/ProjectCover";
+import ProjectCover from "@/components/ProjectCover";
 
 import { localAlt } from '@/shared/localAlt';
 import {type ReactNode} from 'react';
@@ -54,11 +54,10 @@ const IDENTITY =
 export function ApprovedHome({reviews=null,homePicker={finishes:[],styles:[]}}:{reviews?: ReactNode;homePicker?: {finishes: readonly VisualizerFinish[]; styles: readonly VisualizerStyle[]}}){return <div className="cabinet-approved">
   <ProjectCover brand="cabinet" />
   <FinishPicker finishes={homePicker.finishes} styles={homePicker.styles}/>
+  <ProofStrip label="The Boise Cabinet Co difference" items={PROOF}/>
   <ProjectStudio page={planningPage} />
   <details className="p5-extra">
     <summary>Browse cabinet styles, finishes and installation details</summary>
-  <ProofStrip label="The Boise Cabinet Co difference" items={PROOF}/>
-  <ProjectPlanner brand="cabinet" />
   {/* The instant estimate band (owner decision, 13 November 2026): the family's central estimator,
       framed at /instant-estimate, is the primary pricing action. It gives a preliminary price range,
       never a quote; "Request a quote" beside it stays the path to a person. */}
