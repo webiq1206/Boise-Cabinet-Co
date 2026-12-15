@@ -11,9 +11,33 @@ const PRIVATE_PREFIXES = ["/portal", "/admin"];
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const staff = /^\/admin(?:\/|$)/.test(
+    request.nextUrl.searchParams.get("returnTo") || "",
+  );
+  if (/^\/portal(?:\/|$)/.test(pathname) || (pathname === "/login" && !staff)) {
+    const moved = NextResponse.redirect("https://p5homeco.com/portal", 303);
+    moved.headers.set("Cache-Control", "private, no-store");
+    moved.headers.set("Referrer-Policy", "no-referrer");
+    moved.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return moved;
+  }
+  if (/^\/api\/portal(?:\/|$)/.test(pathname)) {
+    return NextResponse.json(
+      { message: "Use the P5 client portal." },
+      {
+        status: 410,
+        headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+      },
+    );
+  }
   const response = NextResponse.next();
-  if (PRIVATE_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
-    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
+  if (
+    PRIVATE_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+  ) {
+    response.headers.set(
+      "X-Robots-Tag",
+      "noindex, nofollow, noarchive, nosnippet",
+    );
     response.headers.set("Cache-Control", "no-store, must-revalidate");
     response.headers.set("x-portal-route", "1");
   }
@@ -21,5 +45,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/portal/:path*", "/admin/:path*"],
+  matcher: ["/login", "/api/portal/:path*", "/portal/:path*", "/admin/:path*"],
 };
