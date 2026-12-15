@@ -72,7 +72,7 @@ export function SaveStep({ embedded = false }: { embedded?: boolean }) {
     saveVersion,
     loadVersion,
     deleteVersion,
-    portalProjectId,
+
   } = useDesignStudio();
   const { toast } = useToast();
   const [name, setName] = useState(design.designName || `My ${design.roomType ?? "cabinet"} design`);
@@ -94,7 +94,7 @@ export function SaveStep({ embedded = false }: { embedded?: boolean }) {
       toast({
         title: "Design saved",
         description: result.linkedProjectId
-          ? "Saved and synced to your project portal."
+          ? "Design saved. Your team can share selections through P5."
           : "Your design has been saved. Request pricing below.",
       });
     } else {
@@ -256,14 +256,10 @@ export function SaveStep({ embedded = false }: { embedded?: boolean }) {
               <div className="flex flex-wrap gap-3 pt-1">
                 <Button variant="brandOutline" size="sm" asChild>
                   <Link
-                    href={
-                      portalProjectId
-                        ? `/portal/projects/${portalProjectId}/design`
-                        : "/portal"
-                    }
+                    href="https://p5homeco.com/portal"
                   >
                     <FolderOpen className="h-4 w-4" />
-                    {portalProjectId ? "View in My Project" : "Go to My Project"}
+                    Open P5 client portal
                   </Link>
                 </Button>
                 {shareUrl && (
@@ -543,17 +539,13 @@ export function SaveStep({ embedded = false }: { embedded?: boolean }) {
         <Card className="rounded-sm border-dashed">
           <CardContent className="py-8 text-center space-y-4">
             <p className="text-sm text-muted-foreground">
-              Track your project in the client portal after we create your project file.
+              Already invited? Sign in to P5 to follow your project.
             </p>
             <Button variant="brandOutline" asChild>
               <Link
-                href={
-                  portalProjectId
-                    ? `/portal/projects/${portalProjectId}/design`
-                    : "/portal"
-                }
+                href="https://p5homeco.com/portal"
               >
-                {portalProjectId ? "View project selections" : "Go to My Project"}
+                Open P5 client portal
               </Link>
             </Button>
           </CardContent>

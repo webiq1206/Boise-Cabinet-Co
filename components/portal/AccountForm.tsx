@@ -101,7 +101,7 @@ export function AccountForm({projectPath}:{projectPath?:string}) {
         {!projectPath && <CardHeader className="text-center pb-2">
           <CardTitle as="h2" className="text-2xl">Welcome to Boise Cabinet Co</CardTitle>
           <CardDescription>
-            Sign in or create an account to access your portal.
+            Staff sign-in. Clients can use the P5 portal.
           </CardDescription>
         </CardHeader>}
         <CardContent>
@@ -110,9 +110,9 @@ export function AccountForm({projectPath}:{projectPath?:string}) {
               <TabsTrigger value="login" data-testid="tab-login">
                 Sign in
               </TabsTrigger>
-              <TabsTrigger value="signup" data-testid="tab-signup">
+              {!returnTo?.startsWith("/admin") && <TabsTrigger value="signup" data-testid="tab-signup">
                 Create account
-              </TabsTrigger>
+              </TabsTrigger>}
             </TabsList>
 
             <TabsContent value="login">

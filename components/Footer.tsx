@@ -27,7 +27,7 @@ export function Footer() {
       brandExtra={
         <ul className="fam-footer-contact">
           <li>
-            <a href="/portal" data-testid="link-footer-portal">
+            <a href="https://p5homeco.com/portal" data-testid="link-footer-portal">
               Cabinet project account
             </a>
           </li>
