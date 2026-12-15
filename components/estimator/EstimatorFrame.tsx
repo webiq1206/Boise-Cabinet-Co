@@ -60,15 +60,16 @@ function entryFragment(brand: string, project: string | null) {
     try {
       const saved = JSON.parse(localStorage.getItem("cabinet-comparisons-v1") || "[]");
       if (Array.isArray(saved)) designs = saved.slice(0, 3).map(look =>
-        [look?.slug, look?.profile, look?.hardware, look?.counter].join("~")
+        [look?.slug, look?.profile, look?.hardware, look?.counter, ...(look?.island ? [look.island,look.handle,look.interior] : [])].join("~")
       ).join("|");
     } catch { /* Direct links work with storage off. */ }
   }
   if (!designs || designs.length > 650) return "";
   const looks = designs.split("|");
-  const allowed = /^[a-z0-9-]{1,112}~(?:slab|three-piece|modern-shaker|thin-shaker|alpha-shaker|beta-shaker)~(?:Brass|Nickel|Black)?~(?:Quartz|Granite|Butcher block|Laminate)?$/;
+  const allowed = /^[a-z0-9-]{1,112}~(?:slab|three-piece|modern-shaker|thin-shaker|alpha-shaker|beta-shaker)~(?:Brass|Nickel|Black)?~(?:Quartz|Granite|Butcher block|Laminate)?(?:~[a-z0-9-]{1,112}~(?:bar|cup|knob)~(?:standard|drawer|coffee|pantry))?$/;
   if (looks.length > 3 || !looks.every(look => allowed.test(look))) return "";
-  return "#cabinet=" + encodeURIComponent(designs);
+  const run=input.get("run");
+  return "#cabinet=" + encodeURIComponent(designs) + (run && ["small","medium","large"].includes(run) ? "&run="+run : "");
 }
 
 export type EstimatorFrameProps = {

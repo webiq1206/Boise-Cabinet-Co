@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Check, Link2, Search } from "lucide-react";
-import { doorLink, pulls, surfaces } from "@/shared/cabinetHandoff";
+import { encodeDoors, doorLink, pulls, surfaces } from "@/shared/cabinetHandoff";
 import { DoorFront } from "@/components/catalog/DoorFront";
 import { familyButtonClass } from "@/components/family/Button";
 import { localAlt } from "@/shared/localAlt";
@@ -77,7 +77,7 @@ export function DoorVisualizer({
     : visible;
   const selectedIsVisible = shown.some((item) => item.slug === finish.slug);
 
-  type Favorite = {slug:string;profile:DrawnDoorStyle;hardware:string;counter:string};
+  type Favorite = {slug:string;profile:DrawnDoorStyle;hardware:string;counter:string;island?:string;handle?:string;interior?:string};
   const [picks,setPicks]=useState<Favorite[]>([]);
   const [hardware,H]=useState("Brass"),[counter,C]=useState("Quartz"),[notice,N]=useState("");
   const [manualSamples,setManualSamples]=useState(false);
@@ -149,7 +149,7 @@ export function DoorVisualizer({
   function samples(e:React.MouseEvent){
     try{
       const draft=JSON.parse(sessionStorage.getItem(QUOTE_DRAFT_KEY)||"{}");
-      const line="Please confirm sample availability for "+picks.map(p=>finishes.find(f=>f.slug===p.slug)?.name+" ("+p.slug+"), "+p.profile+" with "+p.hardware+" pulls and "+p.counter).join("; ")+".";
+      const line="Please confirm sample availability for "+picks.map(p=>finishes.find(f=>f.slug===p.slug)?.name+" ("+p.slug+"), "+p.profile+" with "+p.hardware+" "+(p.handle==="cup"?"cup pulls":p.handle==="knob"?"knobs":"pulls")+" and "+p.counter+(p.island&&p.island!=="match"?", island in "+p.island:"")).join("; ")+".";
       const text=String(draft.project||"");
       const project=text.includes(line)?text:[text,line].filter(Boolean).join(" ");
       if(project.length>1000)throw Error();
@@ -323,6 +323,7 @@ export function DoorVisualizer({
             <span>{familyLabel(finish.family)} finish, {activeStyle.name} door</span>
           </p>
           <div className="dv-actions">
+            <a className="dv-link" href={"/#studio="+encodeURIComponent(encodeDoors([{slug:finish.slug,profile:style,hardware,counter}]))+"&catalog=1"}>View in a full kitchen</a>
             <a
               className={familyButtonClass({ variant: "primary", size: "lg" })}
               href="/estimate#estimate-request"
@@ -368,7 +369,8 @@ export function DoorVisualizer({
                <div data-pull={p.hardware} style={{position:"relative",aspectRatio:"3/4",backgroundImage:'url("'+f.imageUrl+'")',backgroundSize:"cover"}}>
                <DoorFront profile={p.profile} style={{"--fp-tex":'url("'+f.imageUrl+'")',width:"100%",height:"100%"} as CSSProperties}/>
                </div>
-               <div><b>{f.name}</b><br/>{styles.find(x=>x.slug===p.profile)?.name}<br/>{p.hardware} · {p.counter}</div>
+               <div><b>{f.name}</b><br/>{styles.find(x=>x.slug===p.profile)?.name}<br/>{p.hardware} · {p.counter}
+               {p.island&&<><br/><a className="dv-link" href={"/#studio="+encodeURIComponent(encodeDoors([p]))}>Review full design</a></>}</div>
                <button className="dv-link" type="button" aria-label={"Remove design "+(i+1)} onClick={()=>{showBoard(false);keep(picks.filter((_,j)=>j!==i))}}>Remove</button>
               </div>})}</div>
             <p className="door-note" id="door-sample-guidance" role="status">{manualSamples

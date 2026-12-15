@@ -184,22 +184,18 @@ function renovation(){
  for(const btn of all('[data-space]'))btn.setAttribute('aria-pressed',String(+btn.dataset.space===kind));
  field('reno-tip').textContent=tip;summary.push('Design study · '+titles[kind]);
 }
-function material(){
- const f=plan.Finish||0;
- const [title,col,blend,opacity]=[['Natural oak','#d4bfa7','multiply',0],['Garden sage','#889685','multiply',.95],['Dark walnut','#986747','multiply',.96],['Midnight ink','#35414f','multiply',.97],['Warm linen','#fff9ed','screen',.69]][f];
- const metal=['#201e1d','#b5924f','#bbbdbd'][+value('metal')],thick=[0,3,6][+value('door')];
- const root=one('.workbench .viz');root.style.setProperty('--tone',f===0?col:['','#74816d','#795039','#30383b','#eee7db'][f]);root.style.setProperty('--metal',metal);root.style.setProperty('--bevel',thick*1.6+'px');
- const stain=one('.stain');Object.assign(stain.style,{fill:col,mixBlendMode:blend,opacity});
- let markup='';
- [187,341.5,495.5].forEach((x,c)=>[299,329.5,366.8].forEach((y,r)=>{
-  const w=c===2?160:154,h=[30,37,48.5][r],cx=[261,417,577][c],cy=[315,350,390][r];
-  if(thick)markup+=`<rect x="${x+thick}" y="${y+thick}" width="${w-2*thick}" height="${h-2*thick}" fill="#4736260c" stroke="#2b1b1380" stroke-width=".8"/><path fill="none" stroke="#ffffff66" d="M${x+thick} ${y+h-thick+1}h${w-2*thick+1}v-${h-2*thick}"/>`;
-  for(let paint of [metal,'url(#metal-gradient)'])markup+=`<rect x="${cx-21}" y="${cy-1.45}" width="42" height="2.9" rx=".65" fill="${paint}"/>`;
- }));
- field('panels').innerHTML=markup;field('palette').textContent=title;
- const desc=choice('door')+' · '+choice('metal')+' pulls';
- field('profile').textContent=desc;summary.push('Design study · '+title+' · '+desc);
+// Cabinet Design Studio owns the design. The gallery still owns inspiration and notes.
+function currentDesign(){
+ return document.querySelector('[data-cabinet-design]')?.dataset;
 }
+function roomEstimate(anchor){
+ const type=anchor.dataset.cabinetRoom, design=currentDesign();
+ const params=new URLSearchParams();
+ if(design?.cabinetDesign)params.set('cabinet',design.cabinetDesign);
+ if(type==='kitchen-cabinets'&&design?.run)params.set('run',design.run);
+ anchor.href='/instant-estimate?project='+type+(params.size?'#'+params:'');
+}
+bind(window,'cabinet:updated',()=>all('[data-cabinet-room]').forEach(roomEstimate));
 function cottage(){
  const n=plan.Size;
  model=floorplan([20,30,40][n],20,false,true);
@@ -243,7 +239,7 @@ function optionIndex(id){return Number(value(id))||0}
 function transferOptions(project){
  if(brand===1&&project==='custom-home')return [Number(value('sqft')),plan.Style||0,Number(value('layout')==='closed'),optionIndex('lot-status')];
  if(brand===2&&project==='kitchen-remodel'&&optionIndex('kitchen-scope'))return [optionIndex('kitchen-scope')];
- if(brand===3&&project==='kitchen-cabinets')return [plan.Finish||0,optionIndex('door'),optionIndex('metal'),optionIndex('run-size')];
+ 
  if(brand===4&&project==='handyman'){
   const values=repairs.map((_,i)=>optionIndex('job-'+i));
   if(values.some(Boolean))return values;
@@ -266,7 +262,7 @@ function addDetails(){
   }else field('combined-scope').textContent=ids[0]===2?'Choose Cabinet for cabinetry alone. Add a kitchen remodel if you need plumbing or layout changes.':'Choose the other work to see which team can lead.';
  }else if(brand===1&&optionIndex('lot-status'))summary.push(choice('lot-status'));
  else if(brand===2&&!(plan.space||0)&&optionIndex('kitchen-scope'))summary.push(choice('kitchen-scope'));
- else if(brand===3&&optionIndex('run-size'))summary.push('Base cabinets · '+choice('run-size'));
+
  else if(brand===4){
   repairs.forEach((title,i)=>{const n=optionIndex('job-'+i);if(n)summary.push(title+' × '+n)});
   if(!transferOptions('handyman'))summary.push('Choose jobs in the repair list or describe your repairs in the quote form.');
@@ -338,18 +334,16 @@ function useQuote(){
  textarea.focus({preventScroll:true});textarea.scrollIntoView({block:'center',behavior:'instant'});
 }
 
-const optionsPanel=field('scope-options');
+
 // Planning is opt-in. Only predefined selections and public inspiration images travel.
+const bar=one('.study-plan');
 const hub=document.createElement('a');
-const tools=['Compare project budgets','Plan a build within budget','Compare remodeling choices','Measure and plan cabinets','Plan a repair visit','Check ADU fit and financing'];
-hub.textContent=tools[brand]+' ↗';
-hub.href='https://p5homeco.com/my-project#team='+brand;
-hub.style.cssText='display:flex;align-items:center;min-height:48px;margin:12px 0;color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px;font-weight:600';
-optionsPanel.after(hub);
+hub.className='text-link';
+hub.textContent=brand===4?'Save repair quantities ↗':brand===5?'Compare ADU budgets ↗':'Compare budgets ↗';
+if(bar)bar.append(hub);
 const planSave=document.createElement('a');
 planSave.className='text-link';planSave.textContent='My Project at P5 ↗';
-planSave.href=hub.href;
-planSave.onclick=()=>{
+function syncPlanLink(){
  const params=new URLSearchParams({team:String(brand)});
  const add=(project,answers={})=>params.append('option',JSON.stringify({project,answers,tier:'mid'}));
  if(!brand){
@@ -358,23 +352,23 @@ planSave.onclick=()=>{
  }
  if(brand===1)add('custom-home',{sqft:Number(value('sqft'))});
  if(brand===2)add(['kitchen-remodel','bathroom-remodel','whole-home','addition'][plan.space||0],plan.space?{}:{scope:[null,'refresh','replace','redesign'][optionIndex('kitchen-scope')]});
- if(brand===3)add('kitchen-cabinets',{size:[null,'small','medium','large'][optionIndex('run-size')]});
+ if(brand===3){
+   const design=currentDesign();
+   if(design?.cabinetDesign)params.set('cabinet',design.cabinetDesign);
+   if(design?.run)add('kitchen-cabinets',{size:design.run});
+ }
  if(brand===4){
    const counts=transferOptions('handyman');
    if(counts)add('handyman',{tasks:Object.fromEntries(['door-adjust','shelf','faucet','patch-small'].map((id,i)=>[id,counts[i]]))});
  }
  if(brand===5&&plan.Size===1)add('adu',{type:'detached'});
  for(const i of plan.fav.slice(0,10))params.append('image',location.origin+'/p5-studio/assets/'+images[i][0]+'.webp');
- planSave.href='https://p5homeco.com/my-project#'+params;
+ planSave.href=hub.href='https://p5homeco.com/my-project#'+params;
 };
 one('[data-download]').parentElement.append(planSave);
 const caption=document.createElement('small');
 caption.textContent='Only options and inspiration transfer.';
 one('[data-download]').parentElement.after(caption);
-const link=document.createElement('a');
-link.className='text-link';link.textContent='Compare real catalog samples';
-link.href='/catalog/door-visualizer';
-hub.after(link);
 if(brand===3){
 // Only add owner-approved pairs of the same room, same angle, with all
 // identifying data removed. Keep the release record private. No user input.
@@ -456,7 +450,8 @@ function mountRoomComparison(records,preview=false){
    const label={'kitchen-remodel':'kitchen','bathroom-remodel':'bathroom','basement-finish':'basement','whole-home':'home remodel',addition:'addition'}[p.project];
    if(brand===3){
      const type=p.project==='kitchen-remodel'?'kitchen-cabinets':p.project==='bathroom-remodel'?'bathroom-vanity':'built-ins';
-     estimate.href='/instant-estimate?project='+type;
+     estimate.dataset.cabinetRoom=type;
+     roomEstimate(estimate);
      estimate.textContent=type==='built-ins'?'Estimate my built-ins':type==='bathroom-vanity'?'Estimate my vanity':'Estimate my cabinets';
    }else if(label&&p.image!=='exterior'){
      estimate.href=estimator+'?project='+p.project;
@@ -543,27 +538,23 @@ mountRoomComparison(brand===3?featured.filter(p=>'kitchen galley bath shower lau
 mountRoomComparison(verifiedPairs);
 
 }
-function alignOptions(){
- if(!optionsPanel.open)return;
- const box=optionsPanel.getBoundingClientRect();
- if(box.top<88||box.bottom>innerHeight-84)optionsPanel.scrollIntoView({block:'start',behavior:'instant'});
-}
-optionsPanel.addEventListener('toggle',alignOptions);
-optionsPanel.addEventListener('change',()=>requestAnimationFrame(alignOptions));
-
 function renderPlan(){
  summary=[];
  for(const b of all('[data-field]'))plan[b.id]=b.value;
  if(!brand)recommend(plan.room||0);
  if(brand===1)custom();
  if(brand===2)renovation();
- if(brand===3)material();
+ if(brand===3){
+  const design=currentDesign();
+  if(design?.cabinetLabel)summary.push(design.cabinetLabel);
+ }
  if(brand===4&&value('visit')&&field('visit').validity.valid)summary.push('Preferred visit · '+value('visit')+' · '+choice('window')+' (unconfirmed)');
  if(brand===5){
    cottage();calculate();
 
  }
  addDetails();
+ syncPlanLink();
  if(plan.idea)summary.unshift('My project · '+plan.idea);
  if(plan.fav.length)summary.push('Saved inspiration · '+plan.fav.map(i=>images[i][1]).join(', '));
  const data=one('.plan-data');data.replaceChildren();
@@ -574,6 +565,8 @@ function renderPlan(){
 function download(file,content,mime){
  const href=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=href;a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),30000)
 }
+bind(window,'cabinet:plan',()=>{renderPlan();openPanel('brief')});
+bind(window,'cabinet:consult',()=>{renderPlan();useQuote()});
 for(let b of all('[data-brief]'))b.onclick=()=>{if(b.closest('dialog'))b.closest('dialog').close();renderPlan();refreshPhotos();openPanel('brief')};
 one('[data-download]').onclick=()=>download(company.replaceAll(' ','-')+'-plan.txt',[company,'Project plan','',...summary,'','Preliminary estimate only. Confirm scope and availability with P5 Home Co. No appointment has been booked.','(208) 477-1169'].join('\n'),'text/plain');
 function chooseProject(index){
