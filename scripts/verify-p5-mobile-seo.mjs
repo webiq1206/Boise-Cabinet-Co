@@ -113,6 +113,29 @@ try{
  await board.getByRole('link',{name:'Request samples'}).click();
  assert.equal(await board.getByRole('link',{name:'Open quote form'}).getAttribute('href'),'/estimate#estimate-request');
  assert.equal(await page.evaluate(()=>sessionStorage.getItem('brc_estimate_quote_v1')),draft);
+ // Long finish names and a nearly full draft must leave the instructions visible.
+ await page.setViewportSize({width:320,height:568});
+ await page.evaluate(()=>localStorage.setItem('cabinet-comparisons-v1',JSON.stringify(
+  ['palisandro-azuro','canyon-charcoal','eucalipto-brown'].map((key,i)=>({
+   slug:'woodgrain-'+key,profile:'modern-shaker',hardware:['Brass','Black','Nickel'][i],counter:'Butcher block'
+  }))
+ )));
+ await page.reload({waitUntil:'domcontentloaded'});
+ await board.getByRole('button',{name:'Remove design 3'}).waitFor();
+ await page.evaluate(()=>document.fonts.ready.then(()=>true));
+ await summary.click();
+ await board.waitFor({state:'detached'});
+ await summary.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+ await summary.click();
+ await delay(480);
+ await board.getByRole('link',{name:'Request samples'}).click();
+ const guidance=board.locator('#door-sample-guidance');
+ assert.match(await guidance.innerText(),/Add samples manually/);
+ assert.ok(await guidance.evaluate(el=>{
+  const r=el.getBoundingClientRect();
+  return r.top>=0 && r.bottom<=innerHeight && el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+ }),'Manual sample instructions must be visible next to the form link');
+ assert.equal(await page.evaluate(()=>sessionStorage.getItem('brc_estimate_quote_v1')),draft);
  const requested=new Set();async function sitemap(url){if(requested.has(url))return [];requested.add(url);const r=await page.request.get(url);if(!r.ok())return [];const body=await r.text();const urls=[...body.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1].replaceAll('&amp;','&'));if(body.includes('<sitemapindex'))return (await Promise.all(urls.map(u=>sitemap(base+new URL(u).pathname)))).flat();return urls;}
  const paths=[...new Set(['/',...(await sitemap(base+'/sitemap.xml')).map(u=>new URL(u).pathname)].map(p=>p.replace(/\/$/,'')||'/'))];
  for(const route of paths){

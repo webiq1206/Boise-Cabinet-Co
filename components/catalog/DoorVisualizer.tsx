@@ -371,8 +371,11 @@ export function DoorVisualizer({
                <div><b>{f.name}</b><br/>{styles.find(x=>x.slug===p.profile)?.name}<br/>{p.hardware} · {p.counter}</div>
                <button className="dv-link" type="button" aria-label={"Remove design "+(i+1)} onClick={()=>{showBoard(false);keep(picks.filter((_,j)=>j!==i))}}>Remove</button>
               </div>})}</div>
+            <p className="door-note" id="door-sample-guidance" role="status">{manualSamples
+              ? "Add samples manually on the form."
+              : notice || "Submit the form to check sample availability."}</p>
             <div className="door-links">
-              <a className="dv-link door-primary" href="/estimate#estimate-request" onClick={manualSamples ? undefined : samples}>{manualSamples ? "Open quote form" : "Request samples"}</a>
+              <a className="dv-link door-primary" aria-describedby="door-sample-guidance" href="/estimate#estimate-request" onClick={manualSamples ? undefined : samples}>{manualSamples ? "Open quote form" : "Request samples"}</a>
               <button className="dv-link" type="button" onClick={()=>window.print()}>Print or save PDF</button>
               {picks.length<3 && <button className="dv-link" type="button" onClick={()=>showBoard(false)}>Add a design</button>}
             </div>
@@ -381,9 +384,7 @@ export function DoorVisualizer({
               <a className="dv-link" href={doorLink(designs,"plan")}>Plan the room at P5</a>
               <a className="dv-link" href={doorLink(designs,"estimate")}>Estimate kitchen cabinets</a>
             </div>
-            <p className="door-note" role="status">{comparing
-              ? (manualSamples ? "Add samples manually on the form." : notice || "Submit the form to check sample availability.")
-              : picks.length ? "Only saved designs go with your plan or estimate." : "This design goes with your plan or estimate."}</p>
+            {!comparing && <p className="door-note">{picks.length ? "Only saved designs go with your plan or estimate." : "This design goes with your plan or estimate."}</p>}
           </details>
           <style>{`
           #door-board{width:100%;margin:16px 0;text-align:left;scroll-margin-top:12px;line-height:1.35}
@@ -405,6 +406,13 @@ export function DoorVisualizer({
           .dv .door-picks [data-pull="Brass"] .fp-pull{background:linear-gradient(90deg,#946731,#efc785,#996831)}
           .door-picks>div{min-width:0;display:flex;flex-direction:column;gap:8px;text-align:center}
           .door-board .door-picks button.dv-link{margin-top:auto}
+          /* Short displays already reserve header height plus 16px in the site scroll padding.
+             Leave 4px below the measured header and allow for the two-row header before measurement. */
+          @media (max-height:620px){
+            #door-board{scroll-margin-top:max(-12px,calc(76px - var(--header-height,64px)))}
+            #door-board .door-picks>div{gap:6px}
+            #door-board .door-links,#door-board .door-note{margin-top:6px}
+          }
           @media print{body *{visibility:hidden}.door-board,.door-board *{visibility:visible;print-color-adjust:exact}.door-board{position:absolute;inset:0;max-width:100%}.door-board button,.door-board a,.door-board label,.door-board .door-note{display:none!important}}
           `}</style>
           <p className="dv-sample-note">Catalog samples shown on screen. Confirm your finish with a physical sample.</p>
