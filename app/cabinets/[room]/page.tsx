@@ -228,7 +228,7 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
           </InteriorHero>
         {(heroLead.lead || heroFollowOn.length > 0) && (
           <HeroFollowOn>
-            <p className="commercial-mobile-lead">{heroLead.lead}</p>
+            {!roomCopy?.aboveFold && <p className="commercial-mobile-lead">{heroLead.lead}</p>}
             {heroFollowOn.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -464,11 +464,11 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
               <div className="ed-shell max-w-3xl">
                 <details className="room-notes" open={index === 0}>
                   <summary><h2 className="ed-h2-sm">{section.heading}</h2></summary>
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="mt-4 text-base leading-relaxed text-foreground/90">
-                    {paragraph}
-                  </p>
-                ))}
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="mt-4 text-base leading-relaxed text-foreground/90">
+                      {paragraph}
+                    </p>
+                  ))}
                 </details>
               </div>
             </Section>
