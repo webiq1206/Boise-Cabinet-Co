@@ -47,7 +47,7 @@ export function StudioPreview({look,wall,island,zoom=false}:{look:Look;wall:Home
  return <svg className="ks-room" viewBox={zoom?'0 0 750 600':'0 0 1200 628'} role="img" aria-label={(zoom?'Door in ':'Cabinets in ')+wall.name+(zoom?'':' with '+island.name+' island')+', '+look.profile+', '+look.hardware+' hardware and '+look.counter+' countertop'}>
   <defs>
    {[wall,island,wall,island].map((sample,k)=><pattern key={k} id={id+['wall','island','crossWall','crossIsland'][k]} width="580" height="580" overflow="hidden" patternUnits="userSpaceOnUse" patternTransform={k>1?'rotate(90)':undefined}>
-     <image href={sample.imageUrl} x="-15" y="-114" width="627" height="715" preserveAspectRatio="none"/>
+     <image href={sample.imageUrl} x="-190" y="-190" width="960" height="960" preserveAspectRatio="none"/>
    </pattern>)}
    <linearGradient id={id+'shade'} x1="0" x2="0.92" y2="0.52"><stop stopColor="#321804" stopOpacity=".16"/><stop offset=".35" stopColor="#fffbed" stopOpacity=".12"/><stop offset="1" stopColor="#452608" stopOpacity=".12"/></linearGradient>
    <linearGradient id={id+'metal'} x2="0" y2="1"><stop stopColor={metal}/><stop offset=".25" stopColor={look.hardware==='Black'?'#63615f':'#fff8e2'}/><stop offset=".55" stopColor={metal}/><stop offset="1" stopColor="#28201b"/></linearGradient>

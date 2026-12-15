@@ -188,6 +188,14 @@ function renovation(){
 function currentDesign(){
  return document.querySelector('[data-cabinet-design]')?.dataset;
 }
+function roomEstimate(anchor){
+ const type=anchor.dataset.cabinetRoom, design=currentDesign();
+ const params=new URLSearchParams();
+ if(design?.cabinetDesign)params.set('cabinet',design.cabinetDesign);
+ if(type==='kitchen-cabinets'&&design?.run)params.set('run',design.run);
+ anchor.href='/instant-estimate?project='+type+(params.size?'#'+params:'');
+}
+bind(window,'cabinet:updated',()=>all('[data-cabinet-room]').forEach(roomEstimate));
 function cottage(){
  const n=plan.Size;
  model=floorplan([20,30,40][n],20,false,true);
@@ -442,7 +450,8 @@ function mountRoomComparison(records,preview=false){
    const label={'kitchen-remodel':'kitchen','bathroom-remodel':'bathroom','basement-finish':'basement','whole-home':'home remodel',addition:'addition'}[p.project];
    if(brand===3){
      const type=p.project==='kitchen-remodel'?'kitchen-cabinets':p.project==='bathroom-remodel'?'bathroom-vanity':'built-ins';
-     estimate.href='/instant-estimate?project='+type;
+     estimate.dataset.cabinetRoom=type;
+     roomEstimate(estimate);
      estimate.textContent=type==='built-ins'?'Estimate my built-ins':type==='bathroom-vanity'?'Estimate my vanity':'Estimate my cabinets';
    }else if(label&&p.image!=='exterior'){
      estimate.href=estimator+'?project='+p.project;

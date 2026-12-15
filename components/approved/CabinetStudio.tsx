@@ -82,8 +82,8 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
      set(next);size(length);historyOf([]);panel(0);see(0);show(false);showLink('');note(params.has('catalog')?'Catalog selection applied.':'Shared design opened.');focusPreview();
     }else note('This design link is unavailable. Choose a finish below.');
    }else if(['#door-preview','#finishes','#planning','#project-planner','#studio'].includes(hash)){
-    if(hash==='#finishes')panel(1);
-    if(hash==='#door-preview')see(1);
+    if(hash==='#finishes'){choose(1);see(0)}
+    if(hash==='#door-preview'){choose(0);see(1)}
     focusPreview();
    }
   }
@@ -99,6 +99,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
  },[finishes]);
  useEffect(()=>{
   if(!ready)return;
+  window.dispatchEvent(new Event('cabinet:updated'));
   try{sessionStorage.setItem(draftKey,JSON.stringify({look,run}))}catch{}
   if(location.hash.startsWith('#studio=')&&new URLSearchParams(location.hash.slice(1)).get('studio')!==code)
     window.history.replaceState(window.history.state,'',location.pathname+location.search+'#studio');
@@ -159,7 +160,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
     <div className="ks-tools">
      <strong aria-live="polite">{[style(look),current.name,look.island==='match'?'Matches cabinets':other.name,handleLabel(look),look.counter,detail[1]][tab]}</strong>
      <button type="button" disabled={!undo.length} onClick={()=>{set(undo[0]);historyOf(undo.slice(1));resetFilter();note('');showLink('');showManual('')}}>Undo</button>
-     <button type="button" onClick={()=>{choose(0);see(0);change(initial,'Original design restored. Saved designs are unchanged.')}}>Reset</button>
+     <button type="button" onClick={()=>{choose(0);see(0);change(initial,'Original look restored. Measurements and saved designs are unchanged.')}}>Reset</button>
     </div>
     <div className="ks-options" data-choice={tab} key={tab} role="group" aria-label={groups[tab]}>
     {tab===0&&<div className="ks-styles">{styles.map(s=><button key={s.slug} type="button" aria-pressed={s.slug===look.profile} onClick={()=>profile(s)}>
