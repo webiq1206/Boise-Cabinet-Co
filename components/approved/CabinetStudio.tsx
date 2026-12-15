@@ -21,10 +21,14 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
  const [manual,showManual]=useState(''),[compare,show]=useState(false);
  const swipe=useRef<number|null>(null),stage=useRef<HTMLDivElement>(null),board=useRef<HTMLDivElement>(null);
  const bySlug=(slug:string)=>finishes.find(f=>f.slug===slug)!;
+ function sampleName(f:HomePickerFinish){
+  const matches=finishes.filter(a=>a.family===f.family&&a.name===f.name);
+  return matches.length>1?f.name+' ('+(matches.indexOf(f)+1)+' of '+matches.length+')':f.name;
+ }
  const island=(x:Look)=>bySlug(x.island==='match'?x.slug:x.island);
  const style=(x:Look)=>styles.find(s=>s.slug===x.profile)!.name;
  const interior=(x:Look)=>inside.find(a=>a[0]===x.interior)!;
- const describe=(x:Look)=>[style(x),bySlug(x.slug).name+' ('+bySlug(x.slug).family+')',x.island==='match'?'matching island':island(x).name+' island ('+island(x).family+')',handleLabel(x),x.counter+' counter',interior(x)[1]].join(' · ');
+ const describe=(x:Look)=>[style(x),sampleName(bySlug(x.slug))+' ('+bySlug(x.slug).family+')',x.island==='match'?'matching island':sampleName(island(x))+' island ('+island(x).family+')',handleLabel(x),x.counter+' counter',interior(x)[1]].join(' · ');
  const current=bySlug(look.slug),other=island(look),detail=interior(look);
  const target=tab===2?other:current,code=one(look);
  const summary=describe(look)+(run?' · '+lengths.find(a=>a[0]===run)![1]+' base cabinets':'');
@@ -159,7 +163,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
      {groups.map((s,i)=><button type="button" key={s} aria-pressed={tab===i} onClick={()=>choose(i)}>{s}</button>)}
     </div>
     <div className="ks-tools">
-     <strong aria-live="polite">{[style(look),current.name,look.island==='match'?'Matches cabinets':other.name,handleLabel(look),look.counter,detail[1]][tab]}</strong>
+     <strong aria-live="polite">{[style(look),sampleName(current),look.island==='match'?'Matches cabinets':sampleName(other),handleLabel(look),look.counter,detail[1]][tab]}</strong>
      <button type="button" disabled={!undo.length} onClick={()=>{set(undo[0]);historyOf(undo.slice(1));resetFilter();note('');showLink('');showManual('')}}>Undo</button>
      <button type="button" onClick={()=>{choose(0);see(0);change(initial,'Original look restored. Measurements and saved designs are unchanged.')}}>Reset</button>
     </div>
@@ -173,8 +177,8 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
       <input type="search" value={query} onChange={e=>{search(e.target.value);more(24)}} aria-label="Find a finish" placeholder={'Search '+finishes.filter(f=>f.styles.includes(look.profile)).length+' finishes'}/>
       <select value={family} aria-label="Finish type" onChange={e=>{filter(e.target.value);more(24)}}><option value="">All</option>{['Matte','Gloss','Woodgrain'].map(t=><option key={t} value={t.toLowerCase()} disabled={look.profile==='three-piece'&&t!=='Woodgrain'}>{t}</option>)}</select>
      </div>
-     <div className="ks-chips">{displayed.slice(0,limit).map(f=><button key={f.slug} title={f.name} aria-label={f.name+' '+f.family} type="button" aria-pressed={target.slug===f.slug&&(tab!==2||look.island!=='match')} onClick={()=>{change(tab===1?{slug:f.slug}:{island:f.slug});if(viewportSmall()){(document.activeElement as HTMLElement|null)?.blur();focusPreview()}}}>
-      <img loading="lazy" src={f.chipUrl} alt="" width="64" height="64"/><span>{f.name}</span>
+     <div className="ks-chips">{displayed.slice(0,limit).map(f=><button key={f.slug} title={sampleName(f)} aria-label={sampleName(f)+' '+f.family} type="button" aria-pressed={target.slug===f.slug&&(tab!==2||look.island!=='match')} onClick={()=>{change(tab===1?{slug:f.slug}:{island:f.slug});if(viewportSmall()){(document.activeElement as HTMLElement|null)?.blur();focusPreview()}}}>
+      <img loading="lazy" src={f.chipUrl} alt="" width="64" height="64"/><span>{sampleName(f)}</span>
      </button>)}</div>
      {displayed.length>limit&&<button type="button" onClick={()=>more(limit+24)}>Show more finishes</button>}
      {!displayed.length&&<button type="button" onClick={resetFilter}>No matches. Clear filters</button>}
