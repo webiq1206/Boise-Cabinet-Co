@@ -31,6 +31,17 @@ export async function POST(request: NextRequest) {
 
     const body = bodySchema.parse(await request.json());
 
+    const projectRows = await db
+      .select()
+      .from(projects)
+      .where(eq(projects.id, body.projectId))
+      .limit(1);
+
+    const project = projectRows[0];
+    if (project?.customerUserId !== user.id) {
+      return NextResponse.json({ error: "Invoice not found" }, { status: 404 });
+    }
+
     const invoiceRows = await db
       .select()
       .from(projectInvoices)
@@ -44,17 +55,6 @@ export async function POST(request: NextRequest) {
 
     if (!["sent","overdue"].includes(invoice.status)) {
       return NextResponse.json({ error: "Invoice is not open for payment" }, { status: 400 });
-    }
-
-    const projectRows = await db
-      .select()
-      .from(projects)
-      .where(eq(projects.id, body.projectId))
-      .limit(1);
-
-    const project = projectRows[0];
-    if (project?.customerUserId !== user.id) {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
     const amountCents = Math.round(Number(invoice.amount) * 100);

@@ -57,11 +57,14 @@ async function postAuth(url: string, body: unknown) {
   return data as { redirect?: string };
 }
 
+function localPath(returnTo?: string | null) {
+  return typeof returnTo === "string" && /^\/(?!\/)/.test(returnTo) && !/[\\\u0000-\u001f\u007f]/.test(returnTo) ? returnTo : undefined;
+}
+
 export function AccountForm({projectPath}:{projectPath?:string}) {
   const searchParams = useSearchParams();
   const rawReturnTo = projectPath || searchParams.get("returnTo");
-  const returnTo =
-    rawReturnTo && rawReturnTo.startsWith("/") ? rawReturnTo : undefined;
+  const returnTo = localPath(rawReturnTo);
   const [tab, setTab] = useState("login");
 
   const loginForm = useForm<LoginValues>({
@@ -79,7 +82,7 @@ export function AccountForm({projectPath}:{projectPath?:string}) {
       postAuth("/api/auth/login", { ...values, returnTo }),
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
-      window.location.href = data.redirect || "/";
+      window.location.href = localPath(data.redirect) || "/";
     },
   });
 
@@ -88,7 +91,7 @@ export function AccountForm({projectPath}:{projectPath?:string}) {
       postAuth("/api/auth/register", { ...values, returnTo }),
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
-      window.location.href = data.redirect || "/";
+      window.location.href = localPath(data.redirect) || "/";
     },
   });
 

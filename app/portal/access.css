@@ -30,7 +30,7 @@
  .bcc-billing{padding-top:16px}
  .bcc-entry .bcc-title h1{margin-bottom:8px}
  .bcc-top{padding-block:8px}
- .bcc-access form>div.grid{grid-template-columns:1fr}
+ .bcc-access form>div.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 }
 @media(max-height:660px) and (max-width:760px){
  .bcc-columns{padding:12px 0;gap:12px}
@@ -38,4 +38,18 @@
  .bcc-form [role=tablist]{margin-bottom:12px}
  .bcc-title p{font-size:14px}
  .bcc-form form>div{margin-top:8px}
+}
+
+.bcc-entry .bcc-top{position:static;min-height:0;height:auto;margin:0}
+.bcc-form form :is(input,label){min-width:0}
+@media(max-width:760px) and (max-height:740px){
+ .bcc-entry .bcc-title:has(+.bcc-access [data-testid="tab-signup"][aria-selected=true]) p{display:none}
+ .bcc-entry .bcc-title h1{margin:0 0 4px;font-size:34px}
+ .bcc-entry .bcc-top{padding-block:4px}
+ .bcc-entry .bcc-form form :is(input,button[type=submit]){min-height:44px}
+ .bcc-entry .bcc-form form>div+div,.bcc-entry .bcc-form form>div+button[type=submit]{margin-top:12px}
+ .bcc-entry .bcc-form form input{margin-top:4px}
+ .bcc-entry .bcc-form form label{font-size:14px}
+ .bcc-entry .bcc-form [role=tablist]{margin-bottom:8px}
+ .bcc-entry .bcc-form form p{font-size:13px;margin-top:4px;line-height:1.3}
 }

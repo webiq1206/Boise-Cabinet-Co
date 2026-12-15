@@ -27,11 +27,11 @@ export function PortalAuthGate({
   const path = usePathname();
   if (role === "customer" && (isLoading || !isAuthenticated || !isCustomer)) {
     return (
-      <div className="bcc-entry">
-        <div className="bcc-top">
+      <section className="bcc-entry pt-0" aria-label="Cabinet account">
+        <header className="bcc-top">
           <a aria-label="Boise Cabinet Co home" href="/"><ApprovedBrand /></a>
           <a href="/contact">Get help</a>
-        </div>
+        </header>
         <div className="bcc-columns">
           <div className="bcc-title">
             <h1>Cabinet projects</h1>
@@ -49,7 +49,7 @@ export function PortalAuthGate({
             <a href="https://p5homeco.com/portal">Open P5 client portal ↗</a>
           </section>
         </div>
-      </div>
+      </section>
     );
   }
   if (isLoading) {
