@@ -228,7 +228,7 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
           </InteriorHero>
         {(heroLead.lead || heroFollowOn.length > 0) && (
           <HeroFollowOn>
-            <p className="commercial-mobile-lead">{heroLead.lead}</p>
+            {!roomCopy?.aboveFold && <p className="commercial-mobile-lead">{heroLead.lead}</p>}
             {heroFollowOn.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -433,10 +433,10 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
             <SectionHeader
               eyebrow="Cabinets for this room"
               title={
-                  <>What we build for {seo.label === "built-in" ? "built-ins" : seo.label}</>
+                  <>Cabinet options</>
               }
               description={
-                `${SITE_CONFIG.name} sizes and builds these cabinets to fit ${seo.label} layouts common in Ada and Canyon County homes. Filter by what you need or see the full range.`
+                "Choose a storage need to narrow the selection."
               }
               align="left"
               className="mb-6"
@@ -444,14 +444,14 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
             <CabinetOptionsSelector cabinets={roomCabinets} />
             {pillarGuide && (
               <p className="mt-6 text-sm text-muted-foreground">
-                Planning a {seo.label} project? Read our{" "}
+                See our{" "}
                 <Link
                   href={pillarGuide.href}
                   className="text-foreground underline underline-offset-2 hover:text-accent"
                 >
                   {pillarGuide.label}
                 </Link>{" "}
-                for Treasure Valley layouts, costs, and timelines.
+                for layouts, costs and timing.
               </p>
             )}
           </div>
@@ -462,12 +462,14 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
           <div key={section.heading}>
             <Section divider>
               <div className="ed-shell max-w-3xl">
-                <h2 className="ed-h2-sm">{section.heading}</h2>
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="mt-4 text-base leading-relaxed text-foreground/90">
-                    {paragraph}
-                  </p>
-                ))}
+                <details className="room-notes" open={index === 0}>
+                  <summary><h2 className="ed-h2-sm">{section.heading}</h2></summary>
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="mt-4 text-base leading-relaxed text-foreground/90">
+                      {paragraph}
+                    </p>
+                  ))}
+                </details>
               </div>
             </Section>
             {index === 0 ? (

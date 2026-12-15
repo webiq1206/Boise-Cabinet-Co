@@ -21,13 +21,7 @@ export function FAQSection() {
       <div className="ed-shell">
         <div className="ed-split ed-split-narrow">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="ed-eyebrow">Common questions</p>
-            <h2 className="ed-h2 ed-statement">
-              Straight answers to the questions that{" "}
-              <em className="not-italic" style={{ color: "var(--ed-accent)" }}>
-                matter
-              </em>
-            </h2>
+            <h2 className="ed-h2 ed-statement">Cabinet orders</h2>
           </div>
 
           <div>

@@ -16,15 +16,17 @@ interface SectionedArticleProps {
 
 export function SectionedArticle({
   html,
-  defaultOpenCount = 99,
+  defaultOpenCount = 0,
   testId = 'article-content',
 }: SectionedArticleProps) {
   // A focusable region makes wide comparisons usable with keyboard and touch.
   html = labelTableCells(publicHtml(html)).replace(/<table\b/gi, '<div role="region" aria-label="Scrollable comparison table" tabindex="0" class="article-table-scroll"><table')
     .replace(/<\/table>/gi, '</table></div>');
   const sections = splitHtmlByH2(html);
+  const groupByTopic = shouldUseCollapsibleSections(sections.length) ||
+    (sections.filter(section => section.headingHtml).length >= 3 && html.length > 2200);
 
-  if (!shouldUseCollapsibleSections(sections.length)) {
+  if (!groupByTopic) {
     return (
       <article className="blog-content prose-measure" data-testid={testId}>
         <HtmlWithCatalogEmbeds html={html} />
@@ -33,11 +35,11 @@ export function SectionedArticle({
   }
 
   return (
-    <article className="prose-measure space-y-0" data-testid={testId}>
+    <article className="prose-measure space-y-0 reading-topics" data-testid={testId}>
       <ExpandDetailsOnAnchor />
       {sections.map((section, index) => {
-        const isOpen = index < defaultOpenCount;
-        const label = section.headingText || 'Overview';
+        const isOpen = index < defaultOpenCount ||
+          /\b(safety|warnings?|hazards?|emergenc(?:y|ies)|when to stop|before you start)\b/i.test(section.headingText);
 
         if (!section.headingHtml) {
           return (
@@ -60,9 +62,6 @@ export function SectionedArticle({
                 className="blog-content [&_h2]:mt-0 [&_h2]:mb-0 [&_h2]:text-xl md:[&_h2]:text-2xl flex items-start justify-between gap-4"
                 dangerouslySetInnerHTML={{ __html: section.headingHtml }}
               />
-              <span className="text-xs text-muted-foreground mt-1 block group-open:hidden">
-                Tap to expand
-              </span>
             </summary>
             <HtmlWithCatalogEmbeds
               html={section.bodyHtml}

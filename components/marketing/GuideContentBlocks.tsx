@@ -1,6 +1,16 @@
 import { publicText } from '@/shared/claims';
 import type { TocHeading } from '@/lib/content-utils';
 
+/** A second paragraph gives longer answers a visual pause without changing
+ * prices, unit labels, qualifiers or the order of the source text. */
+export function ReadingCopy({ text }: { text: string }) {
+  if (text.length < 260) return <>{text}</>;
+  const breaks = Array.from(text.matchAll(/[.!?] (?=[A-Z])/g), m => (m.index ?? 0) + 2);
+  const split = breaks.find(offset => offset >= 100 && text.length - offset >= 65);
+  if (!split) return <>{text}</>;
+  return <>{text.slice(0, split)}<span className="reading-sentence">{text.slice(split)}</span></>;
+}
+
 interface GuideContentBlocksProps {
   quickAnswer?: string;
   keyTakeaways?: string[];
@@ -20,21 +30,19 @@ export function GuideContentBlocks({
           data-speakable="summary"
         >
           <p className="text-xs font-medium uppercase tracking-wider text-accent mb-2">Quick answer</p>
-          <p className="text-foreground leading-relaxed">{publicText(quickAnswer)}</p>
+          <p className="text-foreground leading-relaxed"><ReadingCopy text={publicText(quickAnswer)} /></p>
         </div>
       )}
 
       {keyTakeaways && keyTakeaways.length > 0 && (
-        <div className="key-takeaways rounded-lg border border-border bg-muted/30 p-5 md:p-6">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-3">
-            Key takeaways
-          </p>
+        <details className="key-takeaways reading-points" open={!quickAnswer}>
+          <summary>Key takeaways ({keyTakeaways.length})</summary>
           <ul className="space-y-2 text-sm md:text-base text-foreground list-disc pl-5">
             {keyTakeaways.map((item) => (
               <li key={item}>{publicText(item)}</li>
             ))}
           </ul>
-        </div>
+        </details>
       )}
 
       {children}
