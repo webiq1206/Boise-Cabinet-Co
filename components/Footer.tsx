@@ -28,7 +28,7 @@ export function Footer() {
         <ul className="fam-footer-contact">
           <li>
             <a href="/portal" data-testid="link-footer-portal">
-              Customer project portal
+              Cabinet project account
             </a>
           </li>
           <li>

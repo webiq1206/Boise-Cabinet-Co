@@ -9,12 +9,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { SITE_CONFIG } from "@/shared/siteConfig";
+
 import { PortalEmptyState } from "@/components/portal/PortalEmptyState";
 import { formatProjectStatus } from "@/lib/formatStatus";
 import {
   MessageSquare,
-  Upload,
   FileText,
   Palette,
   ArrowRight,
@@ -40,7 +39,7 @@ interface DashboardData {
       rangeLabel: string;
     } | null;
   }>;
-  activeProject: DashboardData["projects"][0];
+  activeProject: DashboardData["projects"][0] | null;
   attentionItems: Array<{
     id: string;
     title: string;
@@ -63,8 +62,8 @@ export default function PortalHomePage() {
   const quickActions = project
     ? [
         { label: "Message", href: `/portal/projects/${project.id}/messages`, icon: MessageSquare, description: "Chat with your project team" },
-        { label: "Upload", href: `/portal/projects/${project.id}/documents`, icon: Upload, description: "Add photos or documents" },
-        { label: "View Invoice", href: `/portal/projects/${project.id}/payments`, icon: FileText, description: "Review payments & invoices" },
+
+        { label: "Cabinet invoices", href: `/portal/projects/${project.id}/payments`, icon: FileText, description: "Review payments & invoices" },
         { label: "Design", href: `/portal/projects/${project.id}/design`, icon: Palette, description: "Review cabinet selections" },
       ]
     : [];
@@ -73,11 +72,12 @@ export default function PortalHomePage() {
     <PortalShell variant="customer" title="Dashboard">
       <div className="max-w-5xl mx-auto space-y-8">
         <div>
-          <p className="text-muted-foreground mb-1">Welcome to your {SITE_CONFIG.name} portal</p>
-          <h2 className="text-xl sm:text-2xl font-serif tracking-tight">
-            Your project at a <em className="brc-accent text-accent">glance</em>
-          </h2>
+          <h1 className="text-3xl font-serif">Your cabinet projects</h1>
+          <a className="inline-flex items-center min-h-12 underline underline-offset-4" href="https://p5homeco.com/portal">View your P5 contract, invoices and balance ↗</a>
         </div>
+        {data && data.projects?.length>1 && <nav aria-label="All cabinet projects" className="grid gap-2">
+          {data.projects.map(item=><Link className="border p-4" key={item.id} href={`/portal/projects/${item.id}`}>{item.title} · {item.city}</Link>)}
+        </nav>}
 
         {isLoading ? (
           <Skeleton className="h-32 w-full" />
@@ -128,7 +128,7 @@ export default function PortalHomePage() {
           <PortalEmptyState
             icon={FolderKanban}
             title="No active project yet"
-            description="Once your project is set up, you'll see your timeline, documents, and messages here. Contact us if you expected to see a project."
+            description="Once your project is set up, you'll see your timeline, selections and messages here. Contact us if you expected to see a project."
             actionLabel="Contact our team"
             actionHref="/contact"
           />

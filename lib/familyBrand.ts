@@ -149,6 +149,7 @@ export const FAMILY_BRAND: FamilyBrand = {
         title: 'Resources',
         links: [
           { label: 'My Project', href: 'https://p5homeco.com/my-project#team=3' },
+          { label: 'P5 client portal', href: 'https://p5homeco.com/portal' },
           { label: 'Cabinet guides', href: '/guides' },
           { label: 'Planning downloads', href: '/resources' },
           { label: 'Blog', href: '/blog' },

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { getCustomerProject } from "@/server/services/portalService";
 import { db } from "@/lib/db";
 import { projectMessages } from "@/shared/schema";
 import { getCurrentUser } from "@/lib/auth";
@@ -18,13 +19,8 @@ export async function POST(request: NextRequest) {
 
     const data = schema.parse(await request.json());
 
-    if (!db) {
-      return NextResponse.json({
-        id: "local-msg",
-        ...data,
-        senderRole: user.role === "customer" ? "customer" : "admin",
-        createdAt: new Date().toISOString(),
-      });
+    if (!db || user.role !== "customer" || !await getCustomerProject(data.projectId, user.id)) {
+      return NextResponse.json({error:"Project unavailable"}, {status:404});
     }
 
     const [message] = await db

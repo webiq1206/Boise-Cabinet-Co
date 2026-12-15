@@ -6,8 +6,8 @@ import { PortalAuthGate } from "@/components/portal/PortalAuthGate";
 
 export function PortalLayoutClient({ children }: { children: ReactNode }) {
   return (
-    <PortalNavProvider>
-      <PortalAuthGate role="customer">{children}</PortalAuthGate>
-    </PortalNavProvider>
+    <PortalAuthGate role="customer">
+      <PortalNavProvider>{children}</PortalNavProvider>
+    </PortalAuthGate>
   );
 }
