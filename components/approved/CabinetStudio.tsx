@@ -131,6 +131,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
    sessionStorage.setItem(key,JSON.stringify({...draft,project}));
   }catch{e.preventDefault();showManual(line);note('Copy these details into your sample request.')}
  }
+ const savedPlan=doorLink(saved,'plan')+(run?'&option='+encodeURIComponent(JSON.stringify({project:'kitchen-cabinets',answers:{size:run},tier:'mid'})):'');
  const estimate=doorLink([look],'estimate')+(run?'&run='+run:'');
  const catalog='/catalog/door-visualizer?finish='+look.slug+'&style='+look.profile+'&pulls='+look.hardware+'&counter='+encodeURIComponent(look.counter)+'#door-board';
  return <section id="planning" className="ks" data-family-bar-yield="" data-suppress-sticky-cta="" aria-labelledby="ks-title" data-cabinet-design={code} data-cabinet-label={summary} data-run={run}>
@@ -207,7 +208,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
    </article>)}</div>
    <div className="ks-links">
     <a href={doorLink(saved,'estimate')+(run?'&run='+run:'')}>Estimate with saved designs</a>
-    <a href={doorLink(saved,'plan')}>Save to My Project</a>
+    <a href={savedPlan}>Save to My Project</a>
     <a href="/estimate#estimate-request" onClick={e=>samples(e,saved)}>Request saved samples</a>
    </div>
   </div>}
