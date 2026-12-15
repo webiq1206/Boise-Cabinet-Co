@@ -1,3 +1,4 @@
+import "./access.css";
 import { Metadata } from "next";
 import { PortalLayoutClient } from "@/components/portal/PortalLayoutClient";
 

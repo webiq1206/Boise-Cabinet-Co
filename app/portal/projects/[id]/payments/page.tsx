@@ -94,9 +94,13 @@ export default function ProjectPaymentsPage() {
   const [payingInvoice, setPayingInvoice] = useState<Invoice | null>(null);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
 
-  const { data, isLoading, refetch } = useQuery<{ invoices: Invoice[] }>({
+  const { data, isLoading, isError, refetch } = useQuery<{ invoices: Invoice[] }>({
     queryKey: [`/api/portal/projects/${projectId}`],
-    queryFn: () => fetch(`/api/portal/projects/${projectId}`).then((r) => r.json()),
+    queryFn: async () => {
+      const response = await fetch(`/api/portal/projects/${projectId}`);
+      if (!response.ok) throw new Error("Project unavailable");
+      return response.json();
+    },
   });
 
   const invoices = data?.invoices ?? [];
@@ -134,13 +138,14 @@ export default function ProjectPaymentsPage() {
           </h2>
         </div>
 
-        {isLoading ? (
+        <p><a className="inline-flex items-center min-h-12 underline" href="https://p5homeco.com/portal">View your P5 contract and QuickBooks balance ↗</a></p>
+        {isError ? <p role="alert">Cabinet invoices are unavailable. Check your project or contact the team.</p> : isLoading ? (
           <Skeleton className="h-24 w-full" />
         ) : (
           <div className="grid gap-4 sm:grid-cols-3">
-            <Card><CardContent className="pt-6"><p className="text-xs text-muted-foreground uppercase">Contract total</p><p className="text-2xl font-light mt-1">${total.toLocaleString()}</p></CardContent></Card>
-            <Card><CardContent className="pt-6"><p className="text-xs text-muted-foreground uppercase">Paid to date</p><p className="text-2xl font-light mt-1 text-primary">${paid.toLocaleString()}</p></CardContent></Card>
-            <Card><CardContent className="pt-6"><p className="text-xs text-muted-foreground uppercase">Remaining</p><p className="text-2xl font-light mt-1">${(total - paid).toLocaleString()}</p></CardContent></Card>
+            <Card><CardContent className="pt-6"><p className="text-xs text-muted-foreground uppercase">Invoiced</p><p className="text-2xl font-light mt-1">${total.toLocaleString()}</p></CardContent></Card>
+            <Card><CardContent className="pt-6"><p className="text-xs text-muted-foreground uppercase">Paid invoices</p><p className="text-2xl font-light mt-1 text-primary">${paid.toLocaleString()}</p></CardContent></Card>
+            <Card><CardContent className="pt-6"><p className="text-xs text-muted-foreground uppercase">Open invoices</p><p className="text-2xl font-light mt-1">${(total - paid).toLocaleString()}</p></CardContent></Card>
           </div>
         )}
 
@@ -162,7 +167,7 @@ export default function ProjectPaymentsPage() {
           </Elements>
         )}
 
-        <Card>
+        {!isError && <Card>
           <CardHeader>
             <CardTitle className="text-base">Invoices</CardTitle>
           </CardHeader>
@@ -171,7 +176,7 @@ export default function ProjectPaymentsPage() {
               <PortalEmptyState
                 icon={FileText}
                 title="No invoices yet"
-                description="Invoices will appear here when your project reaches the contract stage."
+                description="Issued cabinet invoices will appear here. Check the P5 portal for invoices sent through QuickBooks."
               />
             ) : (
               invoices.map((invoice) => {
@@ -200,7 +205,7 @@ export default function ProjectPaymentsPage() {
             })
             )}
           </CardContent>
-        </Card>
+        </Card>}
       </div>
     </PortalShell>
   );

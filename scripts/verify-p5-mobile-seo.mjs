@@ -83,8 +83,17 @@ try{
  await board.getByRole('button',{name:/Compare saved/}).click();
  await board.getByRole('button',{name:'Add a design'}).click();
  for(const [pull,material] of [['Black','Butcher block'],['Nickel','Granite']]){
-  await board.locator('select').first().selectOption(pull);
-  await board.locator('select').last().selectOption(material);
+  await board.getByRole('combobox',{name:'Pulls',exact:true}).selectOption(pull);
+  const surface=board.getByRole('combobox',{name:'Counter',exact:true});
+  const color=board.getByRole('combobox',{name:'Counter color',exact:true});
+  await surface.selectOption(material);
+  assert.equal(await color.inputValue(),'');
+  const shade=material==='Granite'?'Silver':'Honey';
+  await color.selectOption(shade);
+  assert.equal(await color.inputValue(),shade);
+  await color.selectOption({label:'Undecided'});
+  assert.equal(await color.inputValue(),'');
+  assert.equal(await surface.inputValue(),material);
   await save.click();
  }
  await board.getByRole('link',{name:'Request samples'}).waitFor();

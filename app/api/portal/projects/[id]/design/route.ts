@@ -15,8 +15,8 @@ export async function GET(_request: NextRequest, props: { params: Promise<{ id: 
   }
 
   const resolved = await resolveProjectDesign(params.id);
-  if (!resolved) {
-    return NextResponse.json({ error: "Design not found" }, { status: 404 });
+  if (!resolved || resolved.source === "demo") {
+    return NextResponse.json({project,design:null});
   }
 
   return NextResponse.json({

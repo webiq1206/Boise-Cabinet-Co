@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Check, Link2, Search } from "lucide-react";
-import { encodeDoors, doorLink, pulls, surfaces } from "@/shared/cabinetHandoff";
+import { encodeDoors, doorLink, pulls, surfaces, counterColors, validColor } from "@/shared/cabinetHandoff";
 import { DoorFront } from "@/components/catalog/DoorFront";
 import { familyButtonClass } from "@/components/family/Button";
 import { localAlt } from "@/shared/localAlt";
@@ -77,8 +77,9 @@ export function DoorVisualizer({
     : visible;
   const selectedIsVisible = shown.some((item) => item.slug === finish.slug);
 
-  type Favorite = {slug:string;profile:DrawnDoorStyle;hardware:string;counter:string;island?:string;handle?:string;interior?:string};
+  type Favorite = {slug:string;profile:DrawnDoorStyle;hardware:string;counter:string;island?:string;handle?:string;interior?:string;tone?:string;open?:string};
   const [picks,setPicks]=useState<Favorite[]>([]);
+  const [tone,chooseTone]=useState("");
   const [hardware,H]=useState("Brass"),[counter,C]=useState("Quartz"),[notice,N]=useState("");
   const [manualSamples,setManualSamples]=useState(false);
   const [showSaved,setShowSaved]=useState(false);
@@ -93,7 +94,7 @@ export function DoorVisualizer({
       board?.scrollIntoView({block:"start",behavior:"instant"});
     });
   }
-  const accents="&pulls="+encodeURIComponent(hardware)+"&counter="+encodeURIComponent(counter);
+  const accents="&pulls="+encodeURIComponent(hardware)+"&counter="+encodeURIComponent(counter)+(tone?"&tone="+tone:"");
   const shareHref=visualizerHref({finish:finish.slug,style})+accents+"#door-board";
 
   useEffect(() => setMounted(true), []);
@@ -117,16 +118,21 @@ export function DoorVisualizer({
     if (!next.styles.includes(style)) setStyle("modern-shaker");
   }
 
-  const designs=picks.length ? picks : [{slug:finish.slug,profile:style,hardware,counter}];
+  const item={slug:finish.slug,profile:style,hardware,counter,...(tone?{tone,island:"match",handle:"bar",interior:"standard",open:"is"}:{})};
+  const designs=picks.length ? picks : [item];
   const favoriteKey="cabinet-comparisons-v1";
   useEffect(()=>{
     try{
       const incoming=new URLSearchParams(location.search);
       const pull=incoming.get("pulls"),surface=incoming.get("counter");
       if(pull && pulls.includes(pull))H(pull);
-      if(surface && surfaces.includes(surface))C(surface);
+      if(surface && surfaces.includes(surface)){
+        C(surface);
+        const color=incoming.get("tone");
+        if(validColor(surface,color))chooseTone(color);
+      }
       const saved=JSON.parse(localStorage.getItem(favoriteKey)||"[]");
-      if(Array.isArray(saved))setPicks(saved.filter((v:Favorite)=>finishes.some(f=>f.slug===v?.slug&&f.styles.includes(v.profile))&&pulls.includes(v.hardware)&&surfaces.includes(v.counter)).slice(0,3));
+      if(Array.isArray(saved))setPicks(saved.filter((v:Favorite)=>finishes.some(f=>f.slug===v?.slug&&f.styles.includes(v.profile))&&pulls.includes(v.hardware)&&surfaces.includes(v.counter)&&encodeDoors([v])).slice(0,3));
     }catch{ /* Session-only is fine. */ }
   },[finishes]);
   useEffect(() => {
@@ -149,7 +155,13 @@ export function DoorVisualizer({
   function samples(e:React.MouseEvent){
     try{
       const draft=JSON.parse(sessionStorage.getItem(QUOTE_DRAFT_KEY)||"{}");
-      const line="Please confirm sample availability for "+picks.map(p=>finishes.find(f=>f.slug===p.slug)?.name+" ("+p.slug+"), "+p.profile+" with "+p.hardware+" "+(p.handle==="cup"?"cup pulls":p.handle==="knob"?"knobs":"pulls")+" and "+p.counter+(p.island&&p.island!=="match"?", island in "+p.island:"")).join("; ")+".";
+      const line="Please confirm sample availability for "+picks.map(p=>[
+        !p.open?.includes("f")&&finishes.find(f=>f.slug===p.slug)?.name,
+        !p.open?.includes("d")&&p.profile,
+        !p.open?.includes("h")&&[!p.open?.includes("m")&&p.hardware,p.handle==="cup"?"cup pulls":p.handle==="knob"?"knobs":"pulls"].filter(Boolean).join(" "),
+        !p.open?.includes("c")&&[p.tone,p.counter].filter(Boolean).join(" "),
+        !p.open?.includes("i")&&p.island&&p.island!=="match"&&"island in "+p.island
+      ].filter(Boolean).join(", ")).join(" / ")+".";
       const text=String(draft.project||"");
       const project=text.includes(line)?text:[text,line].filter(Boolean).join(" ");
       if(project.length>1000)throw Error();
@@ -158,10 +170,10 @@ export function DoorVisualizer({
   }
   function carryIntoQuote() {
     try {
-      const line = visualizerQuoteLine(finish, activeStyle) + " " + hardware + " pulls, " + counter + " counter.";
+      const line = visualizerQuoteLine(finish, activeStyle) + " " + hardware + " pulls, " + (tone?tone+" ":"") + counter + " counter.";
       const raw = sessionStorage.getItem(QUOTE_DRAFT_KEY);
       const draft = (raw ? JSON.parse(raw) : {}) as { project?: string };
-      const kept = (draft.project ?? "").replace(/Door style: [^.]+\. Finish: [^.]+\.(?: (?:Brass|Nickel|Black) pulls, (?:Quartz|Granite|Butcher block|Laminate) counter\.)?\s*/g, "").trim();
+      const kept = (draft.project ?? "").replace(/Door style: [^.]+\. Finish: [^.]+\.(?: (?:Brass|Nickel|Black) pulls, (?:[A-Za-z]{1,10} )?(?:Quartz|Granite|Butcher block|Laminate) counter\.)?\s*/g, "").trim();
       sessionStorage.setItem(QUOTE_DRAFT_KEY, JSON.stringify({ ...draft, project: kept ? `${line} ${kept}` : line }));
     } catch {
       /* storage unavailable: the form simply opens empty */
@@ -323,7 +335,7 @@ export function DoorVisualizer({
             <span>{familyLabel(finish.family)} finish, {activeStyle.name} door</span>
           </p>
           <div className="dv-actions">
-            <a className="dv-link" href={"/#studio="+encodeURIComponent(encodeDoors([{slug:finish.slug,profile:style,hardware,counter}]))+"&catalog=1"}>View in a full kitchen</a>
+            <a className="dv-link" href={"/#studio="+encodeURIComponent(encodeDoors([{slug:finish.slug,profile:style,hardware,counter}]))+"&catalog=1&tone="+tone}>View in a full kitchen</a>
             <a
               className={familyButtonClass({ variant: "primary", size: "lg" })}
               href="/estimate#estimate-request"
@@ -349,12 +361,12 @@ export function DoorVisualizer({
               <p><strong>{finish.name} · {activeStyle.name}</strong><br/>Choose your hardware and counter. Save up to three designs.</p>
               <div className="door-fields">
                 <label>Pulls<select value={hardware} onChange={e=>{H(e.target.value);N("")}}>{pulls.map(v=><option key={v}>{v}</option>)}</select></label>
-                <label>Counter<select value={counter} onChange={e=>{C(e.target.value);N("")}}>{surfaces.map(v=><option key={v}>{v}</option>)}</select></label>
+                <label>Counter<select value={counter} onChange={e=>{C(e.target.value);chooseTone("");N("")}}>{surfaces.map(v=><option key={v}>{v}</option>)}</select></label>
+                <label>Counter color<select value={tone} onChange={e=>{chooseTone(e.target.value);N("")}}><option value="">Undecided</option>{Object.keys(counterColors[counter]).map(v=><option key={v}>{v}</option>)}</select></label>
               </div>
               <div className="door-links">
                 <button type="button" className="dv-link door-primary" onClick={()=>{
-                  const item={slug:finish.slug,profile:style,hardware,counter};
-                  if(picks.some(p=>p.slug===item.slug && p.profile===item.profile && p.hardware===hardware && p.counter===counter))return N("Already saved.");
+                  if(picks.some(p=>p.slug===item.slug && p.profile===item.profile && p.hardware===hardware && p.counter===counter && (p.tone||"")===tone && !p.open?.includes("c")))return N("Already saved.");
                   if (picks.length===2) showBoard(true);
                   keep([...picks,item]);
                 }}>Save this look</button>
@@ -369,7 +381,7 @@ export function DoorVisualizer({
                <div data-pull={p.hardware} style={{position:"relative",aspectRatio:"3/4",backgroundImage:'url("'+f.imageUrl+'")',backgroundSize:"cover"}}>
                <DoorFront profile={p.profile} style={{"--fp-tex":'url("'+f.imageUrl+'")',width:"100%",height:"100%"} as CSSProperties}/>
                </div>
-               <div><b>{f.name}</b><br/>{styles.find(x=>x.slug===p.profile)?.name}<br/>{p.hardware} · {p.counter}
+               <div><b>{f.name}</b><br/>{styles.find(x=>x.slug===p.profile)?.name}<br/>{p.open?.includes("m")?"":p.hardware}{!p.open?.includes("c")&&" · "+[p.tone,p.counter].filter(Boolean).join(" ")}
                {p.island&&<><br/><a className="dv-link" href={"/#studio="+encodeURIComponent(encodeDoors([p]))}>Review full design</a></>}</div>
                <button className="dv-link" type="button" aria-label={"Remove design "+(i+1)} onClick={()=>{showBoard(false);keep(picks.filter((_,j)=>j!==i))}}>Remove</button>
               </div>})}</div>

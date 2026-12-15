@@ -32,7 +32,7 @@ const IDENTITY =
   'Boise Cabinet Co designs custom cabinets to your measurements and layout, built to order and installed by our team or a qualified installation partner we manage.';
 
 const SPEAKABLE_SUMMARY =
-  'Boise Cabinet Co is a custom cabinet company in Meridian, Idaho, and one of the four companies of P5 Home Co. Nick Perkins designs cabinets to your measurements, builds each order to your layout, and installs with a Treasure Valley crew.';
+  'Boise Cabinet Co is a custom cabinet company in Meridian, Idaho, and one of P5 Home Co’s five pillars. Nick Perkins designs cabinets to your measurements, builds each order to your layout, and installs with a Treasure Valley crew.';
 
 function HeroBreadcrumbs() {
   const items = [
@@ -82,7 +82,7 @@ export default function AboutPage() {
   const ABOUT_FAQS = [
     {
       question: `Who is ${SITE_CONFIG.name}?`,
-      answer: `${SITE_CONFIG.name} is a custom cabinet company in Meridian, Idaho, and one of the four companies of P5 Home Co. ${IDENTITY}`,
+      answer: `${SITE_CONFIG.name} is a custom cabinet company in Meridian, Idaho, and one of P5 Home Co’s five pillars. ${IDENTITY}`,
     },
     {
       question: `What areas does ${SITE_CONFIG.name} serve?`,
@@ -144,7 +144,7 @@ export default function AboutPage() {
             {/* One support line. The rest of this paragraph, the registration line
                 and the collections link follow directly below the photograph. */}
             <p className="text-base md:text-lg text-inverse-foreground/85 max-w-2xl leading-relaxed">
-              Boise Cabinet Co is a custom cabinet company in Meridian, Idaho, and one of the four companies of P5 Home Co.
+              Boise Cabinet Co is a custom cabinet company in Meridian, Idaho, and one of P5 Home Co’s five pillars.
             </p>
             <div className="interior-hero-cta">
               <CtaButton variant="brand">

@@ -1,0 +1,61 @@
+
+/* The account form replaces the signed-out dashboard shell. */
+.bcc-entry{background:#faf9f5;color:#2c3432;min-height:100svh;line-height:1.52;font:500 16px/1.52 P5Manrope,Arial,sans-serif}
+.bcc-top{background:#363735;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,calc((100vw - 1100px)/2));color:white}
+.bcc-top a,.bcc-billing a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px;color:inherit}
+.bcc-top .approved-family-lockup{width:clamp(160px,44vw,218px);height:auto;display:block}
+.bcc-columns{width:min(90%,1000px);margin:auto;padding:clamp(32px,9vh,100px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,1fr);align-items:center;column-gap:clamp(36px,6vw,90px);row-gap:28px}
+.bcc-title{align-self:end}
+.bcc-entry .bcc-title h1,.bcc-entry .bcc-billing h2{font:500 clamp(38px,5vw,60px)/1.06 P5Cormorant,Georgia,serif;color:#2c3432;letter-spacing:-.025em;margin:0 0 12px;text-transform:none}
+.bcc-title p,.bcc-billing p{margin:0;max-width:42ch;font-size:16px;line-height:1.5;color:#414d49}
+.bcc-billing{align-self:start;border-top:1px solid #d8d5cc;padding-top:24px}
+.bcc-entry .bcc-billing h2{font-size:28px;margin-bottom:8px}
+.bcc-billing a{font-weight:700;color:#245751;min-height:48px}
+.bcc-access{grid-row:1/3;grid-column:2;min-width:0}
+.bcc-form>div{background:white;color:#2c3432;border:1px solid #d9d6cc;padding:clamp(16px,3vw,32px);box-shadow:0 8px 32px #1926160a;margin:auto;max-width:none}
+.bcc-form>div>div{padding:0}
+.bcc-form [role=tablist]{width:100%;display:grid;grid-template-columns:1fr 1fr;background:#eee;min-height:50px;height:auto;border-radius:0;margin:0 0 20px;padding:3px}
+.bcc-form button[role=tab]{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px;font-size:14px;color:#364440;background:transparent;border-radius:0;white-space:normal}
+.bcc-form button[role=tab][aria-selected=true]{background:#fff;color:#245751;box-shadow:inset 0 -3px #305d5a}
+.bcc-form form label{font-size:15px;color:#253732}
+.bcc-form form input{background:#fff;color:#232c29;font-size:16px;min-height:48px;border:1px solid #777d76;border-radius:0;width:100%;min-width:0}
+.bcc-form form input::placeholder{color:#6a726e}
+.bcc-form form button[type=submit]{min-height:50px;background:#305d5a;color:white;font-weight:650;font-size:16px;border-radius:0}
+.bcc-form form button[type=submit]:hover{background:#224542}
+.bcc-entry :focus-visible{outline:3px solid #99733f;outline-offset:2px}
+@media(max-width:760px){
+ .bcc-columns{max-width:480px;display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:24px 0}
+ .bcc-title{align-self:stretch}
+ .bcc-title p,.bcc-billing p{font-size:15px}
+ .bcc-billing{padding-top:16px}
+ .bcc-entry .bcc-title h1{margin-bottom:8px}
+ .bcc-top{padding-block:8px}
+ .bcc-access form>div.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+@media(max-height:660px) and (max-width:760px){
+ .bcc-columns{padding:12px 0;gap:12px}
+ .bcc-form>div{padding:12px}
+ .bcc-form [role=tablist]{margin-bottom:12px}
+ .bcc-title p{font-size:14px}
+ .bcc-form form>div{margin-top:8px}
+}
+
+.bcc-entry .bcc-top{position:static;min-height:0;height:auto;margin:0}
+.bcc-form form :is(input,label){min-width:0}
+@media(max-width:760px) and (max-height:740px){
+ .bcc-entry .bcc-title:has(+.bcc-access [data-testid="tab-signup"][aria-selected=true]) p{display:none}
+ .bcc-entry .bcc-title h1{margin:0 0 4px;font-size:34px}
+ .bcc-entry .bcc-top{padding-block:4px}
+ .bcc-entry .bcc-form form :is(input,button[type=submit]){min-height:48px}
+ .bcc-entry .bcc-form form>div+div,.bcc-entry .bcc-form form>div+button[type=submit]{margin-top:12px}
+ .bcc-entry .bcc-form form input{margin-top:4px}
+ .bcc-entry .bcc-form form label{font-size:14px}
+ .bcc-entry .bcc-form [role=tablist]{margin-bottom:8px}
+ .bcc-entry .bcc-form form p{font-size:13px;margin-top:4px;line-height:1.3}
+}
+
+@media(max-width:480px) and (max-height:600px){
+ .bcc-entry .bcc-title:has(+.bcc-access [aria-invalid=true]){position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+ .bcc-entry .bcc-form form>div+div,.bcc-entry .bcc-form form>div+button[type=submit]{margin-top:8px}
+}
+.bcc-entry .bcc-form form p[id$="-form-item-message"],.bcc-entry .bcc-form form [aria-invalid=true]~p{color:#952f26}

@@ -336,7 +336,7 @@ export function resolveLoginRedirect(
   returnTo?: string | null,
 ): string {
   const safeReturnTo =
-    typeof returnTo === "string" && returnTo.startsWith("/") ? returnTo : null;
+    typeof returnTo === "string" && /^\/(?!\/)/.test(returnTo) && !/[\\\u0000-\u001f\u007f]/.test(returnTo) ? returnTo : null;
   const role = normalizeRole(user?.role);
 
   if (safeReturnTo?.startsWith("/admin") && role !== "admin") return "/admin";

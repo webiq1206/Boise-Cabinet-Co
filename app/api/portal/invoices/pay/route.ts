@@ -25,11 +25,22 @@ export async function POST(request: NextRequest) {
     }
 
     const user = await getCurrentUser();
-    if (!user) {
+    if (user?.role !== "customer") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const body = bodySchema.parse(await request.json());
+
+    const projectRows = await db
+      .select()
+      .from(projects)
+      .where(eq(projects.id, body.projectId))
+      .limit(1);
+
+    const project = projectRows[0];
+    if (project?.customerUserId !== user.id) {
+      return NextResponse.json({ error: "Invoice not found" }, { status: 404 });
+    }
 
     const invoiceRows = await db
       .select()
@@ -42,19 +53,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invoice not found" }, { status: 404 });
     }
 
-    if (invoice.status === "paid") {
-      return NextResponse.json({ error: "Invoice already paid" }, { status: 400 });
-    }
-
-    const projectRows = await db
-      .select()
-      .from(projects)
-      .where(eq(projects.id, body.projectId))
-      .limit(1);
-
-    const project = projectRows[0];
-    if (user.role === "customer" && project?.customerUserId !== user.id) {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    if (!["sent","overdue"].includes(invoice.status)) {
+      return NextResponse.json({ error: "Invoice is not open for payment" }, { status: 400 });
     }
 
     const amountCents = Math.round(Number(invoice.amount) * 100);

@@ -59,15 +59,37 @@ function entryFragment(brand: string, project: string | null) {
   if (!input.has("cabinet")) {
     try {
       const saved = JSON.parse(localStorage.getItem("cabinet-comparisons-v1") || "[]");
-      if (Array.isArray(saved)) designs = saved.slice(0, 3).map(look =>
-        [look?.slug, look?.profile, look?.hardware, look?.counter, ...(look?.island ? [look.island,look.handle,look.interior] : [])].join("~")
-      ).join("|");
+      if (Array.isArray(saved)) designs = saved.slice(0, 3).map(look => {
+        const parts = [look?.slug, look?.profile, look?.hardware, look?.counter];
+        if (look?.island) {
+          parts.push(look.island, look.handle, look.interior);
+          if (look.tone || look.open) parts.push(look.tone || "");
+          if (look.open) parts.push(look.open);
+        }
+        return parts.join("~");
+      }).join("|");
     } catch { /* Direct links work with storage off. */ }
   }
   if (!designs || designs.length > 650) return "";
   const looks = designs.split("|");
-  const allowed = /^[a-z0-9-]{1,112}~(?:slab|three-piece|modern-shaker|thin-shaker|alpha-shaker|beta-shaker)~(?:Brass|Nickel|Black)?~(?:Quartz|Granite|Butcher block|Laminate)?(?:~[a-z0-9-]{1,112}~(?:bar|cup|knob)~(?:standard|drawer|coffee|pantry))?$/;
-  if (looks.length > 3 || !looks.every(look => allowed.test(look))) return "";
+  const allowed = /^[a-z0-9-]{1,112}~(?:slab|three-piece|modern-shaker|thin-shaker|alpha-shaker|beta-shaker)~(?:Brass|Nickel|Black)?~(?:Quartz|Granite|Butcher block|Laminate)?(?:~[a-z0-9-]{1,112}~(?:bar|cup|knob)~(?:standard|drawer|coffee|pantry)(?:~[A-Za-z]{0,10}(?:~d?f?i?h?m?c?s?)?)?)?$/;
+  if (looks.length > 3 || !looks.every(look => {
+    if (!allowed.test(look)) return false;
+    const fields=look.split("~");
+    if (fields.length<=7) return true;
+    if (fields.length===9 && !fields[8]) return false;
+    // Keep the frame standalone. Only public design names may cross origins.
+    // The receiving estimator also validates the catalog, color and open fields.
+    if (!fields[7]) return fields.length === 9;
+    if (fields[8]?.includes("c")) return false;
+    switch (fields[3]) {
+      case "Quartz": return ["Pearl","Linen","Mist","Clay","Graphite","Midnight"].includes(fields[7]);
+      case "Granite": return ["Silver","Salt","Sand","Copper","Forest","Onyx"].includes(fields[7]);
+      case "Butcher block": return ["Honey","Maple","Oak","Cherry","Walnut","Espresso"].includes(fields[7]);
+      case "Laminate": return ["Taupe","White","Ivory","Flint","Slate","Black"].includes(fields[7]);
+      default: return false;
+    }
+  })) return "";
   const run=input.get("run");
   return "#cabinet=" + encodeURIComponent(designs) + (run && ["small","medium","large"].includes(run) ? "&run="+run : "");
 }

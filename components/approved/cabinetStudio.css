@@ -109,38 +109,107 @@
 .ks .ks-plan[open] summary::after{content:"−"}
 .ks .ks-links{justify-content:flex-start;gap:0 20px}
 .ks .ks-tools button{min-width:44px}
-@media(max-width:1360px) and (min-width:851px),(max-width:555px) and (min-height:701px){
- .ks .ks-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
- .ks .ks-tabs button{padding:6px 3px;min-height:44px}
-}
+
+/* Preview and edit have separate visual roles. Keep all six tools in sight. */
+.ks .ks-views{gap:2px;margin:0 0 8px;padding:3px;background:#edece6;border:0}
+.ks .ks-views button{font-size:14px;min-height:44px;padding:5px 3px;color:#454b48}
+.ks .ks-views button:last-child{flex:0 0 46px}
+.ks .ks-views button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 3px #262e2c24}
+.ks .ks-tabs{display:grid;grid-template-columns:.88fr .88fr .9fr 1.25fr 1.08fr 1.01fr;gap:0;overflow:visible}
+.ks .ks-tabs button{flex-direction:column;min-width:0;height:72px;gap:7px;font-size:13px;padding:6px 0}
+.ks .ks-tabs button[aria-pressed=true]{background-color:var(--teal);color:white;box-shadow:none}
+.ks .ks-tools button,.ks .ks-tools button:not(:disabled){gap:4px;font-size:13px;text-decoration:none;padding:5px 4px;min-width:44px}
+.ks .ks-tools strong{line-height:1.25;font-weight:600;font-size:17px}
+.ks .ks-row.ks-metal button{flex-direction:row;gap:7px;padding:8px 1px}
+.ks .ks-metal i{width:21px;height:21px;background-image:linear-gradient(120deg,#0002,transparent 33%,#fff6 47%,transparent 65%,#0003)}
+.ks .ks-row.ks-handle button{min-height:80px}
+.ks .ks-options{padding:1px 1px 3px;min-height:174px}
+.ks .ks-material,.ks .ks-tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ks .ks-material button,.ks .ks-tones button{font-size:14px;padding:5px 1px;line-height:1.2;min-height:48px}
+.ks .ks-tones{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+.ks .ks-tones button{display:grid;grid-template-columns:32% minmax(0,1fr);gap:4px;padding:4px;min-height:50px}
+.ks .ks-tones i{height:100%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #0002}
+.ks .ks-tones i[data-material="Quartz"]{background-image:linear-gradient(145deg,transparent 52%,#8885 54%,transparent 57%),linear-gradient(130deg,transparent 60%,#aeaeae55 62%,transparent 64%)}
+.ks .ks-tones i[data-material="Granite"]{background-image:radial-gradient(#fff8 12%,transparent 14%),radial-gradient(#21180f6b 15%,transparent 18%);background-position:0 1px,3px 3px;background-size:6px 5px,5px 7px}
+.ks .ks-tones i[data-material="Butcher block"]{background-image:repeating-linear-gradient(4deg,#43200729,transparent 1px,#ffdfae40 6px,#2d160c36 7px)}
+.ks .ks-tones svg{background:white;border-radius:50%;width:18px;height:18px;padding:2px;color:#234a43}
+.ks .ks-options>p{font-size:15px;margin:12px 0}
+.ks .ks-photo>img{width:100%;height:100%;object-fit:contain}
+.ks .ks-visual{top:96px}
+.ks .ks-enlarged{margin:auto;padding:12px;width:min(1260px,98vw);max-width:100vw;max-height:96dvh;box-sizing:border-box;border:0;background:#faf9f5;color:var(--ink);overscroll-behavior:contain}
+.ks .ks-enlarged::backdrop{background:#182220de}
+.ks .ks-enlarged .ks-photo{width:100%;max-height:70dvh}
+.ks .ks-enlarged .ks-photo[data-view="1"],.ks .ks-enlarged .ks-photo[data-view="2"]{aspect-ratio:1/1.1;height:min(64dvh,110vw)}
+.ks .ks-enlarged p{font-size:15px;line-height:1.5;max-width:none;padding:12px 4px 4px}
+body:has(.ks-enlarged[open]){overflow:hidden}
 @media(max-width:850px){
  .ks .ks-visual{display:contents}
- .ks .ks-grid{gap:5px}
+ .ks .ks-grid{gap:6px}
+ .ks .ks-views{margin:0}
  .ks .ks-caption{grid-row:4;margin-top:0}
+ .ks .ks-tabs button{height:64px;font-size:clamp(12px,3.25vw,14px);gap:5px}
  .ks .ks-styles span,.ks .ks-styles .ks-room{max-height:clamp(40px,7svh,70px)}
- .ks .ks-styles button{padding:5px 3px;gap:4px}
- .ks .ks-tabs button{padding-inline:8px}
+ .ks .ks-styles button{padding:5px 3px;gap:4px;height:clamp(76px,11.7svh,106px)}
  .ks .ks-links{gap:0 12px}
- .ks .ks-tabs{scrollbar-width:none}
- .ks .ks-tabs::-webkit-scrollbar{display:none}
+ .ks .ks-tools{min-height:50px}
+ .ks .ks-options{min-height:0;max-height:clamp(178px,28svh,258px)}
+ .ks .ks-options:is([data-choice="0"],[data-choice="3"],[data-choice="4"],[data-choice="5"]){max-height:none}
+ .ks .ks-material button,.ks .ks-tones button{font-size:13px;min-height:46px}
+ .ks .ks-actions{margin-top:10px}
+ .ks .ks-row.ks-handle button{min-height:70px}
+ .ks .ks-controls{min-width:0}
 }
-@media(max-width:850px) and (max-height:700px){
- .ks .ks-grid{gap:2px}
- .ks .ks-tabs button{min-height:44px}
- .ks .ks-tools button{min-height:44px}
- .ks .ks-options[data-choice="0"]{max-height:none}
- .ks .ks-styles button{height:clamp(67px,12.4svh,84px);padding:3px;gap:2px}
- .ks .ks-styles span,.ks .ks-styles .ks-room{max-height:clamp(30px,6.1svh,50px)}
- .ks .ks-options{max-height:27svh}
- .ks .ks-actions{margin-top:6px}
- .ks .ks-photo{max-height:24svh}
+@media(max-width:385px),(min-width:851px) and (max-width:995px){
+ .ks .ks-material button,.ks .ks-tones button,.ks .ks-tabs button{font-size:12px}
+ .ks .ks-tools strong{font-size:16px}
+ .ks .ks-tools button svg{display:none}
+ .ks .ks-row.ks-metal button{gap:4px;font-size:13px}
+ .ks .ks-metal i{width:17px;height:17px}
+ .ks .ks-links{gap:0 8px}
+ .ks .ks-tones button{grid-template-columns:26% minmax(0,1fr);padding:3px;gap:2px}
 }
-@media(max-width:359px) and (max-height:600px){
- .ks .ks-photo{max-height:21svh}
- .ks .ks-tabs button{font-size:13px}
- .ks .ks-styles button{font-size:12px}
+@media(max-width:359px){
+ .cabinet-approved .ks{width:95%}
+ .ks .ks-tabs button{font-size:11.5px}
  .ks .ks-links{gap:0 6px}
+ .ks .ks-tones{gap:4px}
+ .ks .ks-tones button{font-size:11.8px}
+ .ks .ks-views button{font-size:13px}
+ .ks .ks-material{gap:4px}
+ .ks .ks-actions :is(button,a){font-size:13px}
 }
-@media(max-width:555px) and (max-height:700px){
- .ks .ks-tabs{mask-image:linear-gradient(to right,#000 0%,#000 94%,transparent);padding-right:14px}
+@media(max-width:850px) and (max-height:740px){
+ .ks .ks-grid{gap:4px}
+ .ks .ks-tools,.ks .ks-tools button{min-height:44px}
+ .ks .ks-tabs button{height:55px;gap:3px}
+ .ks .ks-tabs svg{width:20px;height:20px}
+ .ks .ks-photo{max-height:24svh}
+ .ks .ks-actions{margin-top:6px}
+ .ks .ks-styles button{height:clamp(66px,11.6svh,86px);padding:3px;gap:2px}
+ .ks .ks-styles span,.ks .ks-styles .ks-room{max-height:clamp(28px,6svh,46px)}
+ .ks .ks-styles,.ks .ks-row{gap:5px}
+ .ks .ks-row img{height:42px}
+ .ks .ks-row button{padding:5px 1px}
+ .ks .ks-options{max-height:26svh}
+ .ks .ks-tones{margin-top:6px}
 }
+@media(max-height:600px) and (max-width:850px){
+ .ks .ks-photo{max-height:20.8svh}
+ .ks .ks-styles button{font-size:12px}
+ .ks .ks-views{padding:0}
+}
+
+.ks .ks-enlarged .ks-lens{overflow:auto;overscroll-behavior:contain;max-height:60dvh;background:#e9e1d7}
+.ks .ks-enlarged .ks-lens .ks-photo{display:block;aspect-ratio:1200/628;height:auto;max-height:none;width:100%}
+.ks .ks-enlarged .ks-lens .ks-photo[data-view="1"]{aspect-ratio:1.7}
+.ks .ks-enlarged .ks-lens .ks-photo[data-view="1"]:has(svg[viewBox="0 0 750 600"]){aspect-ratio:1.25}
+.ks .ks-enlarged .ks-lens .ks-photo[data-view="2"]{aspect-ratio:1.3}
+.ks .ks-enlarged .ks-lens[data-zoom=true] .ks-photo{width:200%}
+.ks .ks-enlarged .ks-zoom{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
+.ks .ks-enlarged .ks-zoom button{min-height:48px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.ks .ks-enlarged .ks-zoom span{font-size:14px}
+@media(max-width:850px) and (max-height:600px){
+ .ks .ks-options[data-choice="5"] .ks-row img{height:34px}
+}
+.ks .ks-enlarged .ks-lens[data-zoom=false] .ks-photo{max-height:60dvh}
+.ks .ks-enlarged .ks-lens[data-zoom=true] .ks-photo{max-height:120dvh}

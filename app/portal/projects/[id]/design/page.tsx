@@ -97,6 +97,13 @@ export default function ProjectDesignPage() {
               </p>
             </CardContent>
           </Card>
+        ) : !data?.design ? (
+          <Card>
+            <CardContent className="pt-6">
+              <p>No design selections have been shared for this project yet.</p>
+              <Link href={`/portal/projects/${projectId}/messages`} className="inline-flex min-h-12 items-center underline">Message your team</Link>
+            </CardContent>
+          </Card>
         ) : (
           <Card>
             <CardHeader>
