@@ -29,15 +29,15 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2, AlertCircle } from "lucide-react";
 
 const loginSchema = z.object({
-  email: z.string().email("Please enter a valid email address."),
+  email: z.string().email("Enter a valid email."),
   password: z.string().min(1, "Please enter your password."),
 });
 
 const signupSchema = z.object({
-  firstName: z.string().trim().min(1, "Please enter your first name."),
+  firstName: z.string().trim().min(1, "Required."),
   lastName: z.string().trim().optional(),
-  email: z.string().email("Please enter a valid email address."),
-  password: z.string().min(8, "Password must be at least 8 characters."),
+  email: z.string().email("Enter a valid email."),
+  password: z.string().min(8, "Use at least 8 characters."),
 });
 
 type LoginValues = z.infer<typeof loginSchema>;

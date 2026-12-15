@@ -32,6 +32,17 @@ const handleLabel=(x:Look)=>{
 export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFinish[];styles:readonly VisualizerStyle[]}){
  const enlarged=useRef<HTMLDialogElement>(null);
  const [large,showLarge]=useState(false);
+ const [magnified,magnify]=useState(false);
+ const lens=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const frame=lens.current;
+  if(!large||!frame)return;
+  const id=requestAnimationFrame(()=>{
+    frame.scrollLeft=(frame.scrollWidth-frame.clientWidth)/2;
+    frame.scrollTop=(frame.scrollHeight-frame.clientHeight)/2;
+  });
+  return ()=>cancelAnimationFrame(id);
+ },[large,magnified,view]);
  const [look,set]=useState(initial),[undo,historyOf]=useState<Look[]>([]),[saved,keep]=useState<Look[]>([]);
  const [tab,panel]=useState(0),[view,see]=useState(0),[query,search]=useState(''),[family,filter]=useState(''),[limit,more]=useState(24);
  const [run,size]=useState(''),[message,note]=useState(''),[link,showLink]=useState(''),[ready,enable]=useState(false);
@@ -202,7 +213,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
      see(i);
     }}>{['Kitchen','Close-up','Interior'][i]}</button>)}
    <button type="button" aria-label={full?'Close preview':'Enlarge preview'} onClick={()=>{
-    if(full)enlarged.current?.close();else{showLarge(true);enlarged.current?.showModal()}
+    if(full)enlarged.current?.close();else{magnify(viewportSmall());showLarge(true);enlarged.current?.showModal()}
    }}>{full?<X size={20}/>:<Expand size={19}/>}</button>
   </div>
  }
@@ -220,7 +231,15 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
     <div className="ks-photo" data-view={view}>{preview()}</div>
     <p className="ks-caption">{view===2?detail[3]:tab===3&&look.handle==='cup'?'Cup pulls on drawers. Matching knobs on doors.':tab===4?'Counter colors are illustrative. Confirm the finish with a physical sample.':'Colors vary by screen and lighting. Confirm finishes with physical samples.'}</p>
     <dialog ref={enlarged} className="ks-enlarged" aria-label="Enlarged design" onClose={()=>showLarge(false)}>
-     {large&&<>{viewBar(true)}<div className="ks-photo" data-view={view}>{preview()}</div><p>{summary}</p></>}
+     {large&&<>{viewBar(true)}
+      <div className="ks-lens" ref={lens} tabIndex={0} role="region" aria-label="Design preview" data-zoom={magnified}>
+       <div className="ks-photo" data-view={view}>{preview()}</div>
+      </div>
+      <div className="ks-zoom">
+       <button type="button" onClick={()=>magnify(v=>!v)}>{magnified?'Fit to screen':'Zoom in 2×'}</button>
+       {magnified&&<span>Scroll to see more</span>}
+      </div>
+      <p>{summary}</p></>}
     </dialog>
    </div>
    <div className="ks-controls">
