@@ -46,7 +46,7 @@
  .bcc-entry .bcc-title:has(+.bcc-access [data-testid="tab-signup"][aria-selected=true]) p{display:none}
  .bcc-entry .bcc-title h1{margin:0 0 4px;font-size:34px}
  .bcc-entry .bcc-top{padding-block:4px}
- .bcc-entry .bcc-form form :is(input,button[type=submit]){min-height:44px}
+ .bcc-entry .bcc-form form :is(input,button[type=submit]){min-height:48px}
  .bcc-entry .bcc-form form>div+div,.bcc-entry .bcc-form form>div+button[type=submit]{margin-top:12px}
  .bcc-entry .bcc-form form input{margin-top:4px}
  .bcc-entry .bcc-form form label{font-size:14px}

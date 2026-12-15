@@ -208,3 +208,8 @@ body:has(.ks-enlarged[open]){overflow:hidden}
 .ks .ks-enlarged .ks-zoom{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
 .ks .ks-enlarged .ks-zoom button{min-height:48px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 .ks .ks-enlarged .ks-zoom span{font-size:14px}
+@media(max-width:850px) and (max-height:600px){
+ .ks .ks-options[data-choice="5"] .ks-row img{height:34px}
+}
+.ks .ks-enlarged .ks-lens[data-zoom=false] .ks-photo{max-height:60dvh}
+.ks .ks-enlarged .ks-lens[data-zoom=true] .ks-photo{max-height:120dvh}
