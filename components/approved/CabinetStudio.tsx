@@ -138,12 +138,14 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
  const savedPlan=doorLink(saved,'plan')+(run?'&option='+encodeURIComponent(JSON.stringify({project:'kitchen-cabinets',answers:{size:run},tier:'mid'})):'');
  const estimate=doorLink([look],'estimate')+(run?'&run='+run:'');
  const catalog='/catalog/door-visualizer?finish='+look.slug+'&style='+look.profile+'&pulls='+look.hardware+'&counter='+encodeURIComponent(look.counter)+'#door-board';
- return <section id="planning" className="ks" data-family-bar-yield="" data-suppress-sticky-cta="" aria-labelledby="ks-title" data-cabinet-design={code} data-cabinet-label={summary} data-run={run}>
+ return <section id="planning" className="ks" aria-labelledby="ks-title" data-cabinet-design={code} data-cabinet-label={summary} data-run={run}>
   <div id="project-planner"><div id="finishes"><div id="door-preview"/></div></div>
   <header className="ks-heading">
    <h2 id="ks-title">Cabinet <em>Design Studio</em></h2>
    <p>Start with a door style. See how your choices look together, then save up to three designs.</p>
   </header>
+  {/* Keep the mobile action bar on the hero. Only the interactive area takes over the bottom edge. */}
+  <div data-family-bar-yield="" data-suppress-sticky-cta="">
   <div className="ks-grid" id="studio" ref={stage}>
    <div className="ks-visual">
     <div className="ks-photo" data-view={view}>
@@ -230,6 +232,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
     <a href="/instant-estimate">All cabinet projects</a>
    </div>
   </details>
+  </div>
  </section>
 }
 function viewportSmall(){return window.matchMedia('(max-width: 850px)').matches}
