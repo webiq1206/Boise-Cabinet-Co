@@ -72,10 +72,14 @@ function entryFragment(brand: string, project: string | null) {
   }
   if (!designs || designs.length > 650) return "";
   const looks = designs.split("|");
-  const allowed = /^[a-z0-9-]{1,112}~(?:slab|three-piece|modern-shaker|thin-shaker|alpha-shaker|beta-shaker)~(?:Brass|Nickel|Black)?~(?:Quartz|Granite|Butcher block|Laminate)?(?:~[a-z0-9-]{1,112}~(?:bar|cup|knob)~(?:standard|drawer|coffee|pantry)(?:~[A-Za-z]{0,10}(?:~d?f?i?h?m?c?s?)?)?)?$/;
+  const allowed = /^[a-z0-9-]{1,112}~(?:slab|three-piece|modern-shaker|thin-shaker|alpha-shaker|beta-shaker)~(?:Brass|Nickel|Black)?~(?:Quartz|Granite|Butcher block|Laminate)?(?:~[a-z0-9-]{1,112}~(?:bar|cup|knob|knob\.bar|bar\.(?:knob|cup)|(?:bar|knob)\.none|none\.(?:bar|knob|cup))~(?:standard|drawer|coffee|pantry)(?:\.(?:drawer|coffee|pantry)){0,3}(?:~[A-Za-z]{0,10}(?:~d?f?i?h?m?c?s?)?)?)?$/;
   if (looks.length > 3 || !looks.every(look => {
     if (!allowed.test(look)) return false;
     const fields=look.split("~");
+    if (fields.length>=7) {
+      const keys = fields[6].split(".");
+      if (["standard","coffee","drawer","pantry"].filter(k=>keys.includes(k)).join(".") !== fields[6]) return false;
+    }
     if (fields.length<=7) return true;
     if (fields.length===9 && !fields[8]) return false;
     // Keep the frame standalone. Only public design names may cross origins.

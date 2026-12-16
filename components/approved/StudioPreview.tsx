@@ -1,5 +1,5 @@
 import {useId} from 'react';
-import {counterColors} from '@/shared/cabinetHandoff';
+import {counterColors, fittings} from '@/shared/cabinetHandoff';
 import type { HomePickerFinish } from '@/components/approved/HomeDoorPicker';
 import type { DrawnDoorStyle } from '@/shared/doorVisualizerModel';
 
@@ -26,10 +26,11 @@ export function StudioPreview({look,wall,island,zoom=false,paired=false}:{look:L
  // Measurements are local to each door or drawer, before the SVG is scaled.
  // The ends of the pull and its mounting posts must both fit inside the face.
  function pull(w:number,h:number,side:number,base:boolean){
-  if(open.includes('h'))return null;
   const door=side!==0;
-  const knob=look.handle==='knob'||(door&&look.handle==='cup');
-  const cup=!door&&look.handle==='cup';
+  const fitting=fittings[look.handle][door?0:1];
+  if(open.includes('h')||!fitting)return null;
+  const knob=fitting==='knob';
+  const cup=fitting==='cup';
   const large=zoom&&door;
   const fridge=door&&!zoom&&h===197;
   const lower=side>2;
@@ -64,7 +65,7 @@ export function StudioPreview({look,wall,island,zoom=false,paired=false}:{look:L
     {pull(w,h,side,base)}
    </g>
  }
- return <svg className="ks-room" viewBox={zoom?(paired?'0 0 1020 600':'0 0 750 600'):'0 0 1200 628'} role="img" aria-label={[(zoom?'Door':'Kitchen'),!open.includes('f')&&wall.name,!open.includes('d')&&look.profile,(!zoom||paired)&&!open.includes('i')&&island.name+' island',!open.includes('h')&&[!open.includes('m')&&look.hardware,look.handle==='cup'?'drawer cups with door knobs':look.handle==='bar'?'bar pulls':'knobs'].filter(Boolean).join(' '),(!zoom||paired)&&!open.includes('c')&&[look.tone,look.counter,'countertop'].filter(Boolean).join(' ')].filter(Boolean).join(', ')}>
+ return <svg className="ks-room" viewBox={zoom?(paired?'0 0 1020 600':'0 0 750 600'):'0 0 1200 628'} role="img" aria-label={[(zoom?'Door':'Kitchen'),!open.includes('f')&&wall.name,!open.includes('d')&&look.profile,(!zoom||paired)&&!open.includes('i')&&island.name+' island',!open.includes('h')&&[!open.includes('m')&&look.hardware,fittings[look.handle][2]].filter(Boolean).join(' '),(!zoom||paired)&&!open.includes('c')&&[look.tone,look.counter,'countertop'].filter(Boolean).join(' ')].filter(Boolean).join(', ')}>
   <defs>
    {[wall,island,wall,island].map((sample,k)=><pattern key={k} id={id+['wall','island','crossWall','crossIsland'][k]} width="580" height="580" overflow="hidden" patternUnits="userSpaceOnUse" patternTransform={k>1?'rotate(90)':undefined}>
      <image href={sample.imageUrl} x="-190" y="-190" width="960" height="960" preserveAspectRatio="none"/>

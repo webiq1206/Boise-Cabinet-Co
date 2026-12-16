@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { VisualizerStyle } from '@/shared/doorVisualizerModel';
 import type { HomePickerFinish } from '@/components/approved/HomeDoorPicker';
-import { encodeDoors, doorLink, pulls, surfaces, counterColors, validColor, openFields } from '@/shared/cabinetHandoff';
+import { encodeDoors, doorLink, pulls, surfaces, counterColors, validColor, openFields, storageKeys, storageOrder, storageLabel, fittings } from '@/shared/cabinetHandoff';
 import { StudioPreview, type Look, handles, inside, swatch } from './StudioPreview';
 
 import { Expand, X, Undo2, RotateCcw, Check } from 'lucide-react';
@@ -21,11 +21,11 @@ const savedKey='cabinet-comparisons-v1', draftKey='boise-design-v1';
 const groups=['Door style','Finish','Island','Hardware','Countertop','Storage'];
 const views=['Full kitchen','Door close-up','Interior details'];
 const lengths=[['','Choose in estimate'],['small','About 14 ft'],['medium','About 20 ft'],['large','About 26 ft']];
-const initial:Look={slug:'matte-snow-white',profile:'modern-shaker',hardware:'Black',counter:'Quartz',island:'woodgrain-canyon-oak',handle:'bar',interior:'standard'};
+const initial:Look={slug:'matte-snow-white',profile:'modern-shaker',hardware:'Black',counter:'Quartz',island:'woodgrain-canyon-oak',handle:'bar',interior:'standard',open:'s'};
 const one=(x:Look)=>encodeDoors([x]);
 const chosen=(x:Look,field:string)=>!x.open?.includes(field);
 const handleLabel=(x:Look)=>{
- const label=handles.find(a=>a[0]===x.handle)![1];
+ const label=fittings[x.handle][2];
  return chosen(x,'m')?x.hardware+' '+label.toLowerCase():label;
 };
 
@@ -55,14 +55,33 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
  }
  const island=(x:Look)=>bySlug(x.island==='match'?x.slug:x.island);
  const style=(x:Look)=>styles.find(s=>s.slug===x.profile)!.name;
- const interior=(x:Look)=>inside.find(a=>a[0]===x.interior)!;
+ const [previewKey,showFeature]=useState('');
+ const storage=chosen(look,'s')?storageKeys(look.interior):[];
+ const focus=storage.find(k=>k===previewKey)??storage.at(-1)??'standard';
+ const detail=inside.find(a=>a[0]===focus)!;
+ const hardware=chosen(look,'h')?fittings[look.handle]:['',''];
+ function toggleFeature(key:string){
+  const remove=storage.some(k=>k===key);
+  const next=storageOrder.filter(k=>k===key?!remove:storage.includes(k));
+  showFeature(remove?(next.at(-1)??''):key);
+  if(!next.length)return clear('s');
+  see(2);
+  change({interior:next.join('.'),open:flags('','s')});
+ }
+ function fit(area:number,value:string){
+  const pair=hardware.slice(0,2);
+  pair[area]=pair[area]===value?'':value;
+  if(!pair.some(Boolean))return clear('h');
+  const handle=Object.keys(fittings).find(k=>pair[0]===fittings[k][0]&&pair[1]===fittings[k][1]);
+  if(handle)change({handle,open:flags('','h')});
+ }
  const describe=(x:Look)=>[
   chosen(x,'d')&&style(x),
   chosen(x,'f')&&sampleName(bySlug(x.slug))+' ('+bySlug(x.slug).family+')',
   chosen(x,'i')&&(x.island==='match'?'matching island':sampleName(island(x))+' island ('+island(x).family+')'),
-  chosen(x,'h')&&handleLabel(x),
+  chosen(x,'h')?handleLabel(x):chosen(x,'m')&&x.hardware+' finish',
   chosen(x,'c')&&[x.tone,x.counter,'counter'].filter(Boolean).join(' '),
-  chosen(x,'s')&&interior(x)[1], x.open&&'Remaining details undecided'
+  chosen(x,'s')&&storageLabel(x.interior), x.open&&'Remaining details undecided'
  ].filter(Boolean).join(' · ');
  const selected=(field:string)=>chosen(look,field);
  function flags(add:string,remove=''){
@@ -71,16 +90,16 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
  function clear(field:string){
    const reset:Partial<Look>=field==='d'?{profile:'slab'}:
     field==='f'?{slug:look.profile==='three-piece'?finishes.find(f=>f.styles.includes('three-piece'))!.slug:initial.slug}:
-    field==='i'?{island:'match'}:field==='h'?{handle:'bar',hardware:'Nickel'}:
+    field==='i'?{island:'match'}:field==='h'?{handle:'bar'}:
     field==='m'?{hardware:'Nickel'}:field==='c'?{counter:initial.counter,tone:undefined}:{interior:'standard'};
-   change({...reset,open:flags(field==='h'?'hm':field)},'Selection cleared.');
+   change({...reset,open:flags(field)},'Selection cleared.');
    if(field==='s')see(0);
  }
  function pick(field:string,active:boolean,patch:Partial<Look>){
   if(active && selected(field))clear(field);
-  else change({...patch,open:flags('',field==='m'?'hm':field)});
+  else change({...patch,open:flags('',field)});
  }
- const current=bySlug(look.slug),other=island(look),detail=interior(look);
+ const current=bySlug(look.slug),other=island(look);
  const target=tab===2?other:current,code=one(look);
  const summary=describe(look)+(run?' · '+lengths.find(a=>a[0]===run)![1]+' base cabinets':'');
  const displayed=finishes.filter(f=>f.styles.includes(look.profile)&&(!family||family===f.family)&&f.name.toLowerCase().includes(query.trim().toLowerCase()));
@@ -94,7 +113,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
     tabs.scrollLeft+=button.getBoundingClientRect().left-tabs.getBoundingClientRect().left-(tabs.clientWidth-button.offsetWidth)/2;
   }
   resetFilter();note('');showManual('');showLink('');
-  if(i===5)see(selected('s')?2:0);
+  if(i===5)see(2);
   else if(i===3)see(1);
   else if(view===2||i===2||i===4)see(0);
  }
@@ -114,6 +133,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
  }
  useEffect(()=>{
   function normalize(x:Partial<Look>):Look|null{
+   if(x?.open!=null&&typeof x.open!=='string')return null;
    const next={slug:x?.slug,profile:x?.profile,hardware:x?.hardware||'Brass',counter:x?.counter||'Quartz',handle:x?.handle||'bar',island:x?.island||'match',interior:x?.interior||'standard',tone:x?.tone||undefined,open:x?.open||''} as Look;
    return bySlug(next.slug)?.styles.includes(next.profile)&&island(next)?.styles.includes(next.profile)&&one(next)?next:null;
   }
@@ -146,7 +166,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
      }catch{}
     }
     if(next && (one(next)===shared||shared.split('~').length===4)){
-     set(next);size(length);historyOf([]);panel(0);see(0);show(false);showLink('');note(params.has('catalog')?'Catalog selection applied.':'Shared design opened.');focusPreview();
+     set(next);showFeature('');size(length);historyOf([]);panel(0);see(0);show(false);showLink('');note(params.has('catalog')?'Catalog selection applied.':'Shared design opened.');focusPreview();
     }else note('This design link is unavailable. Choose a finish below.');
    }else if(['#door-preview','#finishes','#planning','#project-planner','#studio'].includes(hash)){
     if(hash==='#finishes'){choose(1);see(0)}
@@ -203,7 +223,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
  const catalog='/catalog/door-visualizer?finish='+look.slug+'&style='+look.profile+'&pulls='+look.hardware+'&counter='+encodeURIComponent(look.counter)+(look.tone?'&tone='+look.tone:'')+'#door-board';
  const labels=[selected('d')?style(look):'Choose a door',selected('f')?sampleName(current):'Choose a finish',
   !selected('i')?'Choose an island finish':look.island==='match'?'Matches cabinets':sampleName(other),
-  selected('h')?handleLabel(look):'Choose hardware',selected('c')?[look.tone,look.counter].filter(Boolean).join(' '):'Choose a material',selected('s')?detail[1]:'Choose storage'];
+  selected('m')?look.hardware+' finish':selected('h')?'Choose a finish':'Choose hardware',selected('c')?[look.tone,look.counter].filter(Boolean).join(' '):'Choose a material',storage.length?storage.length+' selected':'Select all that apply'];
  const preview=()=>view===2?<img src={detail[2]} alt={detail[1]+' interior example'}/>:
   <StudioPreview wall={current} island={other} look={look} zoom={view===1} paired={tab===3||tab===4}/>;
  function viewBar(full:boolean){
@@ -229,7 +249,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
    <div className="ks-visual">
     {viewBar(false)}
     <div className="ks-photo" data-view={view}>{preview()}</div>
-    <p className="ks-caption">{view===2?detail[3]:tab===3&&look.handle==='cup'?'Cup pulls on drawers. Matching knobs on doors.':tab===4?'Counter colors are illustrative. Confirm the finish with a physical sample.':'Colors vary by screen and lighting. Confirm finishes with physical samples.'}</p>
+    <p className="ks-caption">{view===2?detail[1]+' · '+detail[3]:tab===3?'Choose hardware for doors and drawers separately.':tab===4?'Counter colors are illustrative. Confirm the finish with a physical sample.':'Colors vary by screen and lighting. Confirm finishes with physical samples.'}</p>
     <dialog ref={enlarged} className="ks-enlarged" aria-label="Enlarged design" onClose={()=>showLarge(false)}>
      {large&&<>{viewBar(true)}
       <div className="ks-lens" ref={lens} tabIndex={0} role="region" aria-label="Design preview" data-zoom={magnified}>
@@ -254,8 +274,8 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
     </div>
     <div className="ks-tools">
      <strong aria-live="polite">{labels[tab]}</strong>
-     <button type="button" disabled={!undo.length} onClick={()=>{set(undo[0]);historyOf(undo.slice(1));resetFilter();note('');showLink('');showManual('')}}><Undo2 size={16} aria-hidden="true"/>Undo</button>
-     <button type="button" onClick={()=>{choose(0);see(0);change({...initial,tone:undefined,open:''},'Original look restored. Measurements and saved designs are unchanged.')}}><RotateCcw size={15} aria-hidden="true"/>Reset</button>
+     <button type="button" disabled={!undo.length} onClick={()=>{set(undo[0]);showFeature('');if(tab===5)see(chosen(undo[0],'s')?2:0);historyOf(undo.slice(1));resetFilter();note('');showLink('');showManual('')}}><Undo2 size={16} aria-hidden="true"/>Undo</button>
+     <button type="button" onClick={()=>{choose(0);see(0);showFeature('');change({...initial,tone:undefined},'Original look restored. Measurements and saved designs are unchanged.')}}><RotateCcw size={15} aria-hidden="true"/>Reset</button>
     </div>
     <div className="ks-options" data-choice={tab} key={tab} role="group" aria-label={groups[tab]}>
     {tab===0&&<div className="ks-styles">{styles.map(s=><button key={s.slug} type="button" aria-pressed={selected('d')&&s.slug===look.profile} onClick={()=>profile(s)}>
@@ -274,13 +294,16 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
      {!displayed.length&&<button type="button" onClick={resetFilter}>No matches. Clear filters</button>}
     </>}
     {tab===3&&<>
-     <div className="ks-row ks-handle" role="group" aria-label="Hardware type">{handles.map(([value,label])=>
-      <button key={value} type="button" aria-pressed={selected('h')&&look.handle===value} onClick={()=>pick('h',look.handle===value,{handle:value})}>
-       <svg viewBox="0 0 72 24" width="61" height="23" aria-hidden="true" fill={selected('m')?swatch[look.hardware]:'#a29f94'} stroke="#241f1b80" strokeWidth=".9">
-        {value==='knob'?<circle cx="36" cy="12" r="8"/>:value==='cup'?<path d="M13 18Q13 4 36 4T59 18Z"/>:<path d="M14 13v4h5v-4h34v4h5v-4h6V8H8v5z"/>}
-       </svg>{label}
-      </button>)}</div>
-     <div className="ks-row ks-metal" role="group" aria-label="Hardware finish">{pulls.map(s=><button type="button" key={s} aria-pressed={selected('m')&&look.hardware===s} onClick={()=>pick('m',look.hardware===s,{hardware:s})}><i style={{backgroundColor:swatch[s]}}/>{s}</button>)}</div></>}
+     {['Doors','Drawers'].map((part,area)=><div key={part} className="ks-fittings" role="group" aria-label={part+' hardware'}>
+      <span>{part}</span>
+      {handles.slice(0,area?3:2).map(([value,label])=>
+       <button key={value} type="button" aria-pressed={hardware[area]===value} onClick={()=>fit(area,value)}>
+        <svg viewBox="0 0 72 24" width="44" height="16" aria-hidden="true" fill={selected('m')?swatch[look.hardware]:'#a29f94'} stroke="#241f1b80" strokeWidth=".9">
+         {value==='knob'?<circle cx="36" cy="12" r="8"/>:value==='cup'?<path d="M13 18Q13 4 36 4T59 18Z"/>:<path d="M14 13v4h5v-4h34v4h5v-4h6V8H8v5z"/>}
+        </svg>{label}
+       </button>)}
+     </div>)}
+     <div className="ks-row ks-metal" role="group" aria-label="Hardware finish">{pulls.map(s=><button type="button" key={s} aria-pressed={selected('m')&&look.hardware===s} onClick={()=>pick('m',look.hardware===s,{hardware:s})}><i style={{backgroundColor:swatch[s]}}>{selected('m')&&look.hardware===s&&<Check size={16} aria-hidden="true"/>}</i>{s}</button>)}</div></>}
     {tab===4&&<>
      <div className="ks-material" role="group" aria-label="Countertop material">{surfaces.map(s=>
       <button key={s} type="button" aria-pressed={selected('c')&&look.counter===s} onClick={()=>pick('c',look.counter===s,{counter:s,tone:undefined})}>{s}</button>)}</div>
@@ -289,7 +312,10 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
        <i data-material={look.counter} style={{backgroundColor:color}}>{look.tone===name&&<Check size={15} strokeWidth={3} aria-hidden="true"/>}</i>{name}
       </button>)}</div>:<p>Choose a material to see its colors.</p>}
     </>}
-    {tab===5&&<div className="ks-row">{inside.map(([key,label,src])=><button key={key} type="button" aria-pressed={selected('s')&&look.interior===key} onClick={()=>{see(2);pick('s',look.interior===key,{interior:key})}}><img alt="" loading="lazy" src={src}/>{label}</button>)}</div>}
+    {tab===5&&<div className="ks-row ks-storage">{inside.map(([key,label,src])=>
+      <button key={key} type="button" aria-pressed={storage.some(k=>k===key)} onClick={()=>toggleFeature(key)}>
+       <img alt="" loading="lazy" src={src}/><span aria-hidden="true"><Check size={16} strokeWidth={3}/></span>{label}
+      </button>)}</div>}
     </div>
     <div className="ks-actions">
      <a className="ks-estimate" href={estimate}>Get my instant estimate</a>
@@ -310,7 +336,7 @@ export function CabinetStudio({finishes,styles}:{finishes:readonly HomePickerFin
    <div className="ks-columns">{saved.map((x,i)=><article key={one(x)}>
     <StudioPreview look={x} wall={bySlug(x.slug)} island={island(x)}/>
     <p>{describe(x)}</p>
-    <button type="button" onClick={()=>{choose(0);see(0);change({...x,tone:x.tone,open:x.open});focusPreview()}}>Edit design {i+1}</button>
+    <button type="button" onClick={()=>{choose(0);see(0);showFeature('');change({...x,tone:x.tone,open:x.open});focusPreview()}}>Edit design {i+1}</button>
     <button type="button" aria-label={'Remove design '+(i+1)} onClick={()=>persist(saved.filter((_,n)=>n!==i))}>Remove</button>
    </article>)}</div>
    <div className="ks-links">
