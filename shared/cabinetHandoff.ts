@@ -42,6 +42,34 @@ export function validColor(material:string, tone:unknown):tone is string {
 }
 // Open fields, in order: door, finish, island, handle, metal, counter, storage.
 export const openFields="dfihmcs";
+// Codes stay in the original fields. One feature still uses its original ID.
+// The fixed order keeps equivalent designs identical for comparisons.
+export const storageNames = {
+  standard: "Standard shelving", coffee: "Coffee station",
+  drawer: "Drawer organizer", pantry: "Pull-out pantry",
+};
+export const storageOrder = Object.keys(storageNames) as (keyof typeof storageNames)[];
+export function storageKeys(value: string) {
+  const keys = typeof value === "string" ? value.split(".") : [];
+  const valid = storageOrder.filter(key => keys.includes(key));
+  return valid.join(".") === value ? valid : [];
+}
+export const storageLabel = (value: string) => storageKeys(value).map(key => storageNames[key]).join(", ");
+
+// [doors, drawers, description]. Legacy cup designs have matching door knobs.
+export const fittings: Record<string, readonly [string, string, string]> = {
+  bar: ["bar","bar","bar pulls"],
+  knob: ["knob","knob","knobs"],
+  cup: ["knob","cup","cup pulls on drawers and knobs on doors"],
+  "knob.bar": ["knob","bar","knobs on doors and bar pulls on drawers"],
+  "bar.knob": ["bar","knob","bar pulls on doors and knobs on drawers"],
+  "bar.cup": ["bar","cup","bar pulls on doors and cup pulls on drawers"],
+  "bar.none": ["bar","","bar pulls on doors"],
+  "knob.none": ["knob","","knobs on doors"],
+  "none.knob": ["","knob","knobs on drawers"],
+  "none.bar": ["","bar","bar pulls on drawers"],
+  "none.cup": ["","cup","cup pulls on drawers"],
+};
 export type PickedDoor = {slug:string; profile:string; hardware?:string; counter?:string;island?:string;handle?:string;interior?:string;tone?:string;open?:string};
 export function encodeDoors(items: PickedDoor[]) {
   return Array.from(new Set(items.slice(0,3).flatMap(({slug,profile,hardware="",counter="",island,handle,interior,tone,open}) => {
@@ -49,8 +77,8 @@ export function encodeDoors(items: PickedDoor[]) {
     if((hardware && !pulls.includes(hardware)) || (counter && !surfaces.includes(counter)))return [];
     const parts=[slug,profile,hardware,counter];
     if(island || handle || interior) {
-      if(!island || !/^[a-z0-9-]{1,112}$/.test(island) || !handle || !["bar","cup","knob"].includes(handle) ||
-         !interior || !["standard","coffee","drawer","pantry"].includes(interior) || !hardware || !counter) return [];
+      if(!island || !/^[a-z0-9-]{1,112}$/.test(island) || typeof handle !== "string" || !Object.hasOwn(fittings,handle) ||
+         !interior || !storageKeys(interior).length || !hardware || !counter) return [];
       parts.push(island,handle,interior);
       if (open && (typeof open!=="string" || !/^d?f?i?h?m?c?s?$/.test(open))) return [];
       if (tone && (!validColor(counter,tone) || open?.includes("c"))) return [];

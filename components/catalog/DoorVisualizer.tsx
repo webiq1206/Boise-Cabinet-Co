@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Check, Link2, Search } from "lucide-react";
-import { encodeDoors, doorLink, pulls, surfaces, counterColors, validColor } from "@/shared/cabinetHandoff";
+import { encodeDoors, doorLink, pulls, surfaces, counterColors, validColor, fittings, storageLabel } from "@/shared/cabinetHandoff";
 import { DoorFront } from "@/components/catalog/DoorFront";
 import { familyButtonClass } from "@/components/family/Button";
 import { localAlt } from "@/shared/localAlt";
@@ -158,8 +158,9 @@ export function DoorVisualizer({
       const line="Please confirm sample availability for "+picks.map(p=>[
         !p.open?.includes("f")&&finishes.find(f=>f.slug===p.slug)?.name,
         !p.open?.includes("d")&&p.profile,
-        !p.open?.includes("h")&&[!p.open?.includes("m")&&p.hardware,p.handle==="cup"?"cup pulls":p.handle==="knob"?"knobs":"pulls"].filter(Boolean).join(" "),
+        p.open?.includes("h")?(!p.open?.includes("m")&&p.hardware+" finish"):[!p.open?.includes("m")&&p.hardware,p.handle?fittings[p.handle][2]:"pulls"].filter(Boolean).join(" "),
         !p.open?.includes("c")&&[p.tone,p.counter].filter(Boolean).join(" "),
+        !p.open?.includes("s")&&p.interior&&storageLabel(p.interior),
         !p.open?.includes("i")&&p.island&&p.island!=="match"&&"island in "+p.island
       ].filter(Boolean).join(", ")).join(" / ")+".";
       const text=String(draft.project||"");
@@ -382,6 +383,8 @@ export function DoorVisualizer({
                <DoorFront profile={p.profile} style={{"--fp-tex":'url("'+f.imageUrl+'")',width:"100%",height:"100%"} as CSSProperties}/>
                </div>
                <div><b>{f.name}</b><br/>{styles.find(x=>x.slug===p.profile)?.name}<br/>{p.open?.includes("m")?"":p.hardware}{!p.open?.includes("c")&&" · "+[p.tone,p.counter].filter(Boolean).join(" ")}
+               {p.handle&&!p.open?.includes("h")&&<><br/>{fittings[p.handle][2]}</>}
+               {p.interior&&!p.open?.includes("s")&&<><br/>{storageLabel(p.interior)}</>}
                {p.island&&<><br/><a className="dv-link" href={"/#studio="+encodeURIComponent(encodeDoors([p]))}>Review full design</a></>}</div>
                <button className="dv-link" type="button" aria-label={"Remove design "+(i+1)} onClick={()=>{showBoard(false);keep(picks.filter((_,j)=>j!==i))}}>Remove</button>
               </div>})}</div>
