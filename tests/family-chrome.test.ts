@@ -107,10 +107,14 @@ test('footer links written out in the config match their sources', () => {
     .map((hub) => guidePath(hub.pillarSlug));
   assert.deepEqual(FOOTER_PILLAR_GUIDES.map((link) => link.href), pillars);
   const guides = new Set(GUIDE_PAGES.map((guide) => `/guides/${guide.slug}`));
+  // The shared planner uses its own title and must open the Cabinet section.
+  const planner = 'https://p5homeco.com/my-project#team=3';
+  const links = FAMILY_BRAND.footer.groups.flatMap((group) => group.links);
+  assert.deepEqual(links.filter((link) => link.href === planner).map((link) => link.label), ['My Project']);
   for (const group of FAMILY_BRAND.footer.groups) {
     for (const link of group.links) {
       if (link.href.startsWith('/guides/')) assert.ok(guides.has(link.href), link.href);
-      assert.ok(sentenceCase(link.label), link.label);
+      if (link.href !== planner) assert.ok(sentenceCase(link.label), link.label);
     }
   }
   assert.ok(guides.has(FAMILY_BRAND.footer.areas.href), FAMILY_BRAND.footer.areas.href);
