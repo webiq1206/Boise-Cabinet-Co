@@ -256,7 +256,7 @@ export default function KitchenCabinetsPage() {
           {/* Tap to open, one at a time; native details, so every answer stays in the HTML. */}
           <div className="lx-faq">
             {FAQS.map((faq, index) => (
-              <details key={faq.question} name="kitchen-landing-faq" open={index === 0}>
+              <details key={faq.question} name="kitchen-landing-faq">
                 <summary>
                   <h3 className="text-xl font-medium text-foreground">{faq.question}</h3>
                 </summary>

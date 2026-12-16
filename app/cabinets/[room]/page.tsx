@@ -462,7 +462,7 @@ export default async function RoomCabinetPage(props: { params: Promise<{ room: s
           <div key={section.heading}>
             <Section divider>
               <div className="ed-shell max-w-3xl">
-                <details className="room-notes" open={index === 0}>
+                <details className="room-notes">
                   <summary><h2 className="ed-h2-sm">{section.heading}</h2></summary>
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph} className="mt-4 text-base leading-relaxed text-foreground/90">

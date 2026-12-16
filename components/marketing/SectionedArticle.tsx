@@ -9,14 +9,11 @@ import { HtmlWithCatalogEmbeds } from '@/components/catalog/HtmlWithCatalogEmbed
 
 interface SectionedArticleProps {
   html: string;
-  /** How many sections stay expanded by default (long articles). */
-  defaultOpenCount?: number;
   testId?: string;
 }
 
 export function SectionedArticle({
   html,
-  defaultOpenCount = 0,
   testId = 'article-content',
 }: SectionedArticleProps) {
   // A focusable region makes wide comparisons usable with keyboard and touch.
@@ -38,9 +35,6 @@ export function SectionedArticle({
     <article className="prose-measure space-y-0 reading-topics" data-testid={testId}>
       <ExpandDetailsOnAnchor />
       {sections.map((section, index) => {
-        const isOpen = index < defaultOpenCount ||
-          /\b(safety|warnings?|hazards?|emergenc(?:y|ies)|when to stop|before you start)\b/i.test(section.headingText);
-
         if (!section.headingHtml) {
           return (
             <HtmlWithCatalogEmbeds
@@ -55,7 +49,6 @@ export function SectionedArticle({
           <details
             key={`section-${index}`}
             className="guide-section-details group border-b border-border"
-            open={isOpen}
           >
             <summary className="guide-section-summary cursor-pointer list-none py-5 md:py-6 [&::-webkit-details-marker]:hidden">
               <div
