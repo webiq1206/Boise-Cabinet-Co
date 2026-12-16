@@ -35,7 +35,7 @@ export function FaqSplit({
       </div>
       <div className="lx-faq">
         {faqs.map((faq, index) => (
-          <details key={faq.question} name={name} open={index === 0}>
+          <details key={faq.question} name={name}>
             <summary>
               <h3 className="ed-h4">{faq.question}</h3>
             </summary>
