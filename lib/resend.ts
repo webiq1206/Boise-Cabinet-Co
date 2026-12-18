@@ -1,3 +1,4 @@
+import { phoneHref } from "./p5/phoneHref";
 /**
  * @deprecated Legacy quote-form email helpers. New flows use `@/server/resend`
  * and `@/server/services/emailLayout`. Kept for the legacy `/api/quotes` pipeline only.
@@ -207,6 +208,7 @@ export async function sendAdminNotificationEmail(data: {
   ).join('');
 
   const html = wrapEmailHtml({
+    contact: {phone:data.customerPhone, email:data.customerEmail},
     title: 'New Quote Request!',
     subtitle: `${escapeHtml(data.customerName)}, ${escapeHtml(data.city)}`,
     tagline: 'Admin Notifications',
@@ -219,7 +221,7 @@ export async function sendAdminNotificationEmail(data: {
         <table class="info-table">
           <tr><td class="label">Name:</td><td class="value">${escapeHtml(data.customerName)}</td></tr>
           <tr><td class="label">Email:</td><td class="value"><a href="mailto:${escapeHtml(data.customerEmail)}">${escapeHtml(data.customerEmail)}</a></td></tr>
-          <tr><td class="label">Phone:</td><td class="value"><a href="${SITE_CONFIG.phoneHref}">${escapeHtml(data.customerPhone)}</a></td></tr>
+          <tr><td class="label">Phone:</td><td class="value">${phoneHref(data.customerPhone) ? `<a href="${phoneHref(data.customerPhone)}">${escapeHtml(data.customerPhone)}</a>` : escapeHtml(data.customerPhone)}</td></tr>
           <tr><td class="label">Address:</td><td class="value">${escapeHtml(data.address)}, ${escapeHtml(data.city)}, Idaho</td></tr>
           ${data.propertySize ? `<tr><td class="label">Property Size:</td><td class="value">${data.propertySize.toLocaleString()} sq ft</td></tr>` : ''}
         </table>

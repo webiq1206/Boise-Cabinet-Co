@@ -1,3 +1,5 @@
+import { ESTIMATOR_BRAND as brand } from "../../lib/p5/brand";
+import { contactActions, mobileMailStyles } from "../../lib/p5/mailDesign";
 import { SITE_CONFIG } from "@/shared/siteConfig";
 
 export { decoratePreliminaryEstimateEmail } from "./leadConfirmationEmail";
@@ -19,7 +21,7 @@ export { decoratePreliminaryEstimateEmail } from "./leadConfirmationEmail";
  */
 export const EMAIL_BRAND = {
   charcoal: "#EDEAE4", // primary text (light-on-dark)
-  charcoalLight: "#9AA098", // mist / muted text
+  charcoalLight: "#bbbdb8", // mist / muted text
   sage: "#7AAAAA", // decorative accent (brand teal); key name kept for compat
   canvas: "#383837", // body ground (darkest)
   white: "#383837", // card / content surface
@@ -66,12 +68,19 @@ export function buildTextLogo(): string {
   // Gmail and Outlook strip inline/linked SVG.
   return `
     <div style="margin-bottom: 20px;">
-      <img src="https://boisecabinet.co/images/brc-logo-reverse.png" alt="Boise Cabinet Co" width="220" style="display:block; margin:0 auto; width:220px; max-width:220px; height:auto; border:0; outline:none; text-decoration:none;" />
+      <img src="https://boisecabinet.co/brand/png/wordmark/dark/boise-cabinet-co-wordmark-bone-accent-1200w.png" alt="Boise Cabinet Co" width="220" style="display:block; margin:0 auto; width:220px; max-width:100%; height:auto; border:0; outline:none; text-decoration:none;" />
     </div>
   `;
 }
 
+/** The lead's details live above the message. Company contact links stay in the footer. */
+export function leadActions(contact: Parameters<typeof contactActions>[0], replySubject = "") {
+  const links = contactActions(contact, replySubject);
+  return links ? `<div style="padding:1px 12px;background:#fbfaf6;border-top:4px solid ${brand.accent};margin:0 0 22px">${links}</div>` : "";
+}
+
 export const emailStyles = `
+  ${mobileMailStyles}
   body {
     margin: 0;
     padding: 0;
@@ -210,15 +219,35 @@ export const emailStyles = `
     font-weight: 600;
     margin: 5px 0;
   }
+  .email-wrapper { width:100%; max-width:600px; border-top:5px solid ${brand.accent}; }
+  .header { border-bottom:1px solid #696966!important; }
+  .header h1 { font:normal 28px/1.22 Georgia,serif!important; }
+  .header p { font-size:16px!important; color:#e7e4dd!important; }
+  .content, .info-table { font:16px/1.55 Arial,Helvetica,sans-serif; overflow-wrap:anywhere; }
+  .info-table td { border-color:#696966; vertical-align:top; }
+  .cta-button { box-sizing:border-box; min-height:46px; line-height:1.4; max-width:100%; }
+  .footer { border-top:1px solid #696966!important; }
+  .footer-contact a { display:inline-block; line-height:24px; padding:9px 0; }
+  @media only screen and (max-width:600px) {
+    .header, .content, .footer { padding:22px 16px!important; }
+    .header h1 { font-size:25px!important; }
+    .content p, .content td { font-size:15px!important; }
+    .info-table .label { width:34%; padding-right:8px; }
+    .highlight-box { padding:14px; }
+    .cta-button { display:block!important; padding:14px 10px!important; }
+    .footer-contact { margin:0!important; font-size:14px!important; }
+    .footer-contact a { padding:10px 0; }
+  }
 `;
 
 export function buildEmailFooter(tagline = "Custom Cabinetry"): string {
   return `
-    <div class="footer">
+    <div class="footer" style="padding:24px;text-align:center">
       ${buildTextLogo()}
       <p class="footer-tagline">${escapeHtml(tagline)}</p>
       <p class="footer-contact">${escapeHtml(`${SITE_CONFIG.address.city}, ${SITE_CONFIG.address.state} ${SITE_CONFIG.address.postalCode} · ${SITE_CONFIG.serviceAreaLabel}`)}</p>
       <p class="footer-contact">Phone: <a href="${SITE_CONFIG.phoneHref}">${escapeHtml(SITE_CONFIG.phone)}</a></p>
+      <p class="footer-contact">Text: <a href="${SITE_CONFIG.phoneHref.replace("tel:", "sms:")}">${escapeHtml(SITE_CONFIG.phone)}</a></p>
       <p class="footer-contact">Email: <a href="mailto:${escapeHtml(SITE_CONFIG.email)}">${escapeHtml(SITE_CONFIG.email)}</a></p>
       <p class="footer-contact">Web: <a href="${SITE_BASE_URL}">${escapeHtml(SITE_BASE_URL.replace(/^https?:\/\//, ""))}</a></p>
     </div>
@@ -230,6 +259,8 @@ export function wrapEmailHtml(options: {
   subtitle?: string;
   tagline?: string;
   content: string;
+  contact?: Parameters<typeof leadActions>[0];
+  replySubject?: string;
 }): string {
   const { title, subtitle, tagline = "Custom Cabinetry", content } = options;
   return `<!DOCTYPE html>
@@ -245,13 +276,14 @@ export function wrapEmailHtml(options: {
   </style>
 </head>
 <body style="background-color:${EMAIL_BRAND.canvas}; color:${EMAIL_BRAND.charcoal};">
-  <div class="email-wrapper">
-    <div class="header">
+  <div class="email-wrapper" style="max-width:600px;margin:0 auto;background:#383837;border-top:5px solid ${brand.accent};color:#fbfaf6">
+    <div class="header" style="padding:28px 22px;text-align:center">
       ${buildTextLogo()}
       <h1>${escapeHtml(title)}</h1>
       ${subtitle ? `<p>${escapeHtml(subtitle)}</p>` : ""}
     </div>
-    <div class="content">
+    <div class="content" style="padding:26px 28px">
+      ${options.contact ? leadActions(options.contact, options.replySubject) : ""}
       ${content}
     </div>
     ${buildEmailFooter(tagline)}

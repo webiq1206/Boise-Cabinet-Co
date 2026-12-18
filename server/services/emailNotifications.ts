@@ -5,6 +5,7 @@ import {
   SITE_BASE_URL,
   EMAIL_BRAND,
   emailStyles,
+  leadActions,
   escapeHtml,
   htmlToPlainText,
   buildTextLogo,
@@ -269,15 +270,16 @@ export async function sendLeadPurchasedNotification(leadData: {
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <style>${emailStyles}</style>
     </head>
-    <body>
-      <div class="email-wrapper">
-        <div class="header">
+    <body style="margin:0;background:#383837;color:#fbfaf6;font:16px/1.55 Arial,sans-serif">
+      <div class="email-wrapper" style="max-width:600px;margin:0 auto;background:#383837;color:#fbfaf6">
+        <div class="header" style="text-align:center;padding:26px 20px">
           ${buildTextLogo()}
           <h1>Lead Purchased</h1>
           <p>Transaction Notification</p>
         </div>
         
-        <div class="content">
+        <div class="content" style="padding:26px 28px">
+          ${leadActions(leadData)}
           <p class="greeting">Good news, a lead just sold on the marketplace.</p>
 
           <div class="section">
@@ -285,11 +287,11 @@ export async function sendLeadPurchasedNotification(leadData: {
             <table class="info-table">
               <tr>
                 <td class="label">Name:</td>
-                <td class="value">${purchaserData.name}</td>
+                <td class="value">${escapeHtml(purchaserData.name)}</td>
               </tr>
               <tr>
                 <td class="label">Email:</td>
-                <td class="value"><a href="mailto:${purchaserData.email}" style="color: ${EMAIL_BRAND.charcoal}; text-decoration: none;">${purchaserData.email}</a></td>
+                <td class="value"><a href="mailto:${escapeHtml(purchaserData.email)}" style="color: ${EMAIL_BRAND.charcoal}; text-decoration: none;">${escapeHtml(purchaserData.email)}</a></td>
               </tr>
             </table>
           </div>
@@ -298,33 +300,33 @@ export async function sendLeadPurchasedNotification(leadData: {
 
           <div class="section">
             <h2 class="section-title">Lead Information</h2>
-            <p><span class="badge">Lead ID: ${leadData.id}</span></p>
+            <p><span class="badge">Lead ID: ${escapeHtml(leadData.id)}</span></p>
             <table class="info-table">
               <tr>
                 <td class="label">Customer Name:</td>
-                <td class="value">${leadData.name}</td>
+                <td class="value">${escapeHtml(leadData.name)}</td>
               </tr>
               <tr>
                 <td class="label">Email:</td>
-                <td class="value">${leadData.email}</td>
+                <td class="value">${escapeHtml(leadData.email)}</td>
               </tr>
               <tr>
                 <td class="label">Phone:</td>
-                <td class="value">${leadData.phone}</td>
+                <td class="value">${escapeHtml(leadData.phone)}</td>
               </tr>
               <tr>
                 <td class="label">Service Area:</td>
-                <td class="value">${leadData.city}</td>
+                <td class="value">${escapeHtml(leadData.city)}</td>
               </tr>
               ${leadData.address ? `
               <tr>
                 <td class="label">Property Address:</td>
-                <td class="value">${leadData.address}</td>
+                <td class="value">${escapeHtml(leadData.address)}</td>
               </tr>
               ` : ''}
               <tr>
                 <td class="label">Service Type:</td>
-                <td class="value">${leadData.serviceType}</td>
+                <td class="value">${escapeHtml(leadData.serviceType)}</td>
               </tr>
               <tr>
                 <td class="label">Quote Value:</td>
@@ -375,48 +377,49 @@ export async function sendLeadPurchaseConfirmation(purchaserEmail: string, leadD
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <style>${emailStyles}</style>
     </head>
-    <body>
-      <div class="email-wrapper">
-        <div class="header">
+    <body style="margin:0;background:#383837;color:#fbfaf6;font:16px/1.55 Arial,sans-serif">
+      <div class="email-wrapper" style="max-width:600px;margin:0 auto;background:#383837;color:#fbfaf6">
+        <div class="header" style="text-align:center;padding:26px 20px">
           ${buildTextLogo()}
           <h1>Purchase Confirmed</h1>
           <p>Your lead is ready to contact</p>
         </div>
         
-        <div class="content">
+        <div class="content" style="padding:26px 28px">
+          ${leadActions(leadData)}
           <p class="greeting">Congratulations, the lead is yours.</p>
           
           <p style="color: #4b5563; margin: 0 0 20px 0;">You now have full access to this customer's contact information. I would reach out within the next 2 to 4 hours while they are actively looking, that is when you will have the best shot at winning the job.</p>
 
           <div class="section">
             <h2 class="section-title">Customer Contact Information</h2>
-            <p><span class="badge">Lead ID: ${leadData.id}</span></p>
+            <p><span class="badge">Lead ID: ${escapeHtml(leadData.id)}</span></p>
             <table class="info-table">
               <tr>
                 <td class="label">Customer Name:</td>
-                <td class="value" style="font-weight: 600;">${leadData.name}</td>
+                <td class="value" style="font-weight: 600;">${escapeHtml(leadData.name)}</td>
               </tr>
               <tr>
                 <td class="label">Email:</td>
-                <td class="value"><a href="mailto:${leadData.email}" style="color: ${EMAIL_BRAND.charcoal}; text-decoration: none; font-weight: 600;">${leadData.email}</a></td>
+                <td class="value"><a href="mailto:${escapeHtml(leadData.email)}" style="color: ${EMAIL_BRAND.charcoal}; text-decoration: none; font-weight: 600;">${escapeHtml(leadData.email)}</a></td>
               </tr>
               <tr>
                 <td class="label">Phone:</td>
-                <td class="value"><a href="tel:${leadData.phone}" style="color: ${EMAIL_BRAND.charcoal}; text-decoration: none; font-weight: 600;">${leadData.phone}</a></td>
+                <td class="value"><a href="tel:${escapeHtml(leadData.phone)}" style="color: ${EMAIL_BRAND.charcoal}; text-decoration: none; font-weight: 600;">${escapeHtml(leadData.phone)}</a></td>
               </tr>
               <tr>
                 <td class="label">Service Area:</td>
-                <td class="value">${leadData.city}</td>
+                <td class="value">${escapeHtml(leadData.city)}</td>
               </tr>
               ${leadData.address ? `
               <tr>
                 <td class="label">Property Address:</td>
-                <td class="value">${leadData.address}</td>
+                <td class="value">${escapeHtml(leadData.address)}</td>
               </tr>
               ` : ''}
               <tr>
                 <td class="label">Service Requested:</td>
-                <td class="value">${leadData.serviceType}</td>
+                <td class="value">${escapeHtml(leadData.serviceType)}</td>
               </tr>
               <tr>
                 <td class="label">Quote Range:</td>
@@ -482,15 +485,16 @@ export async function sendAdminAutoDeclineNotification(leadData: {
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <style>${emailStyles}</style>
     </head>
-    <body>
-      <div class="email-wrapper">
-        <div class="header">
+    <body style="margin:0;background:#383837;color:#fbfaf6;font:16px/1.55 Arial,sans-serif">
+      <div class="email-wrapper" style="max-width:600px;margin:0 auto;background:#383837;color:#fbfaf6">
+        <div class="header" style="text-align:center;padding:26px 20px">
           ${buildTextLogo()}
           <h1>Lead Auto-Declined</h1>
           <p>Automated System Notification</p>
         </div>
         
-        <div class="content">
+        <div class="content" style="padding:26px 28px">
+          ${leadActions(leadData)}
           <p class="greeting">A lead has been automatically declined and made available to subcontractors.</p>
           
           <div class="warning-box">
@@ -500,33 +504,33 @@ export async function sendAdminAutoDeclineNotification(leadData: {
 
           <div class="section">
             <h2 class="section-title">Lead Information</h2>
-            <p><span class="badge">Lead ID: ${leadData.id}</span></p>
+            <p><span class="badge">Lead ID: ${escapeHtml(leadData.id)}</span></p>
             <table class="info-table">
               <tr>
                 <td class="label">Customer Name:</td>
-                <td class="value">${leadData.name}</td>
+                <td class="value">${escapeHtml(leadData.name)}</td>
               </tr>
               <tr>
                 <td class="label">Email:</td>
-                <td class="value"><a href="mailto:${leadData.email}" style="color: ${EMAIL_BRAND.charcoal}; text-decoration: none;">${leadData.email}</a></td>
+                <td class="value"><a href="mailto:${escapeHtml(leadData.email)}" style="color: ${EMAIL_BRAND.charcoal}; text-decoration: none;">${escapeHtml(leadData.email)}</a></td>
               </tr>
               <tr>
                 <td class="label">Phone:</td>
-                <td class="value"><a href="tel:${leadData.phone}" style="color: ${EMAIL_BRAND.charcoal}; text-decoration: none;">${leadData.phone}</a></td>
+                <td class="value"><a href="tel:${escapeHtml(leadData.phone)}" style="color: ${EMAIL_BRAND.charcoal}; text-decoration: none;">${escapeHtml(leadData.phone)}</a></td>
               </tr>
               <tr>
                 <td class="label">Service Area:</td>
-                <td class="value">${leadData.city}</td>
+                <td class="value">${escapeHtml(leadData.city)}</td>
               </tr>
               ${leadData.address ? `
               <tr>
                 <td class="label">Property Address:</td>
-                <td class="value">${leadData.address}</td>
+                <td class="value">${escapeHtml(leadData.address)}</td>
               </tr>
               ` : ''}
               <tr>
                 <td class="label">Service Type:</td>
-                <td class="value">${leadData.serviceType}</td>
+                <td class="value">${escapeHtml(leadData.serviceType)}</td>
               </tr>
               <tr>
                 <td class="label">Estimated Value:</td>
@@ -590,14 +594,14 @@ export async function sendCustomerStatusUpdate(
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <style>${emailStyles}</style>
     </head>
-    <body>
-      <div class="email-wrapper">
-        <div class="header">
+    <body style="margin:0;background:#383837;color:#fbfaf6;font:16px/1.55 Arial,sans-serif">
+      <div class="email-wrapper" style="max-width:600px;margin:0 auto;background:#383837;color:#fbfaf6">
+        <div class="header" style="text-align:center;padding:26px 20px">
           ${buildTextLogo()}
           <h1>An Update On Your Project</h1>
           <p>${escapeHtml(subject)}</p>
         </div>
-        <div class="content">
+        <div class="content" style="padding:26px 28px">
           <p class="greeting">Hi there,</p>
           <p>${escapeHtml(intro)}</p>
           ${update.message ? `<div class="highlight-box"><p style="margin: 0;">${escapeHtml(update.message)}</p></div>` : ""}
@@ -658,15 +662,15 @@ export async function sendContractorNewLeadAvailable(
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <style>${emailStyles}</style>
     </head>
-    <body>
-      <div class="email-wrapper">
-        <div class="header">
+    <body style="margin:0;background:#383837;color:#fbfaf6;font:16px/1.55 Arial,sans-serif">
+      <div class="email-wrapper" style="max-width:600px;margin:0 auto;background:#383837;color:#fbfaf6">
+        <div class="header" style="text-align:center;padding:26px 20px">
           ${buildTextLogo()}
           <h1>${displayTitle}</h1>
-          <p>${leadData.city} -- ${leadValue.display} project</p>
+          <p>${escapeHtml(leadData.city)} -- ${leadValue.display} project</p>
         </div>
-        <div class="content">
-          <p class="greeting">A customer in <strong>${leadData.city}</strong> just requested service and is ready to get started.</p>
+        <div class="content" style="padding:26px 28px">
+          <p class="greeting">A customer in <strong>${escapeHtml(leadData.city)}</strong> just requested service and is ready to get started.</p>
 
           <div class="highlight-box" style="background: #2a2517; border-left-color: #c99a3a;">
             <p style="margin: 0; font-weight: 600; color: #ecdcae;">This is a first-come, first-served lead.</p>
@@ -677,8 +681,8 @@ export async function sendContractorNewLeadAvailable(
             <h2 class="section-title">Lead Overview</h2>
             <table class="info-table">
               ${servicesSummary}
-              <tr><td class="label">City:</td><td class="value">${leadData.city}</td></tr>
-              ${leadData.propertyType ? `<tr><td class="label">Property Type:</td><td class="value">${leadData.propertyType}</td></tr>` : ""}
+              <tr><td class="label">City:</td><td class="value">${escapeHtml(leadData.city)}</td></tr>
+              ${leadData.propertyType ? `<tr><td class="label">Property Type:</td><td class="value">${escapeHtml(leadData.propertyType)}</td></tr>` : ""}
               <tr><td class="label">Est. Project Value:</td><td class="value" style="font-size: 18px; font-weight: 600; color: ${EMAIL_BRAND.bone};">${leadValue.display}</td></tr>
               <tr><td class="label">Your Cost:</td><td class="value" style="font-size: 20px; font-weight: 600; color: ${EMAIL_BRAND.charcoal};">$${formatQuoteForDisplay(leadData.currentLeadPrice, true)}</td></tr>
             </table>
@@ -782,14 +786,14 @@ export async function sendLeadMergeRefundNotification(
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <style>${emailStyles}</style>
     </head>
-    <body>
-      <div class="email-wrapper">
-        <div class="header">
+    <body style="margin:0;background:#383837;color:#fbfaf6;font:16px/1.55 Arial,sans-serif">
+      <div class="email-wrapper" style="max-width:600px;margin:0 auto;background:#383837;color:#fbfaf6">
+        <div class="header" style="text-align:center;padding:26px 20px">
           ${buildTextLogo()}
           <h1>Lead Refunded</h1>
           <p>A duplicate lead you purchased was merged</p>
         </div>
-        <div class="content">
+        <div class="content" style="padding:26px 28px">
           <p class="greeting">Hi ${greetingName},</p>
           <p>We identified a lead you previously purchased as a duplicate of another lead in our system. Our admin team merged the two so that the customer is only being worked once, and we have refunded your purchase in full.</p>
 
@@ -848,14 +852,14 @@ export async function sendAdminDailyDigest(
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <style>${emailStyles}</style>
     </head>
-    <body>
-      <div class="email-wrapper">
-        <div class="header">
+    <body style="margin:0;background:#383837;color:#fbfaf6;font:16px/1.55 Arial,sans-serif">
+      <div class="email-wrapper" style="max-width:600px;margin:0 auto;background:#383837;color:#fbfaf6">
+        <div class="header" style="text-align:center;padding:26px 20px">
           ${buildTextLogo()}
           <h1>Admin Daily Digest</h1>
           <p>Pending leads summary</p>
         </div>
-        <div class="content">
+        <div class="content" style="padding:26px 28px">
           <div class="highlight-box">
             <p><strong>Total pending:</strong> ${data.totalPending}</p>
             <p style="margin-top:10px;"><strong>24 to 48 hours:</strong> ${data.leads24h}</p>
@@ -902,20 +906,21 @@ export async function sendAdminReminder(
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <style>${emailStyles}</style>
     </head>
-    <body>
-      <div class="email-wrapper">
-        <div class="header">
+    <body style="margin:0;background:#383837;color:#fbfaf6;font:16px/1.55 Arial,sans-serif">
+      <div class="email-wrapper" style="max-width:600px;margin:0 auto;background:#383837;color:#fbfaf6">
+        <div class="header" style="text-align:center;padding:26px 20px">
           ${buildTextLogo()}
           <h1>Lead Reminder</h1>
           <p>Pending admin review</p>
         </div>
-        <div class="content">
+        <div class="content" style="padding:26px 28px">
+          ${leadActions(leadData)}
           <p class="greeting">A lead is still pending review.</p>
           <table class="info-table">
-            <tr><td class="label">Lead ID:</td><td class="value">${leadData.id}</td></tr>
+            <tr><td class="label">Lead ID:</td><td class="value">${escapeHtml(leadData.id)}</td></tr>
             <tr><td class="label">Customer Name:</td><td class="value">${escapeHtml(leadData.name)}</td></tr>
-            <tr><td class="label">City:</td><td class="value">${leadData.city}</td></tr>
-            <tr><td class="label">Service:</td><td class="value">${leadData.serviceType}</td></tr>
+            <tr><td class="label">City:</td><td class="value">${escapeHtml(leadData.city)}</td></tr>
+            <tr><td class="label">Service:</td><td class="value">${escapeHtml(leadData.serviceType)}</td></tr>
             <tr><td class="label">Estimated Value:</td><td class="value" style="font-weight: 600; color: ${EMAIL_BRAND.charcoal};">${leadValue.display}</td></tr>
             <tr><td class="label">Pending:</td><td class="value">${Math.floor(leadData.hoursPending)} hours</td></tr>
           </table>
