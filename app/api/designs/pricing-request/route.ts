@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
     try {
       const { client, fromEmail } = await getUncachableResendClient();
       const from = formatFromAddress(fromEmail);
-      const adminHtml = wrapEmailHtml({
+      const adminHtml = wrapEmailHtml({ contact: data,
         title: "New Design Studio Pricing Request",
         subtitle: escapeHtml(data.name),
         tagline: "Admin Notifications",

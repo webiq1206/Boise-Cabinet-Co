@@ -84,7 +84,7 @@ export async function notifyNewLead(alert: NewLeadAlert, options: { sendAdminEma
     const { client, fromEmail } = await getUncachableResendClient();
     const from = formatFromAddress(fromEmail);
     const link = adminLeadDeepLink(alert.leadId);
-    const html = wrapEmailHtml({
+    const html = wrapEmailHtml({ contact: alert,
       title: "New lead captured",
       subtitle: escapeHtml(alert.name || "Unknown"),
       tagline: "Admin Notifications",

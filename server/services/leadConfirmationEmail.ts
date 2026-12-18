@@ -1,3 +1,4 @@
+import { mailFrame } from "../../lib/p5/mailDesign";
 /**
  * Lead confirmation copy and the Schedule now button.
  *
@@ -156,7 +157,7 @@ export function bulletproofButton(options: {
 }
 
 function wrapHtml(inner: string): string {
-  return `<div style="font-family:Arial,Helvetica,sans-serif;color:${BUTTON_CHARCOAL};max-width:560px;font-size:16px;line-height:1.6;">${inner}</div>`;
+  return mailFrame({inlineOnly:true, content:inner});
 }
 
 function paragraph(text: string): string {
@@ -203,7 +204,7 @@ export function requestConfirmation(input: RequestConfirmationInput): Message {
       bulletproofButton({ href: SCHEDULE_URL, label: "Schedule now", variant: "primary", accent: input.accent ?? CABINET_EMAIL_ACCENT }),
       `<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>`,
       paragraph(SHARED_DISCLAIMER),
-      paragraph(phone),
+      paragraph(phone).replace(SITE_CONFIG.phone, `<a href="${SITE_CONFIG.phoneHref}" style="color:#383837;font-weight:bold">${SITE_CONFIG.phone}</a>`),
       paragraph(signoff),
     ].join(""),
   );

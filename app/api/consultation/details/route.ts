@@ -264,9 +264,9 @@ export async function POST(request: NextRequest) {
         recipients: () => getAdminRecipientEmails(SITE_CONFIG.email),
         send: async (to) => {
           const { client, fromEmail } = await getUncachableResendClient();
-          const html = wrapEmailHtml({
+          const html = wrapEmailHtml({ contact: {phone:stored.phone,email:confirmationEmail || stored.email},
             title: body.kind === "files" ? "Files added" : "Details added",
-            subtitle: escapeHtml(name),
+            subtitle: name,
             tagline: "Admin Notifications",
             content: `
               <p>${escapeHtml(name)} (<a href="tel:${escapeHtml(stored.phone)}">${escapeHtml(stored.phone)}</a>) added to the request they sent earlier.</p>

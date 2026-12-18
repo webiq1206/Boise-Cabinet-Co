@@ -382,7 +382,7 @@ export async function POST(request: NextRequest) {
                 ? `<p><strong>Address:</strong> Not provided (ZIP ${escapeHtml(zip)})</p>`
                 : `<p><strong>Address:</strong> Not provided</p>`;
 
-          const adminHtml = wrapEmailHtml({
+          const adminHtml = wrapEmailHtml({ contact: data,
             title: "New Consultation Request",
             subtitle: escapeHtml(data.name),
             tagline: "Admin Notifications",
