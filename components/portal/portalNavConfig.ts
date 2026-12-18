@@ -28,9 +28,8 @@ export const CUSTOMER_MOBILE_TABS: PortalNavLink[] = [
 ];
 
 export const ADMIN_MOBILE_TABS: PortalNavLink[] = [
-  { href: "/admin/dashboard", label: "Home", icon: LayoutDashboard },
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
-  { href: "/admin/leads", label: "Leads", icon: Inbox },
+  { href: "https://p5homeco.com/admin/lead-manager", label: "P5 Lead Manager", icon: Inbox },
 ];
 
 export const ADMIN_MOBILE_MORE: PortalNavLink[] = [

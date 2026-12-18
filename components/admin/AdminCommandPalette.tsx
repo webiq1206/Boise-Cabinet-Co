@@ -41,8 +41,7 @@ interface ProjectLite {
 }
 
 const PAGES = [
-  { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/leads", label: "Leads", icon: Inbox },
+  { href: "https://p5homeco.com/admin/lead-manager", label: "P5 Lead Manager", icon: Inbox },
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
   { href: "/admin/outreach", label: "Outreach", icon: Send },
 ];
@@ -67,17 +66,6 @@ export function AdminCommandPalette() {
     return () => document.removeEventListener("keydown", down);
   }, []);
 
-  const { data: leads = [] } = useQuery<LeadLite[]>({
-    queryKey: ["/api/leads"],
-    queryFn: async () => {
-      const res = await fetch("/api/leads");
-      if (!res.ok) throw new Error("Failed to load leads");
-      return res.json();
-    },
-    enabled: isAdmin && open,
-    staleTime: 60_000,
-  });
-
   const { data: projects = [] } = useQuery<ProjectLite[]>({
     queryKey: ["/api/admin/projects"],
     queryFn: async () => {
@@ -91,7 +79,8 @@ export function AdminCommandPalette() {
 
   const go = (href: string) => {
     setOpen(false);
-    router.push(href);
+    if (href.startsWith("https://p5homeco.com/")) window.location.assign(href);
+    else router.push(href);
   };
 
   if (!isAdmin) return null;
@@ -122,7 +111,7 @@ export function AdminCommandPalette() {
       </Button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Search pages, leads, projects..." />
+        <CommandInput placeholder="Search pages and projects..." />
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Pages">
@@ -140,27 +129,6 @@ export function AdminCommandPalette() {
               );
             })}
           </CommandGroup>
-
-          {leads.length > 0 && (
-            <>
-              <CommandSeparator />
-              <CommandGroup heading="Leads">
-                {leads.slice(0, 50).map((l) => (
-                  <CommandItem
-                    key={l.id}
-                    value={`lead ${l.name} ${l.email} ${l.city ?? ""} ${l.id}`}
-                    onSelect={() => go(`/admin/leads?leadId=${encodeURIComponent(l.id)}`)}
-                  >
-                    <User className="h-4 w-4" />
-                    <span className="truncate">{l.name}</span>
-                    <span className="ml-auto truncate text-xs text-muted-foreground">
-                      {l.city || l.email}
-                    </span>
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            </>
-          )}
 
           {projects.length > 0 && (
             <>

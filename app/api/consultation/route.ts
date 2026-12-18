@@ -28,9 +28,7 @@ import type { PropertyProfile } from "@/shared/propertyProfile";
 import { extractZipFromAddress, parseAddressParts } from "@/shared/propertyProfile";
 import { rateLimit, getClientIp } from "@/lib/rateLimit";
 import { sendCapiLead } from "@/lib/analytics/metaCapi";
-import { forwardLeadToDashboard } from "@/lib/leadDashboard";
 import { forwardConsultationToP5Intake, type P5BridgeResult } from "@/server/services/p5IntakeBridge";
-import type { EstimateRecord } from "@/shared/estimateRecord";
 import { consultationTeamNotes, sendTeamEmailAfterBridge } from "@/server/services/teamEmail";
 import { issueDetailsToken } from "@/server/services/consultationDetails";
 import { quoteSecret } from "@/server/services/consultationFiles";
@@ -305,41 +303,6 @@ export async function POST(request: NextRequest) {
         console.error("[p5-intake] Could not schedule HubSpot bridge:", bridgeErr);
       }
     }
-
-    // Mirror the lead to the external Boise Remodeling lead dashboard.
-    // Only after a durable local request exists. This does not prove CRM receipt.
-    // Always null since the local estimators were retired: no record is kept.
-    const rec = (data.estimateRecord ?? null) as EstimateRecord | null;
-    forwardLeadToDashboard({
-      fullName: data.name,
-      email: data.email,
-      phone: data.phone || undefined,
-      // The record carries the address the homeowner picked from autocomplete;
-      // fall back to the typed field for the lighter forms that have no record.
-      propertyAddress: rec?.propertyAddress || data.address || undefined,
-      zip: zip || undefined,
-      city: leadCity || undefined,
-      state: leadState || undefined,
-      timeline: data.timeline || undefined,
-      // The dashboard shows projectGoals next to projectScope, so the
-      // homeowner's own words land in a field of their own rather than only
-      // inside the generated block.
-      projectGoals: notes || undefined,
-      // A multi-room estimate spans several project types; send them all rather
-      // than the single collapsed "other".
-      projectTypes: rec?.rooms?.length
-        ? Array.from(new Set(rec.rooms.map((r) => String(r.projectLabel)).filter(Boolean)))
-        : projectType
-          ? [projectType]
-          : undefined,
-      budgetRange: data.budget || rec?.budget || undefined,
-      estimateLow: rec?.rangeLow ?? data.estimate?.priceLow,
-      estimateHigh: rec?.rangeHigh ?? data.estimate?.priceHigh,
-      estimateRange: rec?.rangeFormatted,
-      estimate: rec,
-      notes: notes || undefined,
-    });
-
 
     // The team email. One per request (owner, 17 November 2026): p5 sends the
     // team its "New lead" email, and this one is the fallback. It is decided

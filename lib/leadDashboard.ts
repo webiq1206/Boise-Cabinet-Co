@@ -1,8 +1,5 @@
 import type { EstimateRecord } from "@/shared/estimateRecord";
 
-const LEAD_DASHBOARD_URL =
-  process.env.LEAD_DASHBOARD_API_URL || "https://leads.boiseremodeling.co/api/external/leads";
-
 export interface LeadDashboardPayload {
   fullName: string;
   email: string;
@@ -80,32 +77,4 @@ export function buildLeadDashboardBody(input: ForwardLeadInput): Record<string, 
     projectScope: scope ? clampScope(scope) : rest.projectScope || undefined,
     source: "boisecabinet.co",
   };
-}
-
-/**
- * Forward a validated lead to the external Boise Remodeling lead dashboard.
- * Fire-and-forget: never throws and never blocks the caller's response.
- * No-ops (with a warning) if LEAD_DASHBOARD_KEY is not configured.
- */
-export function forwardLeadToDashboard(input: ForwardLeadInput): void {
-  const key = process.env.LEAD_DASHBOARD_KEY;
-  if (!key) {
-    console.warn("[Lead Dashboard] LEAD_DASHBOARD_KEY not set; skipping forward");
-    return;
-  }
-
-  fetch(LEAD_DASHBOARD_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${key}`,
-    },
-    body: JSON.stringify(buildLeadDashboardBody(input)),
-  })
-    .then((res) => {
-      if (!res.ok) {
-        console.error(`[Lead Dashboard] Forward failed: HTTP ${res.status}`);
-      }
-    })
-    .catch((err) => console.error("[Lead Dashboard]", err));
 }
