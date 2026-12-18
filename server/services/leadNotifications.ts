@@ -31,7 +31,7 @@ export interface NewLeadAlert {
 }
 
 function adminLeadDeepLink(leadId: string): string {
-  return `${SITE_BASE_URL}/admin/leads?leadId=${encodeURIComponent(leadId)}`;
+  return "https://p5homeco.com/admin/lead-manager";
 }
 
 /**

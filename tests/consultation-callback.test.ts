@@ -116,7 +116,7 @@ test("the route stores the composed notes and project type at every destination"
   assert.match(route, /const notes = buildLeadNotes\(data\);/);
   // The database row, the lead manager, the p5 intake bridge and the dashboard.
   assert.equal((route.match(/message: notes/g) ?? []).length >= 3, true);
-  assert.match(route, /notes: notes \|\| undefined/);
+  assert.match(route, /forwardConsultationToP5Intake\(\{[^}]*message: notes,/);
   assert.doesNotMatch(route, /data\.message/);
   assert.doesNotMatch(route, /data\.projectType/);
   // The internal email names a callback in its subject; no customer email without an address.

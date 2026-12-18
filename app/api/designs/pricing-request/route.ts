@@ -1,3 +1,4 @@
+import { logProject, teamRecipients } from "@/server/services/p5AdditionalLead";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/lib/db";
@@ -53,7 +54,7 @@ export async function POST(request: NextRequest) {
     const data = pricingRequestSchema.parse(body);
 
     if (!db) {
-      return NextResponse.json({ success: true, id: "local-request" });
+      return NextResponse.json({ error: "Unable to save your design request. Please try again." }, { status: 503 });
     }
 
     const composedMessage = [
@@ -78,6 +79,11 @@ export async function POST(request: NextRequest) {
       })
       .returning();
 
+    const receipt = logProject({
+      name: data.name, email: data.email, phone: data.phone,
+      form: "Cabinet design pricing", project: "Cabinetry", requestId: "design:" + pricingRequest.id,
+      message: [data.roomType, data.designId && "Design: " + data.designId, composedMessage].filter(Boolean).join("\n"),
+    });
     if (data.designId) {
       await db
         .update(cabinetDesigns)
@@ -106,10 +112,10 @@ export async function POST(request: NextRequest) {
         `,
       });
       const adminEmails = await getAdminRecipientEmails(SITE_CONFIG.email);
-      for (const adminEmail of adminEmails) {
+      for (const adminEmail of teamRecipients(adminEmails, await receipt)) {
         await client.emails.send({
           from,
-          replyTo: getReplyToAddress(),
+          replyTo: data.email,
           to: adminEmail,
           subject: `Design pricing request: ${data.name}`,
           html: adminHtml,

@@ -234,9 +234,9 @@ test("the p5 answer is read defensively: only the three contract values count", 
   assert.deepEqual(await answer(JSON.stringify({ ok: true, alert: "none" })), { forwarded: true, alert: "none" });
   // An older p5 that does not know the contract: forwarded, not confirmed.
   assert.deepEqual(await answer(JSON.stringify({ ok: true, accepted: true }), 201), { forwarded: true, alert: "unknown" });
-  assert.deepEqual(await answer("<html>ok</html>"), { forwarded: true, alert: "unknown" });
-  assert.deepEqual(await answer(""), { forwarded: true, alert: "unknown" });
-  assert.deepEqual(await answer("null"), { forwarded: true, alert: "unknown" });
+  assert.deepEqual(await answer("<html>ok</html>"), { forwarded: false, alert: "unknown" });
+  assert.deepEqual(await answer(""), { forwarded: false, alert: "unknown" });
+  assert.deepEqual(await answer("null"), { forwarded: false, alert: "unknown" });
 });
 
 test("a p5 that does not answer in time is not a confirmation, and the bridge still does not throw", async () => {
@@ -291,11 +291,11 @@ test("team_notes are well formed: single lines, capped in length and count, and 
     phone: "(208) 555-0100",
     inquiryId: "11111111-1111-4111-8111-111111111111",
     lines: ["Timing: Soon"],
-    teamNotes: ["Lead dashboard: https://leads.boiseremodeling.co/?leadId=lead-1"],
+    teamNotes: ["Lead dashboard: https://p5homeco.com/admin/lead-manager"],
   });
   assert.equal(details.submission_kind, "details");
   assert.equal(details.team_alert, "confirm");
-  assert.deepEqual(details.team_notes, ["Lead dashboard: https://leads.boiseremodeling.co/?leadId=lead-1"]);
+  assert.deepEqual(details.team_notes, ["Lead dashboard: https://p5homeco.com/admin/lead-manager"]);
 });
 
 // One team email per request (owner, 17 November 2026). The rule this guard
@@ -321,7 +321,7 @@ test("consultation success path: the bridge is never awaited, and only the team 
   assert.ok(saveFailure >= 0 && bridge > saveFailure, "save failures return before the bridge");
   assert.ok(accepted >= 0 && bridge > accepted, "bridge runs only after a durable accept");
   assert.ok(keptAlive > bridge, "bridge is kept alive with after(), not awaited");
-  assert.ok(dashboard > accepted, "BRC dashboard forward still runs on accept");
+  assert.equal(dashboard, -1, "the former dashboard cannot receive a second copy");
 
   // The team email: built and sent only inside the function handed to after(),
   // which is the one place that waits for the bridge answer.

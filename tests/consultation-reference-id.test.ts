@@ -36,8 +36,8 @@ test("Google Ads transaction ids are random draft or consultation ids, not lead 
   assert.match(consultation, /result\.submissionId \|\| metaEventIdRef\.current/);
   assert.match(route, /submissionId: data\.metaEventId/);
   assert.match(drafts, /const uuidBytes=crypto\.getRandomValues\(new Uint8Array\(16\)\);uuidBytes\[6\]=\(uuidBytes\[6\]&15\)\|64;/);
-  assert.match(estimator, /trackGoogleAdsLeadConversion\(\{service:d\.answers\.service\},`estimator:\$\{d\.id\}`\)/);
-  assert.match(estimator, /trackGoogleAdsLeadConversion\(\{service:latest\.answers\.service\},`intake:\$\{receipt\.projectId\}`\)/);
+  assert.match(estimator, /trackGoogleAdsLeadConversion\(\{service:d\.answers\.service\},`estimator:\$\{d\.id\}`,\{accepted:data\.accepted===true\}\)/);
+  assert.match(estimator, /trackGoogleAdsLeadConversion\(\{service:latest\.answers\.service\},`intake:\$\{receipt\.projectId\}`,\{accepted:receipt\.accepted===true\}\)/);
   assert.match(ads, /if \(transactionId\) params\.transaction_id = transactionId/);
   assert.match(ads, /transaction_id: dedupeKey/);
   assert.doesNotMatch(ads, /transaction_id:.*(name|email|phone|address)/);

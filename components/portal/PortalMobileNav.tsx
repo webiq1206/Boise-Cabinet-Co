@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { usePortalNav } from "@/components/portal/PortalNavProvider";
-import { useAdminLeadCounts } from "@/hooks/useAdminLeadCounts";
 import {
   Sheet,
   SheetContent,
@@ -293,14 +292,12 @@ export function PortalMobileNav({ variant }: { variant: PortalShellVariant }) {
 }
 
 function AdminMobileNav({ pathname }: { pathname: string }) {
-  const { pendingReview } = useAdminLeadCounts();
   return (
     <StandardMobileNav
       pathname={pathname}
       primaryTabs={ADMIN_MOBILE_TABS}
       moreItems={ADMIN_MOBILE_MORE}
       sheetTitle="Admin menu"
-      leadsBadge={pendingReview}
     />
   );
 }

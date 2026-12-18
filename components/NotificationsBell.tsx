@@ -88,7 +88,7 @@ export function NotificationsBell() {
     }
 
     if (notification.leadId) {
-      router.push(`/admin/leads?leadId=${notification.leadId}`);
+      window.location.assign("https://p5homeco.com/admin/lead-manager");
       return;
     }
 

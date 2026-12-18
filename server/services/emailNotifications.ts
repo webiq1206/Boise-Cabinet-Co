@@ -63,7 +63,7 @@ function getEmailLeadDisplayTitle(leadData: {
 }
 
 function adminLeadUrl(tab: 'pending' | 'accepted' | 'available' | 'all', leadId: string): string {
-  return `${SITE_BASE_URL}/admin/leads?tab=${encodeURIComponent(tab)}&leadId=${encodeURIComponent(leadId)}`;
+  return "https://p5homeco.com/admin/lead-manager";
 }
 
 function subcontractorLeadUrl(leadId: string): string {
@@ -341,7 +341,7 @@ export async function sendLeadPurchasedNotification(leadData: {
           </div>
 
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${dashboardUrl}" class="cta-button">View Lead Details →</a>
+            <a href="${dashboardUrl}" class="cta-button">Open P5 lead manager</a>
           </div>
           ${buildOwnerSignatureHtml("Thanks,")}
         </div>
@@ -549,7 +549,7 @@ export async function sendAdminAutoDeclineNotification(leadData: {
           </div>
 
           <div style="text-align: center; margin: 30px 0;">
-            <a href="${dashboardUrl}" class="cta-button">View Lead in Dashboard →</a>
+            <a href="${dashboardUrl}" class="cta-button">Open P5 lead manager</a>
           </div>
           ${buildOwnerSignatureHtml("Thanks,")}
         </div>
@@ -843,7 +843,7 @@ export async function sendAdminDailyDigest(
   }
 ): Promise<void> {
   const subject = `Admin Digest - ${data.totalPending} pending leads`;
-  const dashboardUrl = `${SITE_BASE_URL}/admin/dashboard?tab=pending`;
+  const dashboardUrl = "https://p5homeco.com/admin/lead-manager";
   const htmlBody = `
     <!DOCTYPE html>
     <html lang="en">
@@ -869,7 +869,7 @@ export async function sendAdminDailyDigest(
           ${formatDigestLeadList("24 to 48 hours pending", data.leads24hList)}
           ${formatDigestLeadList("48+ hours pending", data.leads48hList)}
           <div style="text-align:center; margin: 30px 0;">
-            <a href="${dashboardUrl}" class="cta-button">Open Dashboard →</a>
+            <a href="${dashboardUrl}" class="cta-button">Open P5 lead manager</a>
           </div>
           ${buildOwnerSignatureHtml("Thanks,")}
         </div>
@@ -925,7 +925,7 @@ export async function sendAdminReminder(
             <tr><td class="label">Pending:</td><td class="value">${Math.floor(leadData.hoursPending)} hours</td></tr>
           </table>
           <div style="text-align:center; margin: 30px 0;">
-            <a href="${dashboardUrl}" class="cta-button">Review Now →</a>
+            <a href="${dashboardUrl}" class="cta-button">Open P5 lead manager</a>
           </div>
           ${buildOwnerSignatureHtml("Thanks,")}
         </div>

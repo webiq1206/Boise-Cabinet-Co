@@ -220,7 +220,7 @@ test("consultation team notes: the planning range per room, the property lookup 
     "Home size: about 2,140 sq ft",
     "Lot: 7,405 sq ft",
     "Permits: City of Boise",
-    `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}/?leadId=lead-77`,
+    `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}`,
   ]);
   for (const note of notes) assert.match(note, /^[A-Z][A-Za-z0-9 .]*: \S/, `${note} is "Label: value"`);
   assert.deepEqual(cleanTeamNotes(notes), notes, "already single lines within the contract limits");
@@ -245,9 +245,9 @@ test("consultation team notes: the planning range per room, the property lookup 
 
   // A plain request or a callback: nothing to add but the link.
   assert.deepEqual(consultationTeamNotes({ estimate: null, propertyProfile: null, budget: "", timeline: "", leadId: "lead-1" }), [
-    `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}/?leadId=lead-1`,
+    `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}`,
   ]);
-  assert.deepEqual(detailsTeamNotes({ leadId: "lead-1" }), [`Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}/?leadId=lead-1`]);
+  assert.deepEqual(detailsTeamNotes({ leadId: "lead-1" }), [`Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}`]);
 
   // Never a field the bridge already sends.
   assert.doesNotMatch(notes.join("\n"), /123 N Main|ada@example|555-0100|Ada Example/);
@@ -263,7 +263,7 @@ test("consultation team notes stay inside the contract however many rooms there 
   }));
   const notes = consultationTeamNotes({ estimate: { ...WIZARD_ESTIMATE, rooms }, propertyProfile: PROPERTY, leadId: "lead-77" });
   assert.equal(notes.length, MAX_TEAM_NOTES);
-  assert.equal(notes.at(-1), `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}/?leadId=lead-77`, "the link survives the cap");
+  assert.equal(notes.at(-1), `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}`, "the link survives the cap");
   assert.ok(notes.includes("Parcel: R1234567890"), "the property lookup survives the cap");
   assert.ok(notes.some((note) => /^More rooms: \d+ more in the lead dashboard$/.test(note)), "a cut room list says so");
   const cleaned = cleanTeamNotes(notes);
@@ -324,7 +324,7 @@ test("team notes never carry a cost, margin, markup, profit, contingency or over
     "Parcel: R1234567890",
     "Home size: about 2,140 sq ft",
     "Lot: 7,405 sq ft",
-    `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}/?leadId=lead-77`,
+    `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}`,
   ]);
 
   // The backstop every note passes on its way into the bridge body.
@@ -621,7 +621,7 @@ test("Step 1: the visitor's response and the customer's confirmation do not wait
   assert.equal(h.mail.length, 1);
   assert.equal(h.deferred.length, 2, "the bridge and the team email are both handed to after()");
   assert.equal(h.counts.capi, 1);
-  assert.equal(h.counts.dashboard, 1);
+  assert.equal(h.counts.dashboard, 0, "P5 is the only lead destination");
   assert.equal(h.counts.notify, 1);
   assert.equal(h.counts.adminEmailSuppressed, 1, 'the lead manager\'s own "New lead" email stays off for consultations');
 
@@ -636,7 +636,8 @@ test("Step 1: the visitor's response and the customer's confirmation do not wait
   assert.equal(team[0].html.includes(money(firstRoom.priceLow)), false, "the fallback email carries no local planning range");
   assert.doesNotMatch(team[0].html, /Planning range/i);
   assert.match(team[0].html, /Parcel: R1234567890/);
-  assert.match(team[0].html, /leadId=lead-77/);
+  assert.ok(team[0].html.includes("https://p5homeco.com/admin/lead-manager"));
+  assert.doesNotMatch(team[0].html, /leadId=lead-77/);
   assert.equal(customerMail(h.mail).length, 1, "still one confirmation");
 });
 
@@ -661,7 +662,7 @@ test("Step 1: the bridge body asks p5 to confirm and carries well-formed team_no
     "Home size: about 2,140 sq ft",
     "Lot: 7,405 sq ft",
     "Permits: City of Boise",
-    `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}/?leadId=lead-77`,
+    `Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}`,
   ]);
   // Local estimators retired (owner, 29 November 2026): the posted planning
   // range reaches p5 nowhere, not in team_notes and not as an estimate.
@@ -767,7 +768,7 @@ test("Step 1: a callback with no email address follows the same rule", async () 
   assert.equal(confirmed.h.mail.length, 0, "no address, no confirmation; no team email on the visitor's path");
   assert.equal(confirmed.h.posts[0].request_kind, "callback");
   assert.equal("estimate" in confirmed.h.posts[0], false, "a callback never carries an estimate");
-  assert.deepEqual(confirmed.h.posts[0].team_notes, [`Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}/?leadId=lead-77`]);
+  assert.deepEqual(confirmed.h.posts[0].team_notes, [`Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}`]);
   confirmed.h.release();
   await quiet(() => confirmed.h.runDeferred());
   assert.equal(confirmed.h.mail.length, 0, "p5 confirmed: its email is the one team email");
@@ -828,7 +829,7 @@ test("Step 2: the response does not wait on p5, and a confirmed p5 email keeps t
   assert.equal(post.submission_kind, "details");
   assert.equal(post.external_id, `boisecabinet-consultation:${REQUEST_ID}`);
   assert.equal(post.team_alert, "confirm");
-  assert.deepEqual(post.team_notes, [`Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}/?leadId=lead-77`]);
+  assert.deepEqual(post.team_notes, [`Lead dashboard: ${emailLayout.LEAD_DASHBOARD_URL}`]);
   assert.equal("estimate" in post, false, "Step 2 never carries an estimate");
 
   h.release();
