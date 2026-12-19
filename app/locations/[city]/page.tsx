@@ -249,6 +249,21 @@ export default async function LocationPage(props: { params: Promise<{ city: stri
             <ExploreCells
               cells={SERVICES.map((service) => ({ href: service.url, label: service.name, context: `${city.name}, Idaho:` }))}
             />
+            <p className="mt-6 text-base leading-relaxed text-foreground/90">
+              {city.slug === "middleton" ? (
+                <>
+                  Middleton bath projects start with{" "}
+                  <Link href="/cabinets/bathroom">bathroom vanities and cabinets</Link> built to the room layout.
+                </>
+              ) : (
+                <>
+                  {city.name} bath projects start with{" "}
+                  <Link href="/cabinets/bathroom">bathroom vanities and cabinets</Link> built to the room layout.
+                  Nearby Canyon County work can also start from{" "}
+                  <Link href="/locations/middleton">custom cabinets in Middleton, ID</Link>.
+                </>
+              )}
+            </p>
           </div>
         </Section>
 

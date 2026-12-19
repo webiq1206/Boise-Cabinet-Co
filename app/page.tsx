@@ -45,6 +45,7 @@ export default function HomePage() {
                 <p className="eyebrow">BEGIN A CONVERSATION</p>
                 <h2>Tell us about<br /><em style={{ color: "var(--f-accent)" }}>your project.</em></h2>
                 <p>We answer your questions and help you work out the next step, including your free design consultation.</p>
+                <p>Homeowners and builders can review <a href="/cabinets/bathroom" className="text-link">bathroom vanities and cabinets</a> built to the room layout, or plan <a href="/locations/middleton" className="text-link">custom cabinets in Middleton, ID</a>.</p>
                 <p><PreferToTextLine /></p>
                 <p>You will leave with planning guidance and no obligation.</p>
                 <ul className="fr-request-list">

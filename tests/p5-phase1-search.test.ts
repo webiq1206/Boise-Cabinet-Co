@@ -117,8 +117,17 @@ test("room titles carry the city and a benefit within 60 rendered characters", (
   assert.equal(Object.keys(ROOM_SEO).length, 13);
   const titles = Object.values(ROOM_SEO).map((room) => room.title);
   assert.equal(new Set(titles).size, titles.length);
-  for (const room of Object.values(ROOM_SEO)) {
-    assert.match(room.title, /^[A-Z][^|]* Boise \| [A-Z]/, room.title);
+  for (const [slug, room] of Object.entries(ROOM_SEO)) {
+    if (slug === "bathroom") {
+      assert.equal(room.title, "Boise Bathroom Vanities & Cabinets");
+      assert.equal(
+        room.description,
+        "Built-to-order bathroom vanities and linen cabinetry for Boise homes and trade projects. Plywood box construction built to your layout, with takeoffs.",
+      );
+      assert.equal(room.description?.includes("299 finishes"), false);
+    } else {
+      assert.match(room.title, /^[A-Z][^|]* Boise \| [A-Z]/, room.title);
+    }
     assert.ok(room.title.length + BRAND.length <= 60, `${room.title.length + BRAND.length} ${room.title}`);
     assert.match(`${room.h1Lead} Boise, Idaho`, /cabinets in Boise, Idaho$/);
     assert.doesNotMatch(room.phrase, /ins cabinets/);
@@ -202,10 +211,32 @@ test("home title and H1 preserve current custom-cabinet identity and quote entry
     { title: "Home", description: "fallback", alternates: { canonical: "https://boisecabinet.co/" } },
     "/",
   );
-  assert.deepEqual(home.title, { absolute: "Custom Cabinets Boise: Kitchen, Vanities | Boise Cabinet Co" });
+  assert.deepEqual(home.title, { absolute: "Boise Cabinets | Built-to-Order Kitchen & Bath Cabinetry" });
   assert.equal(
     home.description,
-    "Custom cabinets Boise: kitchen cabinets, bathroom vanities, built-in storage for Boise and the Treasure Valley. Review finishes, design options, installation.",
+    "Built-to-order kitchen cabinets, vanities, and built-ins for Boise homeowners and builders. Plywood box construction with room-by-room layout takeoffs.",
+  );
+  const middleton = withBrandPageMetadata(
+    { title: "Middleton", description: "fallback", alternates: { canonical: "https://boisecabinet.co/locations/middleton" } },
+    "/locations/middleton",
+  );
+  assert.deepEqual(middleton.title, { absolute: "Custom Cabinets in Middleton, ID | Boise Cabinet Co" });
+  assert.equal(
+    middleton.description,
+    "Built-to-order kitchen cabinets, bathroom vanities, and built-ins in Middleton, ID for homeowners and builders. Request a room-by-room takeoff to start.",
+  );
+  const bathroom = withBrandPageMetadata(
+    {
+      title: ROOM_SEO.bathroom.title,
+      description: ROOM_SEO.bathroom.description,
+      alternates: { canonical: "https://boisecabinet.co/cabinets/bathroom" },
+    },
+    "/cabinets/[room]",
+  );
+  assert.equal(bathroom.title, "Boise Bathroom Vanities & Cabinets");
+  assert.equal(
+    bathroom.description,
+    "Built-to-order bathroom vanities and linen cabinetry for Boise homes and trade projects. Plywood box construction built to your layout, with takeoffs.",
   );
   const hero = readFileSync("components/approved/ApprovedHome.tsx", "utf8");
   // The gallery provides the local heading and links to the central estimator.
