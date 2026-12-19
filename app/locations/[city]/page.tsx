@@ -253,14 +253,14 @@ export default async function LocationPage(props: { params: Promise<{ city: stri
               {city.slug === "middleton" ? (
                 <>
                   Middleton bath projects start with{" "}
-                  <Link href="/cabinets/bathroom">bathroom vanities and cabinets</Link> built to the room layout.
+                  <Link href="/cabinets/bathroom" className="underline underline-offset-2">bathroom vanities and cabinets</Link> built to the room layout.
                 </>
               ) : (
                 <>
                   {city.name} bath projects start with{" "}
-                  <Link href="/cabinets/bathroom">bathroom vanities and cabinets</Link> built to the room layout.
+                  <Link href="/cabinets/bathroom" className="underline underline-offset-2">bathroom vanities and cabinets</Link> built to the room layout.
                   Nearby Canyon County work can also start from{" "}
-                  <Link href="/locations/middleton">custom cabinets in Middleton, ID</Link>.
+                  <Link href="/locations/middleton" className="underline underline-offset-2">custom cabinets in Middleton, ID</Link>.
                 </>
               )}
             </p>

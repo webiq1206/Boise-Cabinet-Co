@@ -89,7 +89,7 @@ export default function CabinetsHubPage() {
         <Section>
           <div className="ed-shell">
             <p className="text-base leading-relaxed text-foreground/90">
-              Bath layouts start with <Link href="/cabinets/bathroom">bathroom vanities and cabinets</Link> sized to the room. Canyon County homeowners and builders can also plan <Link href="/locations/middleton">custom cabinets in Middleton, ID</Link>.
+              Bath layouts start with <Link href="/cabinets/bathroom" className="underline underline-offset-2">bathroom vanities and cabinets</Link> sized to the room. Canyon County homeowners and builders can also plan <Link href="/locations/middleton" className="underline underline-offset-2">custom cabinets in Middleton, ID</Link>.
             </p>
           </div>
         </Section>
