@@ -33,12 +33,12 @@ export const ROOM_SEO: Record<string, RoomSeo> = {
       "Kitchen cabinets in Boise, Idaho: built to your layout in 299 finishes and six door styles, with managed installation. Book a free in-home design consult.",
   },
   bathroom: {
-    title: "Bathroom Vanities in Boise | Built to Fit",
+    title: "Boise Bathroom Vanities & Cabinets",
     h1Lead: "Bathroom vanities and cabinets in",
     phrase: "bathroom vanities",
     label: "bathroom",
     description:
-      "Bathroom vanities in Boise, Idaho: single and double vanities built to your layout in 299 finishes, with managed installation. Book a free design consult.",
+      "Built-to-order bathroom vanities and linen cabinetry for Boise homes and trade projects. Plywood box construction built to your layout, with takeoffs.",
   },
   laundry: {
     title: "Laundry Room Cabinets in Boise | Custom",

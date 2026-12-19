@@ -27,7 +27,7 @@ const COPY:Record<string,Record<string,Copy>>={
   '/contact':{title:'Contact a Boise Handyman',description:'Contact Boise Handyman Co about your repair list, installation or maintenance project. Call our team or send your scope for a Treasure Valley estimate.'}},
  cabinet:{
   "/locations/boise":{title:"Custom Cabinets in Boise, Idaho",description:"Plan kitchen cabinets, vanities and built-ins for your Boise home. Compare storage layouts, door styles and finishes, then request a design consultation."},
-  "/locations/middleton":{title:"Custom Cabinets in Middleton, ID",description:"Explore kitchen cabinets, pantry storage and bathroom vanities in Middleton. Bring your room dimensions and appliance list to a design meeting."},
+  "/locations/middleton":{title:"Custom Cabinets in Middleton, ID",description:"Built-to-order kitchen cabinets, bathroom vanities, and built-ins in Middleton, ID for homeowners and builders. Request a room-by-room takeoff to start."},
   "/locations/kuna":{title:"Kitchen & Bathroom Cabinets in Kuna",description:"Compare kitchen storage, bathroom vanities and custom cabinetry in Kuna, Idaho. Get help with room layouts, cabinet finishes and installation."},
   "/cabinets":{title:"Cabinets by Room in Boise, Idaho",description:"Browse cabinets for kitchens, bathrooms, laundry rooms, offices and more. Compare storage ideas by room and plan a custom layout in the Treasure Valley."},
   "/catalog":{title:"Cabinet Door Styles & Finishes",description:"Explore cabinet door styles and finishes for your Boise project. Compare colors and profiles before choosing samples for your kitchen or bathroom."},
@@ -38,7 +38,7 @@ const COPY:Record<string,Record<string,Copy>>={
   "/blog/kitchen-cabinet-cost-boise":{title:"Boise Kitchen Cabinet Costs (2026)",description:"Plan your Boise kitchen cabinet budget with cost ranges, finishes and installation considerations. Compare scope and specifications before requesting a quote."},
   "/blog/cabinet-cost-per-linear-foot":{title:"Cabinet Cost per Linear Foot in Boise",description:"Understand cabinet costs per linear foot in Boise and what the comparison includes. Review cabinet type, materials, hardware and installation before budgeting."},
   "/blog/custom-kitchen-cabinet-cost":{title:"Custom Kitchen Cabinet Costs in Boise",description:"Explore custom kitchen cabinet costs in Boise. See how layout, cabinet construction, door style, finishes and installation shape the project budget."},
-  '/':{title:'Custom Cabinets Boise: Kitchen, Vanities',description:'Custom cabinets Boise: kitchen cabinets, bathroom vanities, built-in storage for Boise and the Treasure Valley. Review finishes, design options, installation.'},
+  '/':{title:'Boise Cabinets | Built-to-Order Kitchen & Bath Cabinetry',description:'Built-to-order kitchen cabinets, vanities, and built-ins for Boise homeowners and builders. Plywood box construction with room-by-room layout takeoffs.'},
   '/about':{title:'About Our Boise Cabinet Team',description:'Learn how Boise Cabinet Co helps Treasure Valley homeowners and contractors with cabinet layouts, finish selections, supply and installation planning.'},
   '/contact':{title:'Contact Our Boise Custom Cabinet Team',description:'Discuss custom cabinet layouts, finishes, supply or installation with Boise Cabinet Co. Call our team or request help with your Treasure Valley cabinet project.'},
   '/resources':{title:'Cabinet Planning Worksheets & Guides',description:'Plan your cabinetry with budget worksheets, kitchen and bath checklists, and local permit guidance from Boise Cabinet Co in Idaho’s Treasure Valley.'}},
@@ -63,7 +63,7 @@ export function withBrandPageMetadata(meta:Metadata,routeHint?:string):Metadata{
  const phaseTitle=path?phase1Title(path):undefined;
  const phaseDescription=path?phase1Description(path):undefined;
  const original=phaseTitle||titleText(meta);
- const title=override?`${override.title} | ${brand.name}`:original.includes(brand.name)?original:`${original} | ${brand.name}`;
+ const title=override?(override.title.includes(" | ")||override.title.includes(brand.name)?override.title:`${override.title} | ${brand.name}`):original.includes(brand.name)?original:`${original} | ${brand.name}`;
  const description=override?.description||phaseDescription||meta.description||undefined;
  // Keep preview cards on the public page URL even for campaign and calculator variants.
  const stablePath=routeHint==="__layout__"?"":pagePath(meta,routeHint);

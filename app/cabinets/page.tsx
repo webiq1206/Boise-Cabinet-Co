@@ -86,6 +86,14 @@ export default function CabinetsHubPage() {
             object rather than a wall of boxes. */}
         <section className="interior-service-grid" aria-label="Cabinet rooms">{ROOM_CATEGORIES.map((room,index)=><Link className={index===0?"interior-service-card interior-service-card--featured":"interior-service-card"} href={`/cabinets/${room.slug}`} key={room.id}><img {...heroImageAttrs(room.heroImage)} alt={localAlt(room.imageAlt ?? `${room.name} cabinetry`)} width={900} height={675} loading="lazy"/><div><h2>{roomLabel(room.name)}</h2><ArrowRight size={18} aria-hidden="true"/></div><ShortCopy text={room.description}/></Link>)}</section>
 
+        <Section>
+          <div className="ed-shell">
+            <p className="text-base leading-relaxed text-foreground/90">
+              Bath layouts start with <Link href="/cabinets/bathroom" className="underline underline-offset-2">bathroom vanities and cabinets</Link> sized to the room. Canyon County homeowners and builders can also plan <Link href="/locations/middleton" className="underline underline-offset-2">custom cabinets in Middleton, ID</Link>.
+            </p>
+          </div>
+        </Section>
+
         <CatalogClosingCTA />
       </div>
     </></InteriorPage>
