@@ -22,6 +22,7 @@ generateWebPageSchema,
 } from '@/lib/schema';
 import { BUSINESS_INFO } from '@/lib/seo';
 import { CTA_ESTIMATE } from '@/shared/ctaCopy';
+import { MAILING_ADDRESS } from '@/shared/mailingAddress';
 import { SITE_CONFIG, preferToTextLine } from '@/shared/siteConfig';
 import { CONSULT_BULLETS } from '@/shared/siteContent';
 import { SITE_IMAGES } from '@/shared/siteImages';
@@ -290,6 +291,17 @@ export default function ContactPage() {
                 </ContactChannel>
               </Reveal>
             </div>
+            {MAILING_ADDRESS && (
+              <div className="mt-6 text-base leading-relaxed">
+                <h3 className="font-medium text-foreground">Mailing address</h3>
+                <address className="not-italic">
+                  {MAILING_ADDRESS.recipient}<br />
+                  {MAILING_ADDRESS.street}<br />
+                  {MAILING_ADDRESS.city}, {MAILING_ADDRESS.state} {MAILING_ADDRESS.postalCode}
+                </address>
+                <p className="text-muted-foreground">Mail only. We meet at your home by appointment.</p>
+              </div>
+            )}
             <p className="mt-6 text-base text-muted-foreground">
               <SaveContactLink showIcon className="tap-target text-foreground underline underline-offset-2 hover:text-accent" />{" "}
               adds Boise Cabinet Co and Nick&apos;s direct number to your phone.

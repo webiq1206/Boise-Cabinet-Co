@@ -81,9 +81,9 @@ export const SITE_CONFIG = {
   // Public locality and region. Street-address verification records are kept
   // outside the public website data.
   address: {
-    city: "Meridian",
+    city: "Boise",
     state: "ID",
-    postalCode: "83646",
+    postalCode: "83702",
     country: "United States",
     region: "Treasure Valley",
   },

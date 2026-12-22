@@ -139,7 +139,7 @@ function areasServed() {
 /**
  * Generate LocalBusiness schema for homepage and location pages.
  * `city` is coverage for the description and areaServed. The postal address
- * stays the Meridian service-area locality on every page.
+ * stays the configured service-area locality on every page.
  */
 export function generateLocalBusinessSchema(city?: string): SchemaContext {
   return {
@@ -214,7 +214,7 @@ export function generateWebSiteSchema(): SchemaContext {
 /**
  * Generate Service schema for individual service pages.
  * `city` is the place covered by this service. It is areaServed only.
- * The provider postal address is always the Meridian service-area locality.
+ * The provider postal address is always the configured service-area locality.
  */
 export function generateServiceSchema(serviceName: string, serviceDescription: string, city?: string): SchemaContext {
   return {
