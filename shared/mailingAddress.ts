@@ -2,7 +2,7 @@ import { PARENT_PUBLIC_NAME } from "./claims";
 import { SITE_CONFIG } from "./siteConfig";
 
 // Mail only. Never use this address for business location schema, maps or verification.
-export const PUBLISH_MAILING_ADDRESS = false;
+export const PUBLISH_MAILING_ADDRESS = true;
 
 export const MAILING_ADDRESS = PUBLISH_MAILING_ADDRESS
   ? {
