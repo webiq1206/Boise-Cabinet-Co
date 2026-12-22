@@ -15,7 +15,7 @@ export function HomePageSchema() {
     <JsonLd
       data={[
         generateOrganizationSchema(),
-        // Meridian locality on the postal address and geo. Cities are areaServed.
+        // Public locality only. Cities are areaServed.
         generateLocalBusinessSchema(),
         generateWebSiteSchema(),
         generateFAQSchema(

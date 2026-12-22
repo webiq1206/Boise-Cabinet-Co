@@ -6,31 +6,32 @@ import { SITE } from "../backlink-engine/config";
 import { P5_ORG_ID, generateLocalBusinessSchema, generateOrganizationSchema, generateServiceSchema } from "../lib/schema";
 import { buildBusinessVCard } from "../lib/vcard";
 import { BUSINESS_INFO } from "../lib/seo";
+import { MAILING_ADDRESS, PUBLISH_MAILING_ADDRESS } from "../shared/mailingAddress";
 import { SITE_CONFIG } from "../shared/siteConfig";
 
-const MERIDIAN_ADDRESS = {
+const BOISE_ADDRESS = {
   "@type": "PostalAddress",
-  addressLocality: "Meridian",
+  addressLocality: "Boise",
   addressRegion: "ID",
-  postalCode: "83646",
+  postalCode: "83702",
   addressCountry: "US",
 };
 
-function assertMeridianAddress(address: unknown) {
-  assert.deepEqual(address, MERIDIAN_ADDRESS);
+function assertBoiseAddress(address: unknown) {
+  assert.deepEqual(address, BOISE_ADDRESS);
 }
 
-test("public business schema contains only the Meridian locality", () => {
+test("public business schema contains only the Boise locality", () => {
   const organization = generateOrganizationSchema();
   const home = generateLocalBusinessSchema();
   const area = generateLocalBusinessSchema("Eagle");
   const service = generateServiceSchema("Custom Cabinets", "Built to order.", "Eagle");
   const provider = service.provider as { "@type": string[]; address: unknown };
 
-  assertMeridianAddress(organization.address);
-  assertMeridianAddress(home.address);
-  assertMeridianAddress(area.address);
-  assertMeridianAddress(provider.address);
+  assertBoiseAddress(organization.address);
+  assertBoiseAddress(home.address);
+  assertBoiseAddress(area.address);
+  assertBoiseAddress(provider.address);
 });
 
 test("area pages name the city in areaServed and use HomeAndConstructionBusiness", () => {
@@ -44,18 +45,19 @@ test("area pages name the city in areaServed and use HomeAndConstructionBusiness
   const service = generateServiceSchema("Custom Cabinets", "Built to order.", "Nampa");
   assert.deepEqual(service.areaServed, { "@type": "City", name: "Nampa" });
   const provider = service.provider as { address: { addressLocality: string } };
-  assert.equal(provider.address.addressLocality, "Meridian");
+  assert.equal(provider.address.addressLocality, "Boise");
 });
 
 test("public contacts retain locality facts and do not keep a street", () => {
   assert.equal("street" in SITE.address, false);
   const citation = JSON.stringify(SITE);
+  assert.doesNotMatch(citation, /800 W Main|Suite 1460/);
   assert.equal(/streetAddress/i.test(citation), false);
   assert.equal(citation.toLowerCase().includes(["wa", "poot"].join("")), false);
-  assert.equal(SITE.address.city, MERIDIAN_ADDRESS.addressLocality);
-  assert.equal(SITE.address.region, MERIDIAN_ADDRESS.addressRegion);
-  assert.equal(SITE.address.postalCode, "83646");
-  assert.equal(SITE.address.country, MERIDIAN_ADDRESS.addressCountry);
+  assert.equal(SITE.address.city, BOISE_ADDRESS.addressLocality);
+  assert.equal(SITE.address.region, BOISE_ADDRESS.addressRegion);
+  assert.equal(SITE.address.postalCode, "83702");
+  assert.equal(SITE.address.country, BOISE_ADDRESS.addressCountry);
   assert.equal(SITE.phone, "(208) 477-1169");
   assert.equal(SITE_CONFIG.phone, SITE.phone);
   assert.equal(SITE_CONFIG.email, "hello@boisecabinet.co");
@@ -128,6 +130,7 @@ test("public contacts retain locality facts and do not keep a street", () => {
     assert.equal(contact.email, "hello@boisecabinet.co");
     assert.equal(schema.email, "hello@boisecabinet.co");
     const json = JSON.stringify(schema);
+    assert.doesNotMatch(json, /800 W Main|Suite 1460/);
     assert.equal(json.includes("Jared"), false);
     // Garden City is in areaServed since 20 November 2026 (owner decision); the old exclusion pin is retired.
     assert.equal(json.includes('"founder"'), false);
@@ -145,12 +148,21 @@ test("public contacts retain locality facts and do not keep a street", () => {
   assert.equal(provider.contactPoint.contactType, "customer service");
 });
 
-test("contact card publishes the Meridian locality and direct line, with no street", () => {
+test("contact card publishes the Boise locality and direct line with controlled postal details", () => {
   const card = buildBusinessVCard();
   assert.match(card, /^ORG:Boise Cabinet Co\r?$/m);
   assert.match(card, /^FN:Nick Perkins\r?$/m);
   assert.match(card, /^TEL;TYPE=WORK,VOICE:\+12084771169\r?$/m);
-  assert.match(card, /^ADR;TYPE=WORK:;;;Meridian;ID;83646;USA\r?$/m);
+  const unfolded = card.replace(/\r\n /g, "");
+  assert.equal(Boolean(MAILING_ADDRESS), PUBLISH_MAILING_ADDRESS);
+  if (MAILING_ADDRESS) {
+    assert.equal(MAILING_ADDRESS.recipient, "P5 Home Co");
+    assert.ok(unfolded.includes("ADR;TYPE=WORK,POSTAL:;;800 W Main Street\\, Suite 1460;Boise;ID;83702;USA"));
+    assert.ok(unfolded.includes("Mailing address only."));
+  } else {
+    assert.match(card, /^ADR;TYPE=WORK:;;;Boise;ID;83702;USA\r?$/m);
+    assert.doesNotMatch(unfolded, /800 W Main|Suite 1460/);
+  }
   assert.equal(new RegExp(`${["wa", "poot"].join("")}|streetAddress`, "i").test(card), false);
 });
 

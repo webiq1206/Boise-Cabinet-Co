@@ -6,16 +6,18 @@
  * hosting footprints and link farms), so we never qualify a domain on DR alone.
  */
 
+import { SITE_CONFIG } from "../shared/siteConfig";
+
 /** The business we are building authority for. */
 export const SITE = {
   name: "Boise Cabinet Co",
   domain: "boisecabinet.co",
   phone: "(208) 477-1169",
-  // Public locality only. Citations use Meridian, ID 83646 and never a street.
+  // Service-area citations use the public locality only.
   address: {
-    city: "Meridian",
-    region: "ID",
-    postalCode: "83646",
+    city: SITE_CONFIG.address.city,
+    region: SITE_CONFIG.address.state,
+    postalCode: SITE_CONFIG.address.postalCode,
     country: "US",
   },
   serviceArea: [

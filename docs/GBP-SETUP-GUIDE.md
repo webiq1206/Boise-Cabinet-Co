@@ -63,7 +63,7 @@ You do not have a public showroom. Customers visit their homes for consultations
 1. When asked "Do you have a location customers can visit?" select **No**
 2. Choose **Service-area business**
 3. **Hide your street address** from the public profile
-4. Keep Meridian, ID on file internally for verification only. Do not show it publicly on the profile.
+4. Use the real operating address privately for verification and keep the street hidden.
 
 ### Step 6: Set your primary category
 
@@ -490,7 +490,7 @@ Your Book button should link to: https://boisecabinet.co/contact
 
 ### Step 25: Complete Google verification
 
-Google will verify your business by postcard, phone, email, or video. Use your Meridian address on file. Do not change your business name or address during verification.
+Google will verify your business by postcard, phone, email, or video. Do not use a virtual mailing address for verification. Do not change your business name or address during verification.
 
 ### Step 26: Confirm your profile is live
 
@@ -522,7 +522,7 @@ Use this exact information everywhere:
 - **Phone:** (208) 477-1169
 - **Email:** hello@boisecabinet.co
 - **Website:** https://boisecabinet.co
-- **Location:** Meridian, ID (service-area business; no street address published)
+- **Location:** Boise, ID 83702 (service-area business, street hidden)
 
 ### Step 28: Publish your first Google post
 

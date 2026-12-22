@@ -1,4 +1,5 @@
 import { IDAHO_REGISTERED_CONTRACTOR } from "@/shared/claims";
+import { MAILING_ADDRESS } from "@/shared/mailingAddress";
 import { SITE_CONFIG } from "@/shared/siteConfig";
 
 /** Escape special characters per vCard 3.0 (RFC 2426). */
@@ -53,9 +54,13 @@ function foldLine(line: string, max = 75): string {
 /** Build a vCard 3.0 payload from canonical site config (Phase 11). */
 export function buildBusinessVCard(): string {
   const tel = formatTelE164(SITE_CONFIG.phoneTel);
+  const { city, state, postalCode } = SITE_CONFIG.address;
+  const addressType = MAILING_ADDRESS ? "WORK,POSTAL" : "WORK";
+  const delivery = MAILING_ADDRESS ? escapeVCard(MAILING_ADDRESS.street) : "";
   const note = [
     "Custom cabinets designed to your measurements, built to order, installed by our Treasure Valley crew.",
     "A P5 Home Co company.",
+    ...(MAILING_ADDRESS ? [`Mailing address only. Address mail to ${MAILING_ADDRESS.recipient}.`] : []),
     SITE_CONFIG.serviceAreaLabel + ".",
     IDAHO_REGISTERED_CONTRACTOR + ".",
   ].join(" ");
@@ -70,7 +75,7 @@ export function buildBusinessVCard(): string {
     foldLine(`TEL;TYPE=WORK,VOICE:${tel}`),
     foldLine(`EMAIL;TYPE=WORK:${escapeVCard(SITE_CONFIG.email)}`),
     foldLine(`URL:${escapeVCard(SITE_CONFIG.siteUrl)}`),
-    foldLine("ADR;TYPE=WORK:;;;Meridian;ID;83646;USA"),
+    foldLine(`ADR;TYPE=${addressType}:;;${delivery};${city};${state};${postalCode};USA`),
     foldLine(`NOTE:${escapeVCard(note)}`),
     "END:VCARD",
   ];

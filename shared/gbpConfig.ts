@@ -41,7 +41,7 @@ export const GBP_PROFILE = {
    */
   legalName: "P5 Home Co LLC",
   businessType: "Service-Area Business (hide address)",
-  addressOnFile: "Meridian, ID 83646 (verification only; do not publish a street)",
+  addressOnFile: "Use the actual operating address privately for verification. Keep the street hidden. Do not use a mailing address.",
   phone: SITE_CONFIG.phone,
   email: SITE_CONFIG.email,
   openingDate: "leave blank until documented",

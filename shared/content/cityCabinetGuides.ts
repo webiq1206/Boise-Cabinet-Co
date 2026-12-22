@@ -114,7 +114,7 @@ const CITY_GUIDE_SPECS: CityGuideSpec[] = [
       {
         question: 'How long does a Meridian cabinet project take?',
         answer:
-          'Lead time is typically 4-8 weeks after selections and project details are finalized, often faster for ready-to-assemble. Since we\'re based in Meridian, delivery and installation here tend to land on the calendar sooner than anywhere else in our service area.',
+          'Lead time is typically 4-8 weeks after selections and project details are finalized, often faster for ready-to-assemble.',
       },
       {
         question: 'Do you install mudroom and pantry storage in Meridian?',

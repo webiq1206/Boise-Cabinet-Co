@@ -136,7 +136,7 @@ export default async function LocationPage(props: { params: Promise<{ city: stri
       { name: "Home", url: "/" },
       { name: `${city.name}, Idaho`, url: locationPath(city.slug) },
     ]),
-    // City coverage is areaServed. PostalAddress stays the Meridian service-area record.
+    // City coverage is areaServed. PostalAddress stays the configured service-area record.
     localBusiness,
     ...(faqs.length ? [generateFAQSchema(faqs)] : []),
   ];
