@@ -33,6 +33,7 @@ import { GuideContentBlocks,GuideJumpChips } from './GuideContentBlocks';
 import { GuideResourceDownloads } from './GuideResourceDownloads';
 import { RelatedPostCards } from './RelatedPostCards';
 import { Section } from './Section';
+import { ProjectReading } from './ProjectReading';
 import { SectionedArticle } from './SectionedArticle';
 
 interface GuidePageLayoutProps {
@@ -97,6 +98,7 @@ export function GuidePageLayout({ guide, formatDate }: GuidePageLayoutProps) {
                 quickAnswer={guide.quickAnswer}
                 keyTakeaways={guide.keyTakeaways}
               >
+                <ProjectReading path={guideUrl} />
                 <SectionedArticle html={contentWithIds} testId="guide-content" />
 
                 <GuideResourceDownloads resources={resources} />
