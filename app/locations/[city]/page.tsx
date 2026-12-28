@@ -249,6 +249,11 @@ export default async function LocationPage(props: { params: Promise<{ city: stri
             <ExploreCells
               cells={SERVICES.map((service) => ({ href: service.url, label: service.name, context: `${city.name}, Idaho:` }))}
             />
+            {city.slug === "boise" && (
+              <p className="mt-6 text-base leading-relaxed text-foreground/90">
+                For a kitchen with limited wall space, compare <Link href="/cabinets/pantry" className="underline underline-offset-2">pantry cabinet layouts</Link> with the refrigerator and pantry doors open on the drawing.
+              </p>
+            )}
             <p className="mt-6 text-base leading-relaxed text-foreground/90">
               {city.slug === "middleton" ? (
                 <>

@@ -36,6 +36,7 @@ import { GuideContentBlocks,GuideJumpChips } from './GuideContentBlocks';
 import { GuideResourceDownloads } from './GuideResourceDownloads';
 import { RelatedPostCards } from './RelatedPostCards';
 import { Section } from './Section';
+import { ProjectReading } from './ProjectReading';
 import { SectionedArticle } from './SectionedArticle';
 
 interface BlogPostLayoutProps {
@@ -90,6 +91,7 @@ export function BlogPostLayout({ post, formatDate }: BlogPostLayoutProps) {
           <div className="interior-article-grid">
             <div className="flex-1 min-w-0 w-full">
               <GuideContentBlocks quickAnswer={post.quickAnswer} keyTakeaways={post.keyTakeaways}>
+                <ProjectReading path={blogPath} />
                 <SectionedArticle html={contentWithIds} testId="blog-content" />
 
                 <GuideResourceDownloads resources={resources} />

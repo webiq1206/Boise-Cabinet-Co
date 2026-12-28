@@ -89,6 +89,9 @@ export default function CabinetsHubPage() {
         <Section>
           <div className="ed-shell">
             <p className="text-base leading-relaxed text-foreground/90">
+              Planning <Link href="/locations/boise" className="underline underline-offset-2">custom cabinets in Boise</Link>? Bring room measurements and appliance sizes so you can compare the same layout across quotes.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-foreground/90">
               Bath layouts start with <Link href="/cabinets/bathroom" className="underline underline-offset-2">bathroom vanities and cabinets</Link> sized to the room. Canyon County homeowners and builders can also plan <Link href="/locations/middleton" className="underline underline-offset-2">custom cabinets in Middleton, ID</Link>.
             </p>
           </div>
