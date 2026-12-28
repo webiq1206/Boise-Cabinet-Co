@@ -193,6 +193,9 @@ async function checkPlanningLinks() {
       await link.waitFor({state:'attached',timeout:7500});
       assert.equal((await link.textContent()).trim(), label, path);
       await link.evaluate(el => { for(let p=el.parentElement;p;p=p.parentElement) if(p.tagName==='DETAILS') p.open=true; });
+      // Allow the initial scroll restoration timers to finish before taking focused crops.
+      await tab.evaluate(() => document.fonts.ready.then(() => true));
+      await tab.waitForTimeout(750);
       for (const [width,height] of sizes) {
         const file = 'reading-' + index + '-' + width;
         await tab.setViewportSize({width,height});
