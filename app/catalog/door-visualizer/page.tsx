@@ -26,7 +26,7 @@ export const metadata = withBrandPageMetadata({
     "Cabinet Door Visualizer",
     catalogDescription(
       // Kept within 160 characters (SEO audit CAB-T8).
-      `Cabinet door visualizer: see any of ${FINISHES.length} finishes on ${STYLES.length} door styles, from Slab to Beta Shaker, then share the link or request a quote with your pick.`,
+      `Explore ${FINISHES.length} cabinet finishes and ${STYLES.length} door styles. Pick a finish to see available styles, then share your design or request a quote.`,
     ),
   ),
   // Explicit self canonical in the page file: every finish and style opens on
@@ -45,7 +45,7 @@ export default async function DoorVisualizerPage({
   const schemas = [
     generateWebPageSchema({
       title: "Cabinet Door Visualizer",
-      description: `Every cabinet finish in the catalog on every door style: ${FINISHES.length} finishes and ${STYLES.length} door styles.`,
+      description: `Preview compatible combinations of ${FINISHES.length} cabinet finishes and ${STYLES.length} door styles.`,
       url: DOOR_VISUALIZER_PATH,
     }),
     generateBreadcrumbSchema([
@@ -74,10 +74,10 @@ export default async function DoorVisualizerPage({
                 eyebrow="Product catalog"
                 title={
                   <>
-                    Every finish, on every <em className="brc-accent text-accent">door</em>
+                    Cabinet door <em className="brc-accent text-accent">visualizer</em>
                   </>
                 }
-                description={`Choose any of the ${STYLES.length} door styles and ${FINISHES.length} catalog finishes to see them together.`}
+                description={`Choose from ${FINISHES.length} finishes to see which of our ${STYLES.length} door styles are available.`}
               />
             </div>
           </div>
